@@ -1,0 +1,752 @@
+[
+  {
+    "id": "s3-01",
+    "category": "Physikalische Grundlagen",
+    "question": "Wie berechnet man die Leistungszahl EER einer Kälteanlage?",
+    "correct": "Kälteleistung geteilt durch elektrische Leistungsaufnahme",
+    "wrong": [
+      "Elektrische Leistungsaufnahme geteilt durch Kälteleistung",
+      "Kälteleistung plus Verflüssigerleistung",
+      "Verflüssigerleistung geteilt durch Kälteleistung",
+      "Kälteleistung mal elektrische Leistung",
+      "Hochdruck geteilt durch Niederdruck",
+      "Temperaturdifferenz geteilt durch Leistung"
+    ],
+    "explanation": "Der EER sagt, wie viel Kälteleistung pro Kilowatt Strom erzeugt wird. Ein EER von 3 bedeutet: 1 kW Strom ergibt 3 kW Kälteleistung."
+  },
+  {
+    "id": "s3-02",
+    "category": "Kältekreislauf",
+    "question": "Wie ist das Druckverhältnis eines Verdichters definiert?",
+    "correct": "Verflüssigungsdruck geteilt durch Verdampfungsdruck, jeweils absolut",
+    "wrong": [
+      "Verflüssigungsdruck geteilt durch Verdampfungsdruck, jeweils als Überdruck",
+      "Verflüssigungsdruck minus Verdampfungsdruck",
+      "Verdampfungsdruck geteilt durch Verflüssigungsdruck",
+      "Druck geteilt durch Temperatur",
+      "Hub geteilt durch Bohrung",
+      "Öldruck geteilt durch Saugdruck"
+    ],
+    "explanation": "Das Druckverhältnis muss mit Absolutdrücken berechnet werden. Mit Überdrücken ergeben sich falsche, teils viel zu große Werte, besonders bei niedrigem Saugdruck."
+  },
+  {
+    "id": "s3-03",
+    "category": "Kältemittel & Umwelt",
+    "question": "Welche Sicherheitsgruppe hat das Kältemittel R32?",
+    "correct": "A2L",
+    "wrong": [
+      "A1",
+      "A3",
+      "B1",
+      "B2L",
+      "B3",
+      "A2"
+    ],
+    "explanation": "R32 hat eine geringe Giftigkeit (A) und ist schwer entflammbar mit niedriger Brenngeschwindigkeit (2L). Deshalb gelten besondere Regeln für Füllmengen und Aufstellung."
+  },
+  {
+    "id": "s3-04",
+    "category": "Verdichter",
+    "question": "Was beschreibt der Liefergrad eines Hubkolbenverdichters?",
+    "correct": "Das Verhältnis von tatsächlich gefördertem zu theoretischem Volumenstrom",
+    "wrong": [
+      "Das Verhältnis von elektrischer zu mechanischer Leistung",
+      "Das Verhältnis von Kälteleistung zu Antriebsleistung",
+      "Das Druckverhältnis",
+      "Die Ölmenge pro Stunde",
+      "Das Verhältnis von Ist- zu Nenndrehzahl",
+      "Die Verdichtungsendtemperatur"
+    ],
+    "explanation": "Durch Schadraum, Erwärmung, Undichtheiten und Drosselverluste fördert der Verdichter weniger, als sein Hubvolumen theoretisch erlaubt. Der Liefergrad liegt daher immer unter 1."
+  },
+  {
+    "id": "s3-05",
+    "category": "Wärmeübertrager",
+    "question": "Wozu dient eine Verflüssigungsdruckregelung im Winter?",
+    "correct": "Sie hält den Verflüssigungsdruck hoch genug, damit das Expansionsventil richtig arbeitet",
+    "wrong": [
+      "Sie senkt den Verflüssigungsdruck so weit wie möglich",
+      "Sie startet häufiger die Abtauung",
+      "Sie schützt die Lüfter vor Frost",
+      "Sie schaltet den Verdichter ab",
+      "Sie spart Kältemittel ein",
+      "Sie erhöht direkt den Saugdruck"
+    ],
+    "explanation": "Ein TEV braucht eine ausreichende Druckdifferenz. Bei kalter Außenluft würde der Hochdruck zu weit fallen, der Verdampfer wäre unterversorgt. Lüfter werden deshalb gedrosselt oder abgeschaltet."
+  },
+  {
+    "id": "s3-06",
+    "category": "Expansionsorgane",
+    "question": "Was versteht man unter der statischen Überhitzung eines TEV?",
+    "correct": "Die Überhitzung, die nötig ist, damit das Ventil überhaupt zu öffnen beginnt",
+    "wrong": [
+      "Die Überhitzung bei voll geöffnetem Ventil",
+      "Die im Stillstand gemessene Überhitzung",
+      "Die Überhitzung des Druckgases",
+      "Die Differenz zwischen Raum- und Verdampfungstemperatur",
+      "Die Unterkühlung vor dem Ventil",
+      "Die Überhitzung nach dem Verdichter"
+    ],
+    "explanation": "Die Federvorspannung bestimmt die statische Überhitzung. Zusätzlich braucht das Ventil die Öffnungsüberhitzung, um weiter zu öffnen. Beides zusammen ergibt die Arbeitsüberhitzung."
+  },
+  {
+    "id": "s3-07",
+    "category": "Rohrleitungen & Löten",
+    "question": "Warum wird die Druckgasleitung meist mit Gefälle vom Verdichter weg verlegt?",
+    "correct": "Damit Öl und verflüssigtes Kältemittel nicht zum Verdichter zurücklaufen",
+    "wrong": [
+      "Nur aus optischen Gründen",
+      "Damit der Druck steigt",
+      "Damit das Kältemittel abkühlt",
+      "Damit die Leitung leiser ist",
+      "Damit die Isolierung hält",
+      "Damit es weniger Lötstellen gibt"
+    ],
+    "explanation": "Im Stillstand kann in der Druckleitung Kältemittel kondensieren. Mit Gefälle zum Verflüssiger läuft es nicht in den Verdichterkopf zurück."
+  },
+  {
+    "id": "s3-08",
+    "category": "Elektrik & Regelung",
+    "question": "Wofür steht die Abkürzung SPS?",
+    "correct": "Speicherprogrammierbare Steuerung",
+    "wrong": [
+      "Sicherheits-Pumpen-System",
+      "Schalt-Prüf-Station",
+      "Spannungs-Puffer-Speicher",
+      "Standard-Prozess-Schütz",
+      "Strom-Phasen-Sensor",
+      "Sicherheits-Prüf-Schalter"
+    ],
+    "explanation": "Eine SPS ist ein programmierbares Steuergerät. Sie liest Eingänge wie Fühler und Schalter ein und steuert Ausgänge wie Schütze und Ventile nach einem Programm."
+  },
+  {
+    "id": "s3-09",
+    "category": "Sicherheit",
+    "question": "Was versteht man unter dem praktischen Grenzwert eines Kältemittels?",
+    "correct": "Die höchste Kältemittelkonzentration in einem Raum, die bei einem Leck noch keine Gefahr darstellt",
+    "wrong": [
+      "Die maximale Füllmenge einer Flasche",
+      "Den maximal zulässigen Anlagendruck",
+      "Die höchste zulässige Temperatur",
+      "Den Grenzwert für das GWP",
+      "Die Mindestfüllmenge einer Anlage",
+      "Den Höchstpreis pro Kilogramm"
+    ],
+    "explanation": "Der praktische Grenzwert wird in kg/m³ angegeben. Zusammen mit dem Raumvolumen bestimmt er, wie viel Kältemittel eine Anlage in diesem Raum höchstens enthalten darf."
+  },
+  {
+    "id": "s3-10",
+    "category": "Messen & Fehlersuche",
+    "question": "Was zeigen eine hohe Überhitzung und ein niedriger Saugdruck bei normalem Hochdruck meist an?",
+    "correct": "Der Verdampfer ist unterversorgt, z. B. durch Kältemittelmangel",
+    "wrong": [
+      "Die Anlage ist überfüllt",
+      "Der Verflüssiger ist verschmutzt",
+      "Der Verdampfer ist zu groß",
+      "Der Verdichter ist zu klein",
+      "Der Verflüssigerlüfter ist defekt",
+      "Es ist zu viel Öl im System"
+    ],
+    "explanation": "Gelangt zu wenig Kältemittel in den Verdampfer, ist es früh verdampft und überhitzt stark. Ursachen sind Kältemittelmangel, ein verstopfter Filter oder ein zu kleines oder falsch eingestelltes Expansionsventil."
+  },
+  {
+    "id": "s3-11",
+    "category": "Physikalische Grundlagen",
+    "question": "Wie groß ist die Verflüssigerleistung näherungsweise?",
+    "correct": "Kälteleistung plus Antriebsleistung des Verdichters",
+    "wrong": [
+      "Kälteleistung minus Antriebsleistung",
+      "Doppelte Kälteleistung",
+      "Nur die Antriebsleistung",
+      "Kälteleistung geteilt durch Antriebsleistung",
+      "Kälteleistung minus Lüfterleistung",
+      "Genau gleich der Kälteleistung"
+    ],
+    "explanation": "Der Verflüssiger muss die im Verdampfer aufgenommene Wärme und die dem Kältemittel beim Verdichten zugeführte Energie abgeben (Energieerhaltung)."
+  },
+  {
+    "id": "s3-12",
+    "category": "Kältekreislauf",
+    "question": "Was bewirkt ein innerer Wärmeübertrager zwischen Flüssigkeits- und Saugleitung?",
+    "correct": "Er unterkühlt die Flüssigkeit und überhitzt das Sauggas",
+    "wrong": [
+      "Er verflüssigt das Kältemittel",
+      "Er taut den Verdampfer ab",
+      "Er scheidet Öl ab",
+      "Er senkt immer die Druckgastemperatur",
+      "Er erhöht den Verdampfungsdruck",
+      "Er ersetzt den Verflüssiger"
+    ],
+    "explanation": "Die warme Flüssigkeit gibt Wärme an das kalte Sauggas ab. Die zusätzliche Unterkühlung verhindert Dampfblasen am Expansionsventil, die Überhitzung schützt den Verdichter."
+  },
+  {
+    "id": "s3-13",
+    "category": "Kältemittel & Umwelt",
+    "question": "Ab welcher Füllmenge in CO2-Äquivalent sind Anlagen nach der F-Gase-Verordnung grundsätzlich dichtheitsprüfpflichtig?",
+    "correct": "Ab 5 Tonnen CO2-Äquivalent",
+    "wrong": [
+      "Ab 1 kg Kältemittel",
+      "Ab 50 Tonnen CO2-Äquivalent",
+      "Ab 500 Tonnen CO2-Äquivalent",
+      "Ab 0,5 Tonnen CO2-Äquivalent",
+      "Ab 10 kg Kältemittel",
+      "Ab 3 Tonnen CO2-Äquivalent"
+    ],
+    "explanation": "Die Grenze liegt bei 5 t CO2-Äquivalent, bei hermetisch geschlossenen und gekennzeichneten Systemen bei 10 t. Je größer die Menge, desto häufiger muss geprüft werden."
+  },
+  {
+    "id": "s3-14",
+    "category": "Verdichter",
+    "question": "Warum sinkt der Liefergrad eines Hubkolbenverdichters bei steigendem Druckverhältnis?",
+    "correct": "Das im Schadraum verbliebene Gas dehnt sich stärker zurück aus",
+    "wrong": [
+      "Weil das Öl dicker wird",
+      "Weil der Motor schneller dreht",
+      "Weil das Kältemittel leichter wird",
+      "Weil die Ventile früher öffnen",
+      "Weil die Lamellen verschmutzen",
+      "Weil der Strom sinkt"
+    ],
+    "explanation": "Im oberen Totpunkt bleibt etwas verdichtetes Gas im Zylinder. Beim Abwärtshub dehnt es sich erst wieder aus, bevor neues Gas angesaugt wird. Je höher das Druckverhältnis, desto größer der Verlust."
+  },
+  {
+    "id": "s3-15",
+    "category": "Wärmeübertrager",
+    "question": "Was ist ein überfluteter Verdampfer?",
+    "correct": "Ein Verdampfer, der weitgehend mit flüssigem Kältemittel gefüllt ist und über einen Abscheider versorgt wird",
+    "wrong": [
+      "Ein trocken betriebener Verdampfer mit TEV",
+      "Ein Verdampfer, der unter Wasser steht",
+      "Ein komplett vereister Verdampfer",
+      "Ein Verdampfer mit zu viel Öl",
+      "Ein Verdampfer ohne Lüfter",
+      "Ein Luftverdampfer mit voller Tropfwanne"
+    ],
+    "explanation": "Im überfluteten Verdampfer wird die ganze Fläche mit Flüssigkeit benetzt. Das ergibt einen sehr guten Wärmeübergang. Der Dampf wird im Abscheider getrennt und abgesaugt."
+  },
+  {
+    "id": "s3-16",
+    "category": "Expansionsorgane",
+    "question": "Was bedeutet MOP bei einem thermostatischen Expansionsventil?",
+    "correct": "Maximum Operating Pressure – der Verdampfungsdruck wird nach oben begrenzt",
+    "wrong": [
+      "Minimum Oil Pressure",
+      "Motor Overload Protection",
+      "Mittlerer Öffnungspunkt",
+      "Maximal offene Position",
+      "Manual Override",
+      "Minimum Operating Pressure"
+    ],
+    "explanation": "Ein MOP-Ventil schließt, wenn der Verdampfungsdruck einen Grenzwert übersteigt, z. B. beim Anfahren eines warmen Kühlraums. So wird der Verdichtermotor vor Überlast geschützt."
+  },
+  {
+    "id": "s3-17",
+    "category": "Rohrleitungen & Löten",
+    "question": "Wie wird eine Saugsteigleitung in der Regel dimensioniert?",
+    "correct": "Mit kleinerem Querschnitt, damit die Gasgeschwindigkeit für den Öltransport reicht",
+    "wrong": [
+      "Möglichst groß, nur für geringen Druckverlust",
+      "Immer gleich wie der Verdichteranschluss, egal welche Leistung",
+      "Doppelt so groß wie die waagerechte Leitung",
+      "Aus Stahl statt Kupfer",
+      "Ohne Isolierung",
+      "Als flexibler Schlauch"
+    ],
+    "explanation": "In Steigleitungen muss das Gas das Öl nach oben mitreißen. Dafür braucht es eine Mindestgeschwindigkeit. Der höhere Druckverlust wird dabei in Kauf genommen."
+  },
+  {
+    "id": "s3-18",
+    "category": "Elektrik & Regelung",
+    "question": "Welche Sensoren werden häufig zur Temperaturmessung in Kälteregelungen verwendet?",
+    "correct": "PT1000- oder NTC-Fühler",
+    "wrong": [
+      "Hallsensoren",
+      "Piezo-Elemente",
+      "Fotodioden",
+      "Reedkontakte",
+      "Dehnungsmessstreifen",
+      "Mikrofone"
+    ],
+    "explanation": "PT1000- und NTC-Fühler ändern ihren elektrischen Widerstand mit der Temperatur. Der Regler wertet den Widerstand aus und berechnet daraus die Temperatur."
+  },
+  {
+    "id": "s3-19",
+    "category": "Sicherheit",
+    "question": "Welche Aufgabe hat ein Sicherheitsventil an einem Kältemittelsammler?",
+    "correct": "Es bläst bei unzulässig hohem Druck ab",
+    "wrong": [
+      "Es regelt den Verflüssigungsdruck",
+      "Es führt Öl zurück",
+      "Es dient zum Befüllen",
+      "Es sperrt den Sammler ab",
+      "Es misst den Druck",
+      "Es entlüftet regelmäßig die Luft"
+    ],
+    "explanation": "Steigt der Druck z. B. bei einem Brand über den zulässigen Wert, öffnet das Sicherheitsventil und verhindert das Bersten des Behälters. Es darf nicht verstellt oder blockiert werden."
+  },
+  {
+    "id": "s3-20",
+    "category": "Messen & Fehlersuche",
+    "question": "Hoher Verflüssigungsdruck und sehr hohe Unterkühlung – was ist die wahrscheinlichste Ursache?",
+    "correct": "Die Anlage ist mit Kältemittel überfüllt",
+    "wrong": [
+      "Kältemittelmangel",
+      "Undichte Verdichterventile",
+      "Ein defekter Verdampferlüfter",
+      "Eine zu niedrige Außentemperatur",
+      "Ein lose sitzender TEV-Fühler",
+      "Ein komplett vereister Verdampfer"
+    ],
+    "explanation": "Bei Überfüllung staut sich flüssiges Kältemittel im Verflüssiger. Ein Teil der Fläche dient nur noch zur Unterkühlung, für die Verflüssigung bleibt weniger Fläche, der Druck steigt."
+  },
+  {
+    "id": "s3-21",
+    "category": "Physikalische Grundlagen",
+    "question": "Was ist auf den Achsen eines log p-h-Diagramms aufgetragen?",
+    "correct": "Der Druck (logarithmisch) über der spezifischen Enthalpie",
+    "wrong": [
+      "Die Temperatur über der Entropie",
+      "Der Druck über dem Volumen",
+      "Die Leistung über der Zeit",
+      "Die Temperatur über dem Druck",
+      "Die Enthalpie über der Temperatur",
+      "Die Dichte über dem Druck"
+    ],
+    "explanation": "Im log p-h-Diagramm lässt sich der Kältekreislauf einfach darstellen. Waagerechte Strecken stehen für Verdampfung und Verflüssigung, Enthalpiedifferenzen lassen sich direkt ablesen."
+  },
+  {
+    "id": "s3-22",
+    "category": "Kältekreislauf",
+    "question": "Welche Aufgabe hat ein Flüssigkeitsabscheider in der Saugleitung?",
+    "correct": "Er hält flüssiges Kältemittel vom Verdichter fern",
+    "wrong": [
+      "Er sammelt das Kältemittel auf der Hochdruckseite",
+      "Er scheidet Öl aus dem Druckgas ab",
+      "Er entzieht dem Kältemittel Feuchtigkeit",
+      "Er zeigt Blasen im Kältemittel an",
+      "Er dämpft die Geräusche des Verdichters",
+      "Er ersetzt das Expansionsventil"
+    ],
+    "explanation": "Der Flüssigkeitsabscheider fängt Flüssigkeit auf, z. B. nach dem Abtauen oder bei Lastwechseln. Über eine kleine Bohrung werden Öl und etwas Kältemittel dosiert zurückgeführt."
+  },
+  {
+    "id": "s3-23",
+    "category": "Kältemittel & Umwelt",
+    "question": "Wie berechnet man das CO2-Äquivalent einer Kältemittelfüllung in Tonnen?",
+    "correct": "Füllmenge in kg mal GWP geteilt durch 1000",
+    "wrong": [
+      "Füllmenge in kg plus GWP",
+      "GWP geteilt durch die Füllmenge",
+      "Füllmenge in kg mal ODP",
+      "Füllmenge mal Betriebsdruck",
+      "GWP mal Rohrleitungsvolumen",
+      "Füllmenge in kg geteilt durch GWP"
+    ],
+    "explanation": "Beispiel: 10 kg R404A mit GWP 3922 ergeben 10 · 3922 / 1000 ≈ 39,2 t CO2-Äquivalent."
+  },
+  {
+    "id": "s3-24",
+    "category": "Verdichter",
+    "question": "Wie lässt sich die Leistung halbhermetischer Hubkolbenverdichter mechanisch stufenweise regeln?",
+    "correct": "Durch Zylinderabschaltung",
+    "wrong": [
+      "Durch Verlängern des Kapillarrohrs",
+      "Durch Erhöhen der Ölmenge",
+      "Durch Abdecken des Verflüssigers",
+      "Durch Ablassen von Kältemittel",
+      "Durch Vertauschen von zwei Phasen",
+      "Durch eine dünnere Saugleitung"
+    ],
+    "explanation": "Bei der Zylinderabschaltung werden einzelne Zylinderbänke z. B. durch Absperren der Saugseite außer Betrieb gesetzt. Alternativ wird heute oft die Drehzahl geregelt."
+  },
+  {
+    "id": "s3-25",
+    "category": "Wärmeübertrager",
+    "question": "Wann sollte eine bedarfsabhängige Abtauung starten?",
+    "correct": "Wenn der Reifansatz die Leistung des Verdampfers spürbar mindert",
+    "wrong": [
+      "Fest jede Stunde, egal wie viel Reif da ist",
+      "Nie, Abtauung ist überflüssig",
+      "Nur wenn der Raum zu warm ist",
+      "Bei jedem Verdichterstart",
+      "Nur bei einem Stromausfall",
+      "Nur nachts"
+    ],
+    "explanation": "Die Bedarfsabtauung erkennt den Reif z. B. über steigende Temperaturdifferenz oder den Luftdruckabfall am Verdampfer. So wird nur abgetaut, wenn es nötig ist, das spart Energie."
+  },
+  {
+    "id": "s3-26",
+    "category": "Expansionsorgane",
+    "question": "Was passiert, wenn der TEV-Fühler schlechten Kontakt zur Saugleitung hat?",
+    "correct": "Der Fühler meldet zu warm, das Ventil öffnet zu weit und die Überhitzung wird zu klein",
+    "wrong": [
+      "Das Ventil schließt vollständig",
+      "Die Überhitzung wird zu groß",
+      "Es passiert nichts",
+      "Der Hochdruck steigt stark an",
+      "Das Ventil arbeitet besonders ruhig",
+      "Der Verdampfer wird unterversorgt"
+    ],
+    "explanation": "Ein lose sitzender oder unisolierter Fühler nimmt Umgebungswärme an. Das Ventil glaubt an eine hohe Überhitzung und spritzt zu viel ein, es droht Flüssigkeit im Verdichter."
+  },
+  {
+    "id": "s3-27",
+    "category": "Rohrleitungen & Löten",
+    "question": "Was ist eine Doppelsteigleitung?",
+    "correct": "Zwei parallele Steigleitungen, damit das Öl auch bei Teillast mitgenommen wird",
+    "wrong": [
+      "Zwei Leitungen für den Hochdruck",
+      "Eine Leitung mit doppelwandiger Isolierung",
+      "Zwei getrennte Kältekreise",
+      "Ein Bypass um das Expansionsventil",
+      "Zwei Ölhebebögen direkt hintereinander",
+      "Eine Ersatzleitung für Notfälle"
+    ],
+    "explanation": "Bei Teillast füllt Öl den Bogen vor der größeren Leitung, das Gas strömt nur durch die kleinere und bleibt schnell genug. Bei Volllast sind beide Leitungen offen."
+  },
+  {
+    "id": "s3-28",
+    "category": "Elektrik & Regelung",
+    "question": "Mit welcher Anlaufart lässt sich der Anlaufstrom eines Drehstrommotors verringern?",
+    "correct": "Mit dem Stern-Dreieck-Anlauf",
+    "wrong": [
+      "Mit dem Direktanlauf",
+      "Mit dem Dreieck-Stern-Anlauf",
+      "Durch Vertauschen der Phasen",
+      "Durch Reihenschaltung der Sicherungen",
+      "Durch doppelte Netzspannung",
+      "Mit einem Polwender"
+    ],
+    "explanation": "Im Stern liegt an jeder Wicklung eine kleinere Spannung, der Anlaufstrom sinkt auf etwa ein Drittel. Nach dem Hochlaufen wird auf Dreieck umgeschaltet. Alternativen sind Sanftanlauf oder Teilwicklungsanlauf."
+  },
+  {
+    "id": "s3-29",
+    "category": "Sicherheit",
+    "question": "Was ist bei Ammoniak (R717) besonders zu beachten?",
+    "correct": "Es ist giftig, brennbar und greift Kupfer an",
+    "wrong": [
+      "Es ist völlig ungefährlich",
+      "Es ist geruchlos",
+      "Es wird nur in Haushaltsgeräten verwendet",
+      "Es hat ein sehr hohes GWP",
+      "Es verträgt sich bestens mit Kupfer",
+      "Es gehört zur Sicherheitsgruppe A1"
+    ],
+    "explanation": "Ammoniak ist der Gruppe B2L zugeordnet. Es riecht stechend, sodass Lecks schnell auffallen. Wegen der Korrosion werden Stahlrohre statt Kupfer verwendet."
+  },
+  {
+    "id": "s3-30",
+    "category": "Messen & Fehlersuche",
+    "question": "Woran erkennt man nicht kondensierbare Gase (z. B. Luft) in einer Kälteanlage?",
+    "correct": "Im Stillstand ist der Druck höher als der Sättigungsdruck zur Umgebungstemperatur",
+    "wrong": [
+      "Der Saugdruck ist zu niedrig",
+      "Das Schauglas zeigt grün",
+      "Die Überhitzung ist null",
+      "Der Verdichter läuft auffällig leise",
+      "Der Druck ist niedriger als der Sättigungsdruck",
+      "Die Unterkühlung ist extrem hoch"
+    ],
+    "explanation": "Luft sammelt sich im Verflüssiger und erhöht den Druck zusätzlich zum Dampfdruck des Kältemittels. Nach Temperaturausgleich im Stillstand liegt der gemessene Druck dann über dem Tabellenwert."
+  },
+  {
+    "id": "s3-31",
+    "category": "Physikalische Grundlagen",
+    "question": "Wie lautet die ideale Leistungszahl (Carnot) einer Kältemaschine?",
+    "correct": "T0 / (Tc − T0) mit Temperaturen in Kelvin",
+    "wrong": [
+      "Tc / (Tc − T0) mit Temperaturen in Kelvin",
+      "(Tc − T0) / T0 mit Temperaturen in Kelvin",
+      "T0 / Tc mit Temperaturen in Kelvin",
+      "T0 / (Tc − T0) mit Temperaturen in °C",
+      "Tc − T0 in Kelvin",
+      "Tc · T0 in Kelvin"
+    ],
+    "explanation": "T0 ist die Verdampfungs-, Tc die Verflüssigungstemperatur in Kelvin. Tc / (Tc − T0) wäre die Leistungszahl einer Wärmepumpe. Je kleiner der Temperaturhub, desto effizienter."
+  },
+  {
+    "id": "s3-32",
+    "category": "Kältekreislauf",
+    "question": "Wozu dient ein Ölabscheider in der Druckleitung?",
+    "correct": "Er trennt Öl aus dem Druckgas und führt es zum Verdichter zurück",
+    "wrong": [
+      "Er entfernt Feuchtigkeit",
+      "Er trennt das Kältemittelgemisch in seine Bestandteile",
+      "Er senkt den Verflüssigungsdruck",
+      "Er fängt Flüssigkeit vor dem Verdichter ab",
+      "Er filtert Schmutz in der Saugleitung",
+      "Er dämpft Geräusche im Verflüssiger"
+    ],
+    "explanation": "So gelangt weniger Öl in Verflüssiger und Verdampfer, wo es den Wärmeübergang verschlechtern würde. Besonders wichtig ist das bei Tiefkühlung und langen Rohrleitungen."
+  },
+  {
+    "id": "s3-33",
+    "category": "Kältemittel & Umwelt",
+    "question": "Welches natürliche Kältemittel mit GWP 1 wird in der Gewerbekälte oft transkritisch betrieben?",
+    "correct": "R744 (CO2)",
+    "wrong": [
+      "R134a",
+      "R404A",
+      "R290 (Propan)",
+      "R717 (Ammoniak)",
+      "R1234ze",
+      "R449A"
+    ],
+    "explanation": "CO2 hat einen sehr niedrigen kritischen Punkt (ca. 31 °C). Bei hohen Außentemperaturen arbeitet die Anlage deshalb oberhalb des kritischen Punkts, also transkritisch."
+  },
+  {
+    "id": "s3-34",
+    "category": "Verdichter",
+    "question": "Was ist eine typische Ursache für eine zu hohe Druckgastemperatur?",
+    "correct": "Zu hohe Sauggasüberhitzung oder ein zu hohes Druckverhältnis",
+    "wrong": [
+      "Zu niedrige Sauggasüberhitzung",
+      "Zu viel Öl im Verdichter",
+      "Ein zu niedriger Verflüssigungsdruck",
+      "Ein zu großer Verdampfer",
+      "Ein zu kalter Kühlraum",
+      "Ein volles Schauglas"
+    ],
+    "explanation": "Je wärmer das Sauggas und je höher das Druckverhältnis, desto heißer wird das Druckgas. Zu hohe Temperaturen zersetzen das Öl und schädigen Ventile und Motor."
+  },
+  {
+    "id": "s3-35",
+    "category": "Wärmeübertrager",
+    "question": "Was passiert, wenn ein Luftverdampfer stark vereist ist?",
+    "correct": "Luftstrom, Verdampfungsdruck und Kälteleistung sinken",
+    "wrong": [
+      "Die Kälteleistung steigt",
+      "Der Saugdruck steigt",
+      "Der Verflüssigungsdruck sinkt stark",
+      "Der Raum wird kühler",
+      "Der Verdichter braucht immer mehr Strom",
+      "Die Überhitzung ist immer null"
+    ],
+    "explanation": "Eis isoliert und verengt die Luftwege. Der Verdampfer bekommt weniger Wärme, der Saugdruck fällt. Am Ende kühlt die Anlage den Raum kaum noch."
+  },
+  {
+    "id": "s3-36",
+    "category": "Expansionsorgane",
+    "question": "Woran erkennt man das Pendeln eines Expansionsventils?",
+    "correct": "Überhitzung und Saugdruck schwanken regelmäßig auf und ab",
+    "wrong": [
+      "Die Überhitzung ist dauerhaft hoch",
+      "Das Schauglas ist klar",
+      "Der Hochdruck ist konstant",
+      "Das Ventil pfeift laut",
+      "Der Verdichter steht still",
+      "Die Lüfter drehen schneller"
+    ],
+    "explanation": "Beim Pendeln öffnet und schließt das Ventil abwechselnd zu stark. Ursachen sind z. B. ein überdimensioniertes Ventil, eine schlechte Fühlerposition oder eine zu kleine eingestellte Überhitzung."
+  },
+  {
+    "id": "s3-37",
+    "category": "Rohrleitungen & Löten",
+    "question": "Welches Gas verwendet man für die Festigkeits- und Dichtheitsprüfung einer Kälteanlage?",
+    "correct": "Trockenen Stickstoff",
+    "wrong": [
+      "Sauerstoff",
+      "Druckluft aus dem Werkstattkompressor",
+      "Acetylen",
+      "Das Kältemittel der Anlage",
+      "Propan",
+      "Wasserdampf"
+    ],
+    "explanation": "Stickstoff ist trocken, nicht brennbar und reagiert nicht mit Öl. Druckluft enthält Feuchtigkeit und Sauerstoff, Kältemittel darf zum Abdrücken nicht verwendet werden."
+  },
+  {
+    "id": "s3-38",
+    "category": "Elektrik & Regelung",
+    "question": "Was ist die Hysterese bei einem Thermostat?",
+    "correct": "Die Schaltdifferenz zwischen Einschalt- und Ausschaltpunkt",
+    "wrong": [
+      "Ein Messfehler des Fühlers",
+      "Die Nachlaufzeit der Lüfter",
+      "Der eingestellte Sollwert",
+      "Die Verzögerung durch die Abtauung",
+      "Die Schutzzeit des Verdichters",
+      "Die höchste zulässige Temperatur"
+    ],
+    "explanation": "Ohne Hysterese würde der Thermostat am Sollwert ständig ein- und ausschalten. Mit z. B. 2 K Schaltdifferenz schaltet er bei 4 °C ein und bei 2 °C wieder aus."
+  },
+  {
+    "id": "s3-39",
+    "category": "Sicherheit",
+    "question": "Wie oft muss eine Anlage mit 5 bis unter 50 t CO2-Äquivalent ohne Leckageerkennungssystem auf Dichtheit geprüft werden?",
+    "correct": "Mindestens alle 12 Monate",
+    "wrong": [
+      "Alle 24 Monate",
+      "Alle 6 Monate",
+      "Alle 3 Monate",
+      "Jeden Monat",
+      "Alle 4 Jahre",
+      "Gar nicht"
+    ],
+    "explanation": "Mit einem Leckageerkennungssystem verlängert sich das Intervall in diesem Bereich auf 24 Monate. Ab 50 t gilt alle 6 Monate (mit System 12 Monate)."
+  },
+  {
+    "id": "s3-40",
+    "category": "Messen & Fehlersuche",
+    "question": "Was prüft man mit dem Druckanstiegstest nach dem Evakuieren?",
+    "correct": "Ob der Druck nach dem Abschalten der Vakuumpumpe ansteigt, was auf ein Leck oder Restfeuchte hinweist",
+    "wrong": [
+      "Den Ölstand im Verdichter",
+      "Die benötigte Kältemittelmenge",
+      "Die Stromaufnahme des Verdichters",
+      "Die Raumtemperatur",
+      "Die Lautstärke der Anlage",
+      "Die Überhitzung"
+    ],
+    "explanation": "Steigt der Druck immer weiter an, deutet das auf ein Leck hin. Steigt er nur bis zu einem bestimmten Wert und bleibt dann stehen, verdampft vermutlich noch Restfeuchte."
+  },
+  {
+    "id": "s3-41",
+    "category": "Physikalische Grundlagen",
+    "question": "Wie verändert sich die Kälteleistung, wenn die Verdampfungstemperatur bei gleicher Verflüssigungstemperatur sinkt?",
+    "correct": "Die Kälteleistung sinkt",
+    "wrong": [
+      "Die Kälteleistung steigt",
+      "Die Kälteleistung bleibt gleich",
+      "Die Kälteleistung verdoppelt sich",
+      "Die Leistungszahl steigt",
+      "Die Kälteleistung ist davon unabhängig",
+      "Nur die Lüfterleistung ändert sich"
+    ],
+    "explanation": "Bei tieferer Verdampfung ist das Sauggas weniger dicht. Der Verdichter fördert pro Hub weniger Masse, außerdem steigt das Druckverhältnis. Kälteleistung und Leistungszahl sinken."
+  },
+  {
+    "id": "s3-42",
+    "category": "Kältekreislauf",
+    "question": "Was versteht man unter einer Pump-down-Schaltung?",
+    "correct": "Vor dem Stillstand schließt das Magnetventil, der Verdichter saugt den Verdampfer leer und schaltet über den Niederdruckschalter ab",
+    "wrong": [
+      "Das Kältemittel wird in eine Flasche gepumpt",
+      "Das Kondenswasser wird abgepumpt",
+      "Der Verdichter läuft rückwärts",
+      "Die Anlage wird evakuiert",
+      "Es ist eine Not-Aus-Schaltung",
+      "Das Öl wird aus dem Verdichter abgepumpt"
+    ],
+    "explanation": "Beim Pump-down wird das Kältemittel auf der Hochdruckseite gespeichert. So kann es im Stillstand nicht in den Verdichter wandern und beim Anlauf keinen Flüssigkeitsschlag verursachen."
+  },
+  {
+    "id": "s3-43",
+    "category": "Kältemittel & Umwelt",
+    "question": "Wo liegt ungefähr der kritische Punkt von CO2 (R744)?",
+    "correct": "Bei etwa 31 °C und 73,8 bar",
+    "wrong": [
+      "Bei etwa −56,6 °C und 5,2 bar",
+      "Bei etwa 100 °C und 1 bar",
+      "Bei etwa 96,7 °C und 42,5 bar",
+      "Bei etwa 132 °C und 113 bar",
+      "Bei etwa −20 °C und 20 bar",
+      "Bei etwa 60 °C und 50 bar"
+    ],
+    "explanation": "Oberhalb des kritischen Punkts gibt es keine Verflüssigung mehr. −56,6 °C / 5,2 bar ist der Tripelpunkt von CO2. 96,7 °C gilt für Propan, 132 °C für Ammoniak."
+  },
+  {
+    "id": "s3-44",
+    "category": "Verdichter",
+    "question": "Welche Aufgabe hat ein Öldruck-Differenzschalter?",
+    "correct": "Er schaltet den Verdichter ab, wenn der Öldruck gegenüber dem Kurbelgehäuse zu gering ist",
+    "wrong": [
+      "Er zeigt den Ölstand optisch an",
+      "Er füllt automatisch Öl nach",
+      "Er misst den Saugdruck",
+      "Er begrenzt den Hochdruck",
+      "Er misst die Öltemperatur",
+      "Er meldet das Ölwechsel-Intervall"
+    ],
+    "explanation": "Verdichter mit Ölpumpe brauchen einen Mindest-Öldruck über dem Kurbelgehäusedruck. Baut er sich nach einer Verzögerungszeit nicht auf, schaltet der Schalter zum Schutz der Lager ab."
+  },
+  {
+    "id": "s3-45",
+    "category": "Wärmeübertrager",
+    "question": "Wie ist die Grädigkeit eines luftgekühlten Verflüssigers definiert?",
+    "correct": "Verflüssigungstemperatur minus Lufteintrittstemperatur",
+    "wrong": [
+      "Luftaustrittstemperatur minus Lufteintrittstemperatur",
+      "Druckgastemperatur minus Verflüssigungstemperatur",
+      "Verdampfungstemperatur minus Raumtemperatur",
+      "Die Unterkühlung des Kältemittels",
+      "Außentemperatur minus Innentemperatur",
+      "Flüssigkeitstemperatur minus Umgebungstemperatur"
+    ],
+    "explanation": "Bei luftgekühlten Verflüssigern liegt dieser Wert typischerweise bei etwa 10 bis 15 K. Ein deutlich höherer Wert weist auf Verschmutzung, Luftmangel oder Überfüllung hin."
+  },
+  {
+    "id": "s3-46",
+    "category": "Expansionsorgane",
+    "question": "Welche Folge hat ein zu groß dimensioniertes thermostatisches Expansionsventil?",
+    "correct": "Es neigt zum Pendeln, die Überhitzung wird instabil",
+    "wrong": [
+      "Die Überhitzung ist dauerhaft zu hoch",
+      "Die Anlage hat zu wenig Kältemittel",
+      "Der Hochdruck sinkt stark",
+      "Das Öl geht verloren",
+      "Der Verdichter läuft nicht an",
+      "Es hat keine Folgen"
+    ],
+    "explanation": "Ein zu großes Ventil reagiert schon bei kleinen Hubänderungen mit großen Mengenänderungen. Es überschwingt und regelt unruhig, besonders im Teillastbetrieb."
+  },
+  {
+    "id": "s3-47",
+    "category": "Rohrleitungen & Löten",
+    "question": "Warum ist Sauerstoff zum Abdrücken von Kälteanlagen streng verboten?",
+    "correct": "Sauerstoff kann zusammen mit Öl explodieren",
+    "wrong": [
+      "Weil Sauerstoff zu teuer ist",
+      "Weil Sauerstoff zu schwer ist",
+      "Weil Sauerstoff zu kalt ist",
+      "Weil die Lötstellen davon weich werden",
+      "Weil die Manometer falsch anzeigen",
+      "Weil Sauerstoff zu feucht ist"
+    ],
+    "explanation": "Unter Druck reagiert reiner Sauerstoff heftig mit Öl und Fett. Es kann zur Selbstentzündung und Explosion kommen. Deshalb nur trockenen Stickstoff verwenden."
+  },
+  {
+    "id": "s3-48",
+    "category": "Elektrik & Regelung",
+    "question": "Wozu dienen Mindestlauf- und Mindeststillstandszeiten in der Verdichtersteuerung?",
+    "correct": "Sie begrenzen das Takten und ermöglichen Druckausgleich und Ölrückführung",
+    "wrong": [
+      "Sie sparen Strom während der Abtauung",
+      "Sie steuern die Lüfterdrehzahl",
+      "Sie verhindern Kältemittelverlust",
+      "Sie kühlen den Schaltschrank",
+      "Sie lösen einen Alarm aus",
+      "Sie schalten die Beleuchtung"
+    ],
+    "explanation": "Eine Mindestlaufzeit sorgt dafür, dass das Öl zurückkommt. Eine Stillstandszeit lässt Drücke ausgleichen und den Motor abkühlen. Beides verlängert die Lebensdauer des Verdichters."
+  },
+  {
+    "id": "s3-49",
+    "category": "Sicherheit",
+    "question": "Wie lange müssen Aufzeichnungen nach der F-Gase-Verordnung mindestens aufbewahrt werden?",
+    "correct": "Mindestens 5 Jahre",
+    "wrong": [
+      "1 Jahr",
+      "2 Jahre",
+      "10 Jahre",
+      "30 Tage",
+      "6 Monate",
+      "Gar nicht"
+    ],
+    "explanation": "Betreiber müssen u. a. Kältemittelart, Füllmenge, nachgefüllte und zurückgewonnene Mengen sowie Ergebnisse der Dichtheitsprüfungen dokumentieren und mindestens 5 Jahre aufbewahren."
+  },
+  {
+    "id": "s3-50",
+    "category": "Messen & Fehlersuche",
+    "question": "Warum misst man das Vakuum mit einem Vakuummeter und nicht mit der Monteurhilfe?",
+    "correct": "Nur das Vakuummeter misst im Bereich weniger Millibar bzw. Mikron genau",
+    "wrong": [
+      "Weil es die Kältemittelart anzeigt",
+      "Weil es den Strom der Pumpe misst",
+      "Weil die Vakuumpumpe damit schneller arbeitet",
+      "Weil es den Ölstand anzeigt",
+      "Weil es die Druckprüfung ersetzt",
+      "Weil es die Überhitzung misst"
+    ],
+    "explanation": "Normale Manometer zeigen im Vakuumbereich nur grob an. Ob wirklich unter 1 mbar erreicht ist, lässt sich nur mit einem Vakuummeter zuverlässig feststellen."
+  }
+]

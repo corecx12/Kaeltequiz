@@ -1,0 +1,752 @@
+[
+  {
+    "id": "s2-01",
+    "category": "Physikalische Grundlagen",
+    "question": "Wie nennt man die Wärme, die beim Verdampfen ohne Temperaturänderung aufgenommen wird?",
+    "correct": "Latente Wärme (Verdampfungswärme)",
+    "wrong": [
+      "Sensible Wärme",
+      "Strahlungswärme",
+      "Reibungswärme",
+      "Spezifische Wärmekapazität",
+      "Kontaktwärme",
+      "Restwärme"
+    ],
+    "explanation": "Latente (verborgene) Wärme ändert den Aggregatzustand, nicht die Temperatur. Sensible (fühlbare) Wärme dagegen ändert die Temperatur eines Stoffes."
+  },
+  {
+    "id": "s2-02",
+    "category": "Kältekreislauf",
+    "question": "Was versteht man unter der Überhitzung im Kältekreislauf?",
+    "correct": "Die Differenz zwischen der Sauggastemperatur und der Verdampfungstemperatur",
+    "wrong": [
+      "Die Differenz zwischen Verflüssigungstemperatur und Flüssigkeitstemperatur",
+      "Eine zu heiße Druckgasleitung",
+      "Einen überhitzten Verdichtermotor",
+      "Eine Raumtemperatur über dem Sollwert",
+      "Die Differenz zwischen Hoch- und Niederdruck",
+      "Die Differenz zwischen Außen- und Raumtemperatur"
+    ],
+    "explanation": "Ist das Kältemittel vollständig verdampft, erwärmt es sich weiter. Diese Erwärmung über die Verdampfungstemperatur hinaus heißt Überhitzung. Sie zeigt, dass nur Dampf zum Verdichter strömt."
+  },
+  {
+    "id": "s2-03",
+    "category": "Kältemittel & Umwelt",
+    "question": "Was ist ein zeotropes Kältemittelgemisch?",
+    "correct": "Ein Gemisch, das beim Verdampfen und Verflüssigen einen Temperaturgleit hat",
+    "wrong": [
+      "Ein reiner Einzelstoff",
+      "Ein Gemisch, das sich wie ein Einzelstoff verhält",
+      "Ein nicht brennbares natürliches Kältemittel",
+      "Ein Kältemittel, das nur mit Öl funktioniert",
+      "Ein festes Kältemittel",
+      "Ein Kältemittel ohne Treibhauspotenzial"
+    ],
+    "explanation": "Die Bestandteile eines zeotropen Gemischs sieden bei unterschiedlichen Temperaturen. Dadurch ändert sich die Temperatur beim Verdampfen trotz gleichem Druck. Beispiel: R407C."
+  },
+  {
+    "id": "s2-04",
+    "category": "Verdichter",
+    "question": "Welche Verdichterbauart arbeitet mit zwei ineinandergreifenden Spiralen?",
+    "correct": "Der Scrollverdichter",
+    "wrong": [
+      "Der Hubkolbenverdichter",
+      "Der Schraubenverdichter",
+      "Der Turboverdichter",
+      "Der Rollkolbenverdichter",
+      "Der Flügelzellenverdichter",
+      "Der Membranverdichter"
+    ],
+    "explanation": "Beim Scrollverdichter steht eine Spirale fest, die andere kreist exzentrisch. Die Gastaschen wandern nach innen und werden dabei kleiner, das Gas wird verdichtet."
+  },
+  {
+    "id": "s2-05",
+    "category": "Wärmeübertrager",
+    "question": "Was passiert, wenn der luftgekühlte Verflüssiger stark verschmutzt ist?",
+    "correct": "Der Verflüssigungsdruck steigt",
+    "wrong": [
+      "Der Verflüssigungsdruck sinkt",
+      "Der Saugdruck steigt stark an",
+      "Die Kälteleistung steigt",
+      "Die Unterkühlung steigt deutlich",
+      "Es passiert nichts",
+      "Der Verdichter läuft leiser"
+    ],
+    "explanation": "Schmutz behindert Luftstrom und Wärmeübergang. Die Wärme kann nur bei höherer Temperatur abgegeben werden, also steigen Verflüssigungsdruck und Stromaufnahme."
+  },
+  {
+    "id": "s2-06",
+    "category": "Expansionsorgane",
+    "question": "Nach welcher Größe regelt ein thermostatisches Expansionsventil?",
+    "correct": "Nach der Überhitzung am Verdampferausgang",
+    "wrong": [
+      "Nach der Raumtemperatur",
+      "Nach dem Verflüssigungsdruck",
+      "Nach einer festen Zeitsteuerung",
+      "Nach dem Füllstand im Sammler",
+      "Nach der Stromaufnahme des Verdichters",
+      "Nach dem Öldruck"
+    ],
+    "explanation": "Der Fühler misst die Temperatur am Verdampferausgang, der Verdampfungsdruck wirkt unter der Membran. Aus beidem ergibt sich die Überhitzung, die das Ventil konstant hält."
+  },
+  {
+    "id": "s2-07",
+    "category": "Rohrleitungen & Löten",
+    "question": "Warum muss die Saugleitung isoliert werden?",
+    "correct": "Damit sie keine Wärme aufnimmt und sich kein Schwitzwasser oder Eis bildet",
+    "wrong": [
+      "Zum Schutz vor elektrischem Strom",
+      "Nur zur Schalldämmung",
+      "Um den Druck zu erhöhen",
+      "Damit man das Kältemittel sieht",
+      "Um das Rohr schwerer zu machen",
+      "Damit das Öl schneller fließt"
+    ],
+    "explanation": "Die Saugleitung ist kalt. Ohne Isolierung nimmt sie Wärme auf, die Überhitzung steigt unnötig, und Kondenswasser tropft herunter oder friert fest."
+  },
+  {
+    "id": "s2-08",
+    "category": "Elektrik & Regelung",
+    "question": "Welche Aufgabe hat ein Hochdruckschalter (Druckbegrenzer)?",
+    "correct": "Er schaltet den Verdichter bei zu hohem Druck ab",
+    "wrong": [
+      "Er schaltet den Verdichter bei hohem Druck ein",
+      "Er regelt die Drehzahl der Lüfter",
+      "Er misst die Temperatur",
+      "Er begrenzt den Saugdruck",
+      "Er startet die Abtauung",
+      "Er misst die Luftfeuchte"
+    ],
+    "explanation": "Der Hochdruckschalter ist eine Sicherheitseinrichtung. Er verhindert, dass der Druck z. B. bei Lüfterausfall über den zulässigen Wert steigt."
+  },
+  {
+    "id": "s2-09",
+    "category": "Sicherheit",
+    "question": "Was ist bei Arbeiten an Anlagen mit brennbarem Kältemittel wie R290 besonders wichtig?",
+    "correct": "Zündquellen vermeiden, gut lüften und ein Gaswarngerät benutzen",
+    "wrong": [
+      "Möglichst schnell arbeiten",
+      "Lecks mit einem Feuerzeug suchen",
+      "Eine Schutzbrille reicht völlig aus",
+      "Das Gas zuerst in den Raum ablassen",
+      "Normales Elektrowerkzeug ist überall erlaubt",
+      "Fenster und Türen geschlossen halten"
+    ],
+    "explanation": "Propan bildet schon in kleinen Konzentrationen mit Luft ein zündfähiges Gemisch. Funkenquellen müssen ferngehalten und die Konzentration überwacht werden."
+  },
+  {
+    "id": "s2-10",
+    "category": "Messen & Fehlersuche",
+    "question": "Wie bestimmt man die Überhitzung in der Praxis?",
+    "correct": "Temperatur an der Saugleitung am Verdampferausgang minus Verdampfungstemperatur aus dem Saugdruck",
+    "wrong": [
+      "Druckgastemperatur minus Verflüssigungstemperatur",
+      "Raumtemperatur minus Verdampfungstemperatur",
+      "Saugdruck minus Hochdruck",
+      "Flüssigkeitstemperatur minus Außentemperatur",
+      "Verdampfungstemperatur minus Raumtemperatur",
+      "Hochdruck in Kelvin umgerechnet"
+    ],
+    "explanation": "Den Saugdruck misst man mit dem Manometer und liest die Sättigungstemperatur ab. Mit einem Anlegefühler misst man die Rohrtemperatur. Die Differenz ist die Überhitzung."
+  },
+  {
+    "id": "s2-11",
+    "category": "Physikalische Grundlagen",
+    "question": "Wie verändert sich die Siedetemperatur einer Flüssigkeit, wenn der Druck steigt?",
+    "correct": "Sie steigt",
+    "wrong": [
+      "Sie sinkt",
+      "Sie bleibt immer gleich",
+      "Sie sinkt zuerst und steigt dann",
+      "Sie hängt nur von der Menge der Flüssigkeit ab",
+      "Sie fällt auf 0 °C",
+      "Sie schwankt zufällig"
+    ],
+    "explanation": "Jedem Druck ist eine Siedetemperatur zugeordnet (Dampfdruckkurve). Höherer Druck bedeutet höhere Siedetemperatur. Das nutzt der Kältekreislauf mit seinen zwei Druckniveaus."
+  },
+  {
+    "id": "s2-12",
+    "category": "Kältekreislauf",
+    "question": "Was versteht man unter Unterkühlung?",
+    "correct": "Die Flüssigkeit ist kälter als ihre Verflüssigungstemperatur",
+    "wrong": [
+      "Der Verdampfer ist kälter als der Raum",
+      "Der Dampf ist wärmer als die Verdampfungstemperatur",
+      "Der Raum ist kälter als der Sollwert",
+      "Der Verdichter ist zu kalt",
+      "Das Kältemittel ist gefroren",
+      "Die Saugleitung ist vereist"
+    ],
+    "explanation": "Unterkühlung bedeutet: Das flüssige Kältemittel wurde unter seine Sättigungstemperatur abgekühlt. So verdampft vor dem Expansionsventil nichts vorzeitig."
+  },
+  {
+    "id": "s2-13",
+    "category": "Kältemittel & Umwelt",
+    "question": "Was versteht man unter Temperaturgleit?",
+    "correct": "Die Temperaturänderung beim Verdampfen oder Verflüssigen eines Gemischs bei konstantem Druck",
+    "wrong": [
+      "Den Temperaturanstieg im Verdichter",
+      "Die Differenz zwischen Raum- und Verdampfungstemperatur",
+      "Das langsame Erwärmen des Kühlguts",
+      "Die Abtautemperatur",
+      "Die Schaltdifferenz des Thermostats",
+      "Die Unterkühlung im Verflüssiger"
+    ],
+    "explanation": "Bei zeotropen Gemischen verdampft zuerst bevorzugt der leichter siedende Anteil. Die Siedetemperatur steigt dadurch während der Verdampfung an – das ist der Temperaturgleit."
+  },
+  {
+    "id": "s2-14",
+    "category": "Verdichter",
+    "question": "Warum soll ein Verdichter nicht zu häufig ein- und ausschalten (takten)?",
+    "correct": "Häufige Anläufe belasten Motor und Mechanik und verschlechtern die Ölversorgung",
+    "wrong": [
+      "Weil bei jedem Start Kältemittel verbraucht wird",
+      "Weil dann die Lamellen garantiert vereisen",
+      "Weil der Strom pro Schaltvorgang abgerechnet wird",
+      "Weil sich das Kältemittel sonst in Wasser umwandelt",
+      "Weil der Verflüssiger sonst platzt",
+      "Das ist kein Problem, Takten schadet nicht"
+    ],
+    "explanation": "Beim Anlauf fließt ein hoher Strom, der den Motor erwärmt. Außerdem kann bei kurzen Laufzeiten das Öl nicht ausreichend zurückfließen. Deshalb werden Mindestlauf- und Stillstandszeiten eingestellt."
+  },
+  {
+    "id": "s2-15",
+    "category": "Wärmeübertrager",
+    "question": "Was ist ein Plattenwärmeübertrager?",
+    "correct": "Ein Wärmeübertrager aus vielen gestapelten, geprägten Platten",
+    "wrong": [
+      "Ein Rohrverdampfer mit Lamellen",
+      "Ein offenes Kühlregal",
+      "Eine elektrische Heizplatte",
+      "Eine Platte für die Abtauung",
+      "Eine Isolierplatte für Kühlräume",
+      "Ein Schauglas in Plattenform"
+    ],
+    "explanation": "Zwischen den Platten strömen abwechselnd die beiden Medien, z. B. Kältemittel und Wasser. Plattenwärmeübertrager sind sehr kompakt und leistungsstark."
+  },
+  {
+    "id": "s2-16",
+    "category": "Expansionsorgane",
+    "question": "Wo wird der Fühler des thermostatischen Expansionsventils befestigt?",
+    "correct": "An der Saugleitung direkt am Verdampferausgang",
+    "wrong": [
+      "An der Flüssigkeitsleitung",
+      "An der Druckleitung",
+      "Am Verdichterkopf",
+      "Am Verflüssiger",
+      "Frei in der Raumluft",
+      "Am Kältemittelsammler"
+    ],
+    "explanation": "Der Fühler muss guten Kontakt zur Saugleitung haben und gut isoliert sein. Bei waagerechten Rohren wird er seitlich angebracht, nicht unten, wo sich Öl sammelt."
+  },
+  {
+    "id": "s2-17",
+    "category": "Rohrleitungen & Löten",
+    "question": "Welches Lot wird für Kupfer-Kupfer-Verbindungen in der Kältetechnik üblicherweise verwendet?",
+    "correct": "Phosphorhaltiges Hartlot (z. B. mit Silberanteil)",
+    "wrong": [
+      "Zinn-Blei-Weichlot",
+      "Stahl-Schweißdraht",
+      "Aluminiumlot",
+      "Zweikomponentenkleber",
+      "Silikon",
+      "Elektronik-Lötzinn"
+    ],
+    "explanation": "Kältetechnische Verbindungen müssen hohe Drücke und Vibrationen aushalten. Deshalb wird hart gelötet. Phosphorhaltige Hartlote sind für Kupfer-Kupfer ideal."
+  },
+  {
+    "id": "s2-18",
+    "category": "Elektrik & Regelung",
+    "question": "Wovor schützt ein Motorschutzschalter?",
+    "correct": "Vor Überlast und Kurzschluss des Motors",
+    "wrong": [
+      "Vor zu hoher Raumtemperatur",
+      "Vor falscher Drehrichtung",
+      "Vor zu niedriger Spannung im ganzen Haus",
+      "Er schützt Personen vor Fehlerströmen",
+      "Vor zu hohem Kältemitteldruck",
+      "Vor Feuchtigkeit im Schaltschrank"
+    ],
+    "explanation": "Der Motorschutzschalter hat einen thermischen Auslöser für Überlast und einen magnetischen für Kurzschluss. Der Strom wird auf den Nennstrom des Motors eingestellt."
+  },
+  {
+    "id": "s2-19",
+    "category": "Sicherheit",
+    "question": "Was regelt die Norm EN 378?",
+    "correct": "Sicherheits- und Umweltanforderungen an Kälteanlagen und Wärmepumpen",
+    "wrong": [
+      "Die Elektroinstallation in Wohngebäuden",
+      "Die Qualität von Trinkwasser",
+      "Das Schweißen von Stahlträgern",
+      "Den Gerüstbau",
+      "Den Brandschutz von Türen",
+      "Die Preise von Kältemitteln"
+    ],
+    "explanation": "Die EN 378 behandelt u. a. Planung, Bau, Prüfung, Betrieb und Instandhaltung von Kälteanlagen, Füllmengengrenzen und Aufstellungsräume."
+  },
+  {
+    "id": "s2-20",
+    "category": "Messen & Fehlersuche",
+    "question": "Wie bestimmt man die Unterkühlung?",
+    "correct": "Verflüssigungstemperatur aus dem Hochdruck minus Temperatur der Flüssigkeitsleitung",
+    "wrong": [
+      "Sauggastemperatur minus Verdampfungstemperatur",
+      "Außentemperatur minus Flüssigkeitstemperatur",
+      "Druckgastemperatur minus Verflüssigungstemperatur",
+      "Raumtemperatur minus Verdampfungstemperatur",
+      "Hochdruck minus Niederdruck",
+      "Verdampfungstemperatur minus Flüssigkeitstemperatur"
+    ],
+    "explanation": "Man misst den Hochdruck, liest die Verflüssigungstemperatur ab und misst die Temperatur der Flüssigkeitsleitung nach dem Verflüssiger. Die Differenz ist die Unterkühlung."
+  },
+  {
+    "id": "s2-21",
+    "category": "Physikalische Grundlagen",
+    "question": "In welcher Einheit wird die Kälteleistung angegeben?",
+    "correct": "Watt bzw. Kilowatt (kW)",
+    "wrong": [
+      "Bar",
+      "Kelvin",
+      "Kilogramm",
+      "Kilowattstunden (kWh)",
+      "Pascal",
+      "Kubikmeter pro Stunde"
+    ],
+    "explanation": "Die Kälteleistung ist eine Wärmeleistung, also Energie pro Zeit. Kilowattstunden sind dagegen eine Energiemenge, keine Leistung."
+  },
+  {
+    "id": "s2-22",
+    "category": "Kältekreislauf",
+    "question": "Welche Leitung verbindet den Verdampfer mit dem Verdichter?",
+    "correct": "Die Saugleitung",
+    "wrong": [
+      "Die Druckleitung",
+      "Die Flüssigkeitsleitung",
+      "Die Einspritzleitung",
+      "Die Ölrückführleitung",
+      "Die Kondensatleitung",
+      "Die Heißgas-Bypassleitung"
+    ],
+    "explanation": "Über die Saugleitung saugt der Verdichter den Dampf aus dem Verdampfer ab. Die Druckleitung führt vom Verdichter zum Verflüssiger, die Flüssigkeitsleitung vom Verflüssiger zum Expansionsventil."
+  },
+  {
+    "id": "s2-23",
+    "category": "Kältemittel & Umwelt",
+    "question": "Wie müssen zeotrope Kältemittel wie R407C aus der Flasche entnommen werden?",
+    "correct": "Flüssig",
+    "wrong": [
+      "Gasförmig",
+      "Beliebig, das spielt keine Rolle",
+      "Nur gasförmig über die Saugseite",
+      "Fest",
+      "Mit Wasser gemischt",
+      "In Öl gelöst"
+    ],
+    "explanation": "Bei gasförmiger Entnahme würden die Bestandteile unterschiedlich stark verdampfen und die Zusammensetzung in der Anlage wäre falsch. Deshalb immer flüssig entnehmen und dosiert einfüllen."
+  },
+  {
+    "id": "s2-24",
+    "category": "Verdichter",
+    "question": "Wozu dient eine Kurbelwannenheizung?",
+    "correct": "Sie hält das Öl im Stillstand warm, damit sich kein Kältemittel darin anreichert",
+    "wrong": [
+      "Sie heizt den Kühlraum beim Abtauen",
+      "Sie schützt das Kühlwasser vor Frost",
+      "Sie erhöht im Betrieb den Saugdruck",
+      "Sie ersetzt die Abtauheizung",
+      "Sie heizt das Druckgas nach",
+      "Sie trocknet das Kältemittel"
+    ],
+    "explanation": "Kältemittel wandert im Stillstand zum kältesten Punkt und löst sich im Öl. Beim Start schäumt das Öl dann auf, die Schmierung leidet. Die Heizung hält das Öl wärmer als das übrige System."
+  },
+  {
+    "id": "s2-25",
+    "category": "Wärmeübertrager",
+    "question": "Welche Abtauart nutzt das heiße Druckgas des Verdichters?",
+    "correct": "Die Heißgasabtauung",
+    "wrong": [
+      "Die elektrische Abtauung",
+      "Die Umluftabtauung",
+      "Die Wasserabtauung",
+      "Die Soleabtauung",
+      "Die manuelle Abtauung",
+      "Die Ultraschallabtauung"
+    ],
+    "explanation": "Bei der Heißgasabtauung wird heißes Druckgas direkt in den Verdampfer geleitet und taut ihn von innen ab. Das geht schnell und spart Energie gegenüber Heizstäben."
+  },
+  {
+    "id": "s2-26",
+    "category": "Expansionsorgane",
+    "question": "Wozu dient der äußere Druckausgleich am thermostatischen Expansionsventil?",
+    "correct": "Er berücksichtigt den Druckabfall im Verdampfer",
+    "wrong": [
+      "Er führt Öl zurück zum Verdichter",
+      "Er misst den Verflüssigungsdruck",
+      "Er füllt die Fühlerfüllung nach",
+      "Er lässt Kältemittel ins Freie ab",
+      "Er startet die Abtauung",
+      "Er versorgt das Schauglas"
+    ],
+    "explanation": "Bei großen Verdampfern oder Verteilern ist der Druck am Ausgang deutlich niedriger als am Eingang. Der äußere Druckausgleich nimmt den Druck am Ausgang ab, so wird die Überhitzung richtig geregelt."
+  },
+  {
+    "id": "s2-27",
+    "category": "Rohrleitungen & Löten",
+    "question": "Warum braucht man beim Hartlöten Kupfer-Kupfer mit Phosphorlot meist kein Flussmittel?",
+    "correct": "Der Phosphor im Lot wirkt selbst als Flussmittel",
+    "wrong": [
+      "Weil Kupfer niemals oxidiert",
+      "Weil der Stickstoff außen das Flussmittel ersetzt",
+      "Weil Flussmittel verboten ist",
+      "Weil das Lot gar nicht schmilzt",
+      "Weil das Rohr nicht heiß genug wird",
+      "Weil das Kältemittel die Lötstelle später reinigt"
+    ],
+    "explanation": "Der Phosphor reduziert die Oxide auf dem Kupfer. Bei Messing, Stahl oder Edelstahl wird dagegen ein Flussmittel benötigt, das danach gründlich entfernt werden muss."
+  },
+  {
+    "id": "s2-28",
+    "category": "Elektrik & Regelung",
+    "question": "Wozu dient ein Frequenzumrichter am Verdichter?",
+    "correct": "Zur Drehzahlregelung und damit zur Anpassung der Kälteleistung",
+    "wrong": [
+      "Er erhöht die Netzspannung auf 400 V",
+      "Er ändert nur die Drehrichtung",
+      "Er schützt vor Kurzschluss",
+      "Er steuert die Abtauung",
+      "Er misst die Kältemittelmenge",
+      "Er macht aus Gleichstrom Licht"
+    ],
+    "explanation": "Mit dem Frequenzumrichter läuft der Verdichter nur so schnell, wie Kälte gebraucht wird. Das spart Energie und reduziert das Takten."
+  },
+  {
+    "id": "s2-29",
+    "category": "Sicherheit",
+    "question": "Was ist bei einem größeren Kältemittelaustritt in einem Raum zuerst zu tun?",
+    "correct": "Den Raum verlassen, lüften und den Bereich absichern",
+    "wrong": [
+      "Sofort ohne Lüftung im Raum das Leck suchen",
+      "Mit einem Feuerzeug nach dem Leck suchen",
+      "Sofort Kältemittel nachfüllen",
+      "Das Licht ausschalten und im Raum warten",
+      "Wasser auf die Leckstelle gießen",
+      "Den Verdichter neu starten"
+    ],
+    "explanation": "Zuerst kommt der Personenschutz: Es besteht Erstickungsgefahr und je nach Kältemittel auch Vergiftungs- oder Brandgefahr. Erst nach dem Lüften wird die Ursache gesucht."
+  },
+  {
+    "id": "s2-30",
+    "category": "Messen & Fehlersuche",
+    "question": "Bis zu welchem Druck sollte eine Anlage beim Evakuieren mindestens abgesenkt werden (Richtwert)?",
+    "correct": "Unter 1 mbar absolut",
+    "wrong": [
+      "1 bar absolut",
+      "0 bar Überdruck",
+      "100 mbar absolut",
+      "500 mbar absolut",
+      "−0,5 bar Überdruck",
+      "10 bar absolut"
+    ],
+    "explanation": "Erst bei sehr niedrigem Druck verdampft Wasser bei Raumtemperatur und lässt sich absaugen. Gemessen wird mit einem Vakuummeter, nicht mit dem normalen Manometer."
+  },
+  {
+    "id": "s2-31",
+    "category": "Physikalische Grundlagen",
+    "question": "Wie viel Pascal entspricht 1 bar?",
+    "correct": "100 000 Pa",
+    "wrong": [
+      "1 000 Pa",
+      "10 000 Pa",
+      "1 000 000 Pa",
+      "101 325 Pa",
+      "100 Pa",
+      "1 Pa"
+    ],
+    "explanation": "1 bar = 100 000 Pa = 0,1 MPa. Der Wert 101 325 Pa ist der Normluftdruck (1 atm), nicht genau 1 bar."
+  },
+  {
+    "id": "s2-32",
+    "category": "Kältekreislauf",
+    "question": "Wie ist die Temperatur des Druckgases direkt nach dem Verdichter im Vergleich zur Verflüssigungstemperatur?",
+    "correct": "Höher, das Druckgas ist überhitzt",
+    "wrong": [
+      "Niedriger",
+      "Genau gleich",
+      "Immer unter 0 °C",
+      "Immer genau Raumtemperatur",
+      "Gleich der Verdampfungstemperatur",
+      "Sie schwankt um 0 °C"
+    ],
+    "explanation": "Beim Verdichten wird dem Dampf Energie zugeführt. Er verlässt den Verdichter stark überhitzt und muss im Verflüssiger zuerst enthitzt werden, bevor er sich verflüssigt."
+  },
+  {
+    "id": "s2-33",
+    "category": "Kältemittel & Umwelt",
+    "question": "Welche EU-Verordnung regelt den Umgang mit fluorierten Treibhausgasen?",
+    "correct": "Die F-Gase-Verordnung",
+    "wrong": [
+      "Die Druckgeräterichtlinie",
+      "Die Niederspannungsrichtlinie",
+      "Die Trinkwasserverordnung",
+      "Das Arbeitszeitgesetz",
+      "Die Straßenverkehrsordnung",
+      "Die Baustellenverordnung"
+    ],
+    "explanation": "Die F-Gase-Verordnung (aktuell (EU) 2024/573) regelt u. a. Dichtheitsprüfungen, Zertifizierung des Personals, Verbote für bestimmte Kältemittel und die schrittweise Reduzierung der HFKW-Mengen."
+  },
+  {
+    "id": "s2-34",
+    "category": "Verdichter",
+    "question": "Was ist ein halbhermetischer Verdichter?",
+    "correct": "Motor und Verdichter sitzen in einem gemeinsamen, verschraubten und damit zu öffnenden Gehäuse",
+    "wrong": [
+      "Motor und Verdichter sind komplett verschweißt",
+      "Ein offener Verdichter mit Wellendichtung",
+      "Ein Verdichter, der nur halb mit Öl gefüllt ist",
+      "Ein Verdichter ohne Ölsumpf",
+      "Ein Verdichter mit halbem Hubraum",
+      "Ein Verdichter, der nur mit halber Drehzahl läuft"
+    ],
+    "explanation": "Halbhermetische Verdichter lassen sich öffnen und reparieren, z. B. Ventilplatten tauschen. Es gibt keine nach außen geführte Welle, die abgedichtet werden müsste."
+  },
+  {
+    "id": "s2-35",
+    "category": "Wärmeübertrager",
+    "question": "Wozu dient die Heizung von Tropfwanne und Ablaufleitung am Tiefkühlverdampfer?",
+    "correct": "Sie verhindert, dass das Tauwasser wieder einfriert",
+    "wrong": [
+      "Sie heizt den Kühlraum",
+      "Sie verdampft das Kältemittel",
+      "Sie erwärmt das Öl",
+      "Sie heizt den Verdichter vor",
+      "Sie reinigt die Lamellen",
+      "Sie erhöht die Luftfeuchtigkeit"
+    ],
+    "explanation": "Im Tiefkühlraum würde das Tauwasser in Wanne und Ablauf sofort wieder gefrieren. Die Heizung sorgt dafür, dass es vollständig abfließt."
+  },
+  {
+    "id": "s2-36",
+    "category": "Expansionsorgane",
+    "question": "Was ist ein elektronisches Expansionsventil?",
+    "correct": "Ein Ventil, das ein Regler anhand von Druck- und Temperatursensoren ansteuert",
+    "wrong": [
+      "Ein Magnetventil, das nur auf oder zu schaltet",
+      "Ein beheiztes Kapillarrohr",
+      "Ein batteriebetriebenes Ventil ohne Sensoren",
+      "Ein Druckregler für die Saugseite",
+      "Ein Rückschlagventil",
+      "Ein Ventil, das nur von Hand verstellt wird"
+    ],
+    "explanation": "Beim elektronischen Expansionsventil berechnet ein Regler die Überhitzung aus Sensorwerten und öffnet das Ventil z. B. über einen Schrittmotor. Es regelt genauer als ein TEV."
+  },
+  {
+    "id": "s2-37",
+    "category": "Rohrleitungen & Löten",
+    "question": "Warum sollte eine waagerechte Saugleitung mit leichtem Gefälle zum Verdichter verlegt werden?",
+    "correct": "Damit das Öl zum Verdichter zurückfließt",
+    "wrong": [
+      "Damit das Kältemittel schneller strömt",
+      "Damit Flüssigkeit zurück zum Verdampfer läuft",
+      "Nur aus optischen Gründen",
+      "Damit der Druck steigt",
+      "Damit die Isolierung besser hält",
+      "Damit Kondenswasser abläuft"
+    ],
+    "explanation": "Öl wird vom Sauggas mitgenommen. In waagerechten Leitungen hilft ein Gefälle in Strömungsrichtung, damit sich kein Öl in der Leitung sammelt."
+  },
+  {
+    "id": "s2-38",
+    "category": "Elektrik & Regelung",
+    "question": "Was misst man mit einer Strommesszange?",
+    "correct": "Den Strom in einem Leiter, ohne den Stromkreis zu öffnen",
+    "wrong": [
+      "Die Spannung durch Anklemmen an beide Pole",
+      "Den Widerstand einer Wicklung",
+      "Die Temperatur",
+      "Den Druck",
+      "Den Isolationswiderstand",
+      "Die Drehzahl"
+    ],
+    "explanation": "Die Zange umschließt einen einzelnen Leiter und misst das Magnetfeld des Stroms. Werden Hin- und Rückleiter zusammen umfasst, zeigt sie 0 A an."
+  },
+  {
+    "id": "s2-39",
+    "category": "Sicherheit",
+    "question": "Wofür braucht man eine Zertifizierung nach der F-Gase-Verordnung?",
+    "correct": "Für Arbeiten am Kältemittelkreislauf mit fluorierten Kältemitteln, z. B. Installation, Wartung und Dichtheitsprüfung",
+    "wrong": [
+      "Zum Autofahren mit einer Kältemittelflasche",
+      "Für Elektroinstallationen",
+      "Für den Kauf eines Haushaltskühlschranks",
+      "Für die Reinigung von Lüftungsanlagen",
+      "Um Kältemittel ins Freie ablassen zu dürfen",
+      "Zum Ablängen von Kupferrohr"
+    ],
+    "explanation": "Wer an Anlagen mit F-Gasen arbeitet, Dichtheit prüft oder Kältemittel zurückgewinnt, braucht eine entsprechende Sachkunde mit Zertifikat. Auch Betriebe benötigen eine Zertifizierung."
+  },
+  {
+    "id": "s2-40",
+    "category": "Messen & Fehlersuche",
+    "question": "Wozu dient ein Filtertrockner?",
+    "correct": "Er entzieht dem Kältemittel Feuchtigkeit und hält Schmutz zurück",
+    "wrong": [
+      "Er scheidet Öl ab",
+      "Er kühlt das Kältemittel",
+      "Er regelt den Druck",
+      "Er dämpft Geräusche",
+      "Er saugt Luft an",
+      "Er speichert Kältemittel"
+    ],
+    "explanation": "Feuchtigkeit kann am Expansionsventil gefrieren und bildet mit Kältemittel und Öl Säuren. Der Filtertrockner bindet das Wasser und filtert Partikel. Nach jedem Öffnen des Kreislaufs wird er erneuert."
+  },
+  {
+    "id": "s2-41",
+    "category": "Physikalische Grundlagen",
+    "question": "Was gibt die spezifische Wärmekapazität eines Stoffes an?",
+    "correct": "Die Wärmemenge, die 1 kg des Stoffes um 1 K erwärmt",
+    "wrong": [
+      "Die Wärmemenge, die 1 kg des Stoffes verdampft",
+      "Die Temperatur, bei der der Stoff siedet",
+      "Die Wärmemenge, die pro Stunde abgegeben wird",
+      "Die Dichte des Stoffes",
+      "Wie gut der Stoff Wärme leitet",
+      "Den Druck des Stoffes bei 0 °C"
+    ],
+    "explanation": "Wasser hat z. B. eine spezifische Wärmekapazität von ca. 4,19 kJ/(kg·K). Man braucht also 4,19 kJ, um 1 kg Wasser um 1 K zu erwärmen."
+  },
+  {
+    "id": "s2-42",
+    "category": "Kältekreislauf",
+    "question": "Wozu dient ein Kältemittelsammler?",
+    "correct": "Er nimmt flüssiges Kältemittel auf und gleicht Schwankungen der Füllmenge aus",
+    "wrong": [
+      "Er sammelt das Öl aus dem Kreislauf",
+      "Er entzieht dem Kältemittel Feuchtigkeit",
+      "Er erzeugt den Hochdruck",
+      "Er sammelt Dampf vor dem Verdichter",
+      "Er sammelt das Kondenswasser",
+      "Er hält Schmutz zurück"
+    ],
+    "explanation": "Der Sammler sitzt nach dem Verflüssiger. Er speichert Kältemittel, das je nach Betriebszustand nicht im Kreislauf gebraucht wird, und ermöglicht ein Abpumpen bei Reparaturen."
+  },
+  {
+    "id": "s2-43",
+    "category": "Kältemittel & Umwelt",
+    "question": "Welches Kältemittel gehört zur Sicherheitsgruppe A3 (hoch entflammbar)?",
+    "correct": "R290 (Propan)",
+    "wrong": [
+      "R134a",
+      "R744 (CO2)",
+      "R717 (Ammoniak)",
+      "R32",
+      "R1234yf",
+      "R404A"
+    ],
+    "explanation": "Kohlenwasserstoffe wie Propan (R290) und Isobutan (R600a) sind hoch entflammbar (A3). R32 und R1234yf sind A2L, Ammoniak ist B2L, die übrigen sind A1."
+  },
+  {
+    "id": "s2-44",
+    "category": "Verdichter",
+    "question": "Wie wird der Motor bei vielen hermetischen Verdichtern gekühlt?",
+    "correct": "Durch das angesaugte Kältemittel (sauggasgekühlt)",
+    "wrong": [
+      "Durch Kühlwasser",
+      "Durch einen externen Ölkühler",
+      "Durch ein Peltier-Element",
+      "Er wird gar nicht gekühlt",
+      "Durch das heiße Druckgas",
+      "Durch Eis im Gehäuse"
+    ],
+    "explanation": "Das kalte Sauggas strömt am Motor vorbei und nimmt dessen Wärme auf. Deshalb ist eine zu hohe Überhitzung schädlich: Der Motor wird dann schlechter gekühlt."
+  },
+  {
+    "id": "s2-45",
+    "category": "Wärmeübertrager",
+    "question": "Was bezeichnet die Temperaturdifferenz Δt1 bei einem Luftverdampfer?",
+    "correct": "Lufteintrittstemperatur minus Verdampfungstemperatur",
+    "wrong": [
+      "Luftaustrittstemperatur minus Lufteintrittstemperatur",
+      "Verflüssigungstemperatur minus Verdampfungstemperatur",
+      "Raumtemperatur minus Außentemperatur",
+      "Druckgastemperatur minus Sauggastemperatur",
+      "Flüssigkeitstemperatur minus Verdampfungstemperatur",
+      "Kühlguttemperatur minus Raumtemperatur"
+    ],
+    "explanation": "Δt1 ist eine wichtige Auslegungsgröße. Ein großes Δt1 entfeuchtet die Luft stark, ein kleines Δt1 schont empfindliches Kühlgut wie Obst und Gemüse."
+  },
+  {
+    "id": "s2-46",
+    "category": "Expansionsorgane",
+    "question": "Was droht, wenn das Expansionsventil zu weit öffnet und die Überhitzung zu klein wird?",
+    "correct": "Flüssiges Kältemittel kann in den Verdichter gelangen",
+    "wrong": [
+      "Der Verdampfer wird unterversorgt",
+      "Die Überhitzung steigt stark an",
+      "Der Verflüssigungsdruck sinkt stark",
+      "Das Kältemittel gefriert",
+      "Es passiert nichts",
+      "Der Verdichter überhitzt durch zu heißes Sauggas"
+    ],
+    "explanation": "Ohne ausreichende Überhitzung verdampft nicht alles Kältemittel im Verdampfer. Flüssigkeit gelangt in die Saugleitung und gefährdet den Verdichter."
+  },
+  {
+    "id": "s2-47",
+    "category": "Rohrleitungen & Löten",
+    "question": "Was ist ein Ölhebebogen?",
+    "correct": "Ein U-Bogen am Fuß einer Steigleitung, in dem sich Öl sammelt und dann mitgerissen wird",
+    "wrong": [
+      "Ein Bogen zur Schalldämpfung",
+      "Ein Rohrbogen zum Ölwechsel",
+      "Ein Ölabscheider",
+      "Ein Bogen zum Ausgleich der Wärmeausdehnung",
+      "Ein Ablauf für Kondenswasser",
+      "Ein Lötfitting zum Ölnachfüllen"
+    ],
+    "explanation": "Im Ölhebebogen sammelt sich Öl, bis der Querschnitt verengt ist. Das Gas strömt dann schneller und reißt das Öl nach oben mit. Bei hohen Steigleitungen wird etwa alle paar Meter ein Bogen gesetzt."
+  },
+  {
+    "id": "s2-48",
+    "category": "Elektrik & Regelung",
+    "question": "Was passiert bei einem Drehstrommotor, wenn man zwei Außenleiter vertauscht?",
+    "correct": "Die Drehrichtung ändert sich",
+    "wrong": [
+      "Die Drehzahl verdoppelt sich",
+      "Der Motor brennt sofort durch",
+      "Die Spannung halbiert sich",
+      "Es passiert gar nichts",
+      "Der Motor läuft nur noch einphasig",
+      "Der Strom halbiert sich"
+    ],
+    "explanation": "Durch das Vertauschen ändert sich die Richtung des Drehfelds. Bei Scrollverdichtern ist die falsche Drehrichtung schädlich, deshalb werden oft Phasenwächter eingesetzt."
+  },
+  {
+    "id": "s2-49",
+    "category": "Sicherheit",
+    "question": "Warum dürfen Kältemittelflaschen nicht überfüllt werden?",
+    "correct": "Die Flüssigkeit dehnt sich bei Erwärmung aus und die Flasche kann bersten",
+    "wrong": [
+      "Weil sonst das Ventil klemmt",
+      "Nur wegen des zulässigen Transportgewichts",
+      "Weil das Kältemittel sonst schlecht wird",
+      "Weil das Etikett sonst nicht mehr stimmt",
+      "Weil sich die Farbe der Flasche ändert",
+      "Nur aus Zollgründen"
+    ],
+    "explanation": "Ist kein Dampfraum mehr vorhanden, steigt der Druck bei Erwärmung extrem an. Deshalb ist für jede Flasche eine höchstzulässige Füllmenge festgelegt, die man mit der Waage kontrolliert."
+  },
+  {
+    "id": "s2-50",
+    "category": "Messen & Fehlersuche",
+    "question": "Was bedeuten Blasen im Schauglas der Flüssigkeitsleitung bei laufender Anlage meistens?",
+    "correct": "Kältemittelmangel bzw. zu geringe Unterkühlung",
+    "wrong": [
+      "Überfüllung mit Kältemittel",
+      "Zu viel Öl im System",
+      "Die Anlage läuft optimal",
+      "Der Verdichter ist sicher defekt",
+      "Der Saugdruck ist zu hoch",
+      "Die Luftfeuchtigkeit im Raum ist zu hoch"
+    ],
+    "explanation": "Blasen zeigen Dampf in der Flüssigkeitsleitung. Häufigste Ursache ist zu wenig Kältemittel. Kurz nach dem Anlauf oder bei Lastwechseln können Blasen aber auch normal sein."
+  }
+]
