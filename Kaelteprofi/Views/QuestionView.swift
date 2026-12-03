@@ -58,6 +58,8 @@ private struct QuestionContent: View {
         Catalog.tools.filter { store.state.ownedTools.contains($0.id) }
     }
 
+    private var showSecondChanceHint: Bool { presented.firstWrong != nil && !answered && !isExam }
+
     private var showToolBar: Bool { !isShame && !ownedTools.isEmpty && (!answered || isExam) }
 
     var body: some View {
@@ -79,6 +81,7 @@ private struct QuestionContent: View {
                             VStack(spacing: 16) {
                                 questionCard
                                 if presented.tipShown { tipCard }
+                                if showSecondChanceHint { secondChanceCard }
                                 if showToolBar { toolBar }
                                 if showFeedback && !answeredCorrectly { explanationCard }
                             }
@@ -97,6 +100,7 @@ private struct QuestionContent: View {
                         VStack(spacing: 16) {
                             questionCard
                             if presented.tipShown { tipCard }
+                            if showSecondChanceHint { secondChanceCard }
                             answersList
                             if showToolBar { toolBar }
                             if showFeedback && !answeredCorrectly { explanationCard }
@@ -136,9 +140,11 @@ private struct QuestionContent: View {
     private func confirmText(for tool: ToolItem) -> String {
         if isExam {
             let left = GameStore.examMaxJokers - progress.examJokersUsed
-            return "\(tool.effect.title). Das Werkzeug ist danach verbraucht und muss neu gekauft werden. Noch \(left) von \(GameStore.examMaxJokers) Werkzeugen in dieser Prüfung."
+            let only = tool.effect.eliminate == 1 ? "Streicht 1 falsche Antwort" : "Streicht \(tool.effect.eliminate) falsche Antworten"
+            return "\(only) (in der Prüfung wirkt nur das Streichen). Das Werkzeug ist danach verbraucht und muss neu gekauft werden. Noch \(left) von \(GameStore.examMaxJokers) Werkzeugen in dieser Prüfung, höchstens 1 pro Frage."
         }
-        return "\(tool.effect.title). Jedes Werkzeug geht einmal pro Stufe. Richtig mit Werkzeug gibt \(GameStore.coinsWithJoker.signedPoints) Coins."
+        let coins = tool.effect.reveal ? "Diese Frage bringt dann 0 Coins." : "Richtig mit Werkzeug gibt \(GameStore.coinsWithJoker.signedPoints) Coins."
+        return "\(tool.effect.title). Jedes Werkzeug geht einmal pro Stufe, höchstens 1 Werkzeug pro Frage. \(coins)"
     }
 
     // MARK: Fortschritt
@@ -190,6 +196,8 @@ private struct QuestionContent: View {
                 if presented.isRepeat { chip("Wiederholung", Theme.shame, Theme.wrongSoft) }
                 if isExam { chip("Prüfung", Theme.exam, Theme.examSoft) }
                 if presented.shielded { chip("Schutz aktiv", Theme.correct, Theme.correctSoft) }
+                if presented.secondChance { chip("Zweite Chance", Theme.correct, Theme.correctSoft) }
+                if presented.revealed { chip("Lösung gezeigt", Theme.coin, Theme.coinSoft) }
             }
             Text(question.question)
                 .font(.title3.weight(.semibold))
@@ -224,6 +232,21 @@ private struct QuestionContent: View {
         .transition(.opacity)
     }
 
+    private var secondChanceCard: some View {
+        Label {
+            Text("Leider falsch – Zweite Chance: Wähle noch einmal, ohne Abzug.")
+                .foregroundStyle(Theme.textPrimary)
+                .fixedSize(horizontal: false, vertical: true)
+        } icon: {
+            Image(systemName: "arrow.counterclockwise.circle.fill").foregroundStyle(Theme.correct)
+        }
+        .font(.subheadline.weight(.semibold))
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .padding(16)
+        .card(Theme.correctSoft)
+        .transition(.opacity)
+    }
+
     private var answersList: some View {
         VStack(spacing: 12) {
             ForEach(Array(presented.options.enumerated()), id: \.offset) { index, option in
@@ -233,7 +256,7 @@ private struct QuestionContent: View {
                              state: state(for: option)) {
                     select(option)
                 }
-                .disabled(hidden || showFeedback)
+                .disabled(hidden || showFeedback || option == presented.firstWrong)
                 .opacity(hidden ? 0.25 : 1)
                 .overlay {
                     if hidden {
@@ -245,6 +268,7 @@ private struct QuestionContent: View {
     }
 
     private func state(for option: String) -> AnswerButton.AnswerState {
+        if !isExam && option == presented.firstWrong { return .wrong }
         guard let selected = presented.selected else { return .idle }
         if isExam { return option == selected ? .chosen : .idle }
         if option == question.correct { return .correct }
@@ -293,9 +317,11 @@ private struct QuestionContent: View {
                                 Text(tool.effect.shortTitle)
                                     .font(.caption2.weight(.semibold))
                                     .lineLimit(1)
+                                    .minimumScaleFactor(0.7)
                             }
                             .foregroundStyle(availability == .available ? tint : Theme.locked)
-                            .frame(width: 84, height: 60)
+                            .padding(.horizontal, 4)
+                            .frame(width: 96, height: 60)
                             .background(RoundedRectangle(cornerRadius: 12, style: .continuous)
                                 .fill(availability == .available ? Theme.card : Theme.cardRaised))
                             .overlay(RoundedRectangle(cornerRadius: 12, style: .continuous)

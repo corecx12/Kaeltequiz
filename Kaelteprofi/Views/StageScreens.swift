@@ -151,7 +151,7 @@ struct ExamIntroView: View {
             }
 
             Text(usableTools.isEmpty
-                 ? "Du hast keine Streich-Werkzeuge dabei. In der Würth-Werkstatt kannst du welche kaufen."
+                 ? "Du hast keine Streich-Werkzeuge dabei. Bei Würth kannst du welche kaufen."
                  : "Dabei: " + usableTools.map(\.name).joined(separator: ", "))
                 .font(.subheadline)
                 .foregroundStyle(Theme.textSecondary)

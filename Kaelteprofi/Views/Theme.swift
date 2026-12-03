@@ -137,7 +137,9 @@ struct CoinLabel: View {
                 .foregroundStyle(Theme.coin)
             Text(signed ? amount.signedPoints : "\(amount)")
                 .monospacedDigit()
+                .lineLimit(1)
         }
         .font(font)
+        .fixedSize()
     }
 }

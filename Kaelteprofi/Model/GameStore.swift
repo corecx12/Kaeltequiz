@@ -77,6 +77,7 @@ final class GameStore: ObservableObject {
     /// Coins für eine beantwortete Frage (Stufe bzw. Runde der Schande).
     func coinDelta(for presented: PresentedQuestion, correct: Bool) -> Int {
         if !correct { return presented.shielded ? 0 : Self.coinsWrong }
+        if presented.revealed { return 0 }
         if presented.isRepeat { return Self.coinsRepeat }
         return presented.jokerUsed ? Self.coinsWithJoker : Self.coinsFirstTry
     }
@@ -144,13 +145,24 @@ final class GameStore: ObservableObject {
             return nil
         }
 
-        guard cur.selected == nil else { return nil }
-        cur.selected = option
+        guard cur.selected == nil, option != cur.firstWrong else { return nil }
         let correct = option == q.correct
+
+        // Zweite Chance: erste falsche Antwort wird markiert, ohne Abzug noch einmal wählen.
+        if !correct && cur.secondChance && cur.firstWrong == nil {
+            cur.firstWrong = option
+            p.mistakes += 1
+            p.current = cur
+            state.stages[stageIndex] = p
+            save()
+            return false
+        }
+
+        cur.selected = option
         addCoins(coinDelta(for: cur, correct: correct), to: &p)
 
         if correct {
-            if !cur.isRepeat { p.firstTryCorrect += 1 }
+            if !cur.isRepeat && !cur.revealed { p.firstTryCorrect += 1 }
         } else {
             p.mistakes += 1
             if !cur.isRepeat && !cur.shielded && !p.shameQueue.contains(q.id) {
@@ -266,13 +278,13 @@ final class GameStore: ObservableObject {
     // MARK: - Werkzeuge als Joker
 
     enum ToolAvailability: Equatable {
-        case available, used, notInExam, noTip, nothingToRemove, answered, limitReached
+        case available, used, notInExam, noTip, nothingToRemove, answered, limitReached, onePerQuestion
     }
 
     func availability(of tool: ToolItem) -> ToolAvailability {
         guard let p = currentProgress, let cur = p.current, let q = currentQuestion else { return .answered }
         let exam = p.phase == .exam
-        if !exam && cur.selected != nil { return .answered }
+        if !exam && (cur.selected != nil || cur.firstWrong != nil) { return .answered }
         if exam {
             if !tool.effect.usableInExam { return .notInExam }
             if p.examJokersUsed >= Self.examMaxJokers { return .limitReached }
@@ -280,15 +292,16 @@ final class GameStore: ObservableObject {
             if p.phase != .main { return .used }
             if p.toolsUsed.contains(tool.id) { return .used }
         }
-        switch tool.effect {
-        case .eliminateOne, .eliminateTwo:
-            let removable = cur.options.filter { $0 != q.correct && !cur.hidden.contains($0) }
-            if removable.isEmpty { return .nothingToRemove }
-        case .tip:
-            if q.tip == nil { return .noTip }
-            if cur.tipShown { return .used }
-        case .shield:
-            if cur.shielded { return .used }
+        if cur.jokerUsed { return .onePerQuestion }
+        let effect = tool.effect
+        let removable = cur.options.filter { $0 != q.correct && !cur.hidden.contains($0) }
+        let removes = effect.eliminate > 0 || effect.reveal
+        // In der Prüfung wirkt nur der Streich-Teil.
+        if exam && removable.isEmpty { return .nothingToRemove }
+        let onlyTip = effect.tip && !removes && !effect.shield && !effect.secondChance
+        if !exam && onlyTip && q.tip == nil { return .noTip }
+        if !exam && removes && removable.isEmpty && !effect.tip && !effect.shield && !effect.secondChance {
+            return .nothingToRemove
         }
         return .available
     }
@@ -299,18 +312,19 @@ final class GameStore: ObservableObject {
         var p = state.stages[stageIndex]
         guard var cur = p.current, let q = bank.question(cur.questionID) else { return }
 
-        switch tool.effect {
-        case .eliminateOne, .eliminateTwo:
-            let count = tool.effect == .eliminateTwo ? 2 : 1
-            let removable = cur.options.filter { $0 != q.correct && !cur.hidden.contains($0) }.shuffled()
-            for option in removable.prefix(count) {
-                cur.hidden.append(option)
-                if cur.selected == option { cur.selected = nil }
-            }
-        case .tip:
-            cur.tipShown = true
-        case .shield:
-            cur.shielded = true
+        let effect = tool.effect
+        let exam = p.phase == .exam
+        let removable = cur.options.filter { $0 != q.correct && !cur.hidden.contains($0) }.shuffled()
+        let count = effect.reveal ? removable.count : effect.eliminate
+        for option in removable.prefix(count) {
+            cur.hidden.append(option)
+            if cur.selected == option { cur.selected = nil }
+        }
+        if effect.reveal { cur.revealed = true }
+        if !exam {
+            if effect.tip && q.tip != nil { cur.tipShown = true }
+            if effect.shield { cur.shielded = true }
+            if effect.secondChance { cur.secondChance = true }
         }
         cur.jokerUsed = true
 
@@ -325,7 +339,7 @@ final class GameStore: ObservableObject {
         save()
     }
 
-    // MARK: - Würth-Werkstatt
+    // MARK: - Würth
 
     func canAfford(_ price: Int) -> Bool { state.coins >= price }
 

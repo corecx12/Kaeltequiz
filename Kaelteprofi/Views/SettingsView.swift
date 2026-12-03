@@ -57,10 +57,18 @@ struct SettingsView: View {
                     Text("Der Spielstand wird automatisch nach jeder Antwort gespeichert. Exportiere ihn zusätzlich in die Dateien-App (z. B. iCloud Drive), damit er auch eine Neuinstallation übersteht.")
                 }
 
-                Section("Info") {
+                Section {
                     LabeledContent("Fragen", value: "\(store.bank.totalCount)")
                     LabeledContent("Coins", value: "\(store.state.coins)")
                     LabeledContent("Version", value: appVersion)
+                    LabeledContent("Releasedatum", value: releaseDate)
+                } header: {
+                    Text("Info")
+                } footer: {
+                    Text("by coreCX")
+                        .font(.footnote.weight(.semibold))
+                        .frame(maxWidth: .infinity)
+                        .padding(.top, 8)
                 }
             }
             .navigationTitle("Einstellungen")
@@ -107,6 +115,19 @@ struct SettingsView: View {
         let version = Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String ?? "1.0"
         let build = Bundle.main.infoDictionary?["CFBundleVersion"] as? String ?? "1"
         return "\(version) (\(build))"
+    }
+
+    /// Wird beim Bauen in die Info.plist geschrieben; sonst Datum der App-Datei.
+    private var releaseDate: String {
+        if let date = Bundle.main.infoDictionary?["KPReleaseDate"] as? String,
+           !date.isEmpty, !date.hasPrefix("$(") {
+            return date
+        }
+        if let url = Bundle.main.executableURL,
+           let modified = try? url.resourceValues(forKeys: [.contentModificationDateKey]).contentModificationDate {
+            return modified.formatted(date: .numeric, time: .omitted)
+        }
+        return "–"
     }
 
     private var exportFilename: String {

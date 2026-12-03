@@ -37,8 +37,14 @@ struct PresentedQuestion: Codable, Equatable {
     var hidden: [String] = []
     var tipShown = false
     var shielded = false
-    /// Für diese Frage wurde mindestens ein Werkzeug eingesetzt.
+    /// Für diese Frage wurde ein Werkzeug eingesetzt (höchstens eins pro Frage).
     var jokerUsed = false
+    /// Zweite Chance ist aktiv.
+    var secondChance = false
+    /// Erste, falsche Antwort bei aktiver Zweiter Chance.
+    var firstWrong: String? = nil
+    /// Die richtige Antwort wurde durch ein Werkzeug gezeigt.
+    var revealed = false
 
     init(questionID: String, options: [String], selected: String? = nil, isRepeat: Bool) {
         self.questionID = questionID
@@ -48,7 +54,8 @@ struct PresentedQuestion: Codable, Equatable {
     }
 
     enum CodingKeys: String, CodingKey {
-        case questionID, options, selected, isRepeat, hidden, tipShown, shielded, jokerUsed
+        case questionID, options, selected, isRepeat, hidden, tipShown, shielded, jokerUsed,
+             secondChance, firstWrong, revealed
     }
 
     init(from decoder: Decoder) throws {
@@ -61,6 +68,9 @@ struct PresentedQuestion: Codable, Equatable {
         tipShown = c.value(.tipShown, false)
         shielded = c.value(.shielded, false)
         jokerUsed = c.value(.jokerUsed, false)
+        secondChance = c.value(.secondChance, false)
+        firstWrong = try? c.decodeIfPresent(String.self, forKey: .firstWrong)
+        revealed = c.value(.revealed, false)
     }
 }
 

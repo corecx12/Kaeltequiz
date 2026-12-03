@@ -101,7 +101,7 @@ struct HomeView: View {
                 FigureView(worn: store.state.wornClothes)
                     .frame(width: 46, height: 78)
                 VStack(alignment: .leading, spacing: 3) {
-                    Text("Würth-Werkstatt")
+                    Text("Würth")
                         .font(.headline)
                         .foregroundStyle(Theme.textPrimary)
                     Text("Werkzeugeimer \(store.state.ownedTools.count)/\(Catalog.tools.count) · Kleiderschrank \(store.state.ownedClothes.count)/\(Catalog.clothes.count)")

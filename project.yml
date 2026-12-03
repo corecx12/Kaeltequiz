@@ -9,6 +9,7 @@ settings:
     SWIFT_VERSION: "5.0"
     MARKETING_VERSION: "1.0"
     CURRENT_PROJECT_VERSION: "1"
+    KP_RELEASE_DATE: ""
 targets:
   Kaelteprofi:
     type: application
@@ -34,6 +35,7 @@ targets:
         CFBundleName: Kaelteprofi
         CFBundleShortVersionString: $(MARKETING_VERSION)
         CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        KPReleaseDate: $(KP_RELEASE_DATE)
         LSRequiresIPhoneOS: true
         UILaunchScreen:
           UIColorName: LaunchBackground

@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// Die Würth-Werkstatt: Männchen in der Mitte, links der Kleiderschrank,
+/// Würth: Männchen in der Mitte, links der Kleiderschrank,
 /// rechts der Werkzeugeimer.
 struct WorkshopView: View {
     @EnvironmentObject private var store: GameStore
@@ -88,7 +88,7 @@ struct WorkshopView: View {
             .accessibilityLabel("Schließen")
             Spacer()
             VStack(spacing: 2) {
-                Text("Würth-Werkstatt")
+                Text("Würth")
                     .font(.title2.weight(.bold))
                     .foregroundStyle(Theme.textPrimary)
                 Text("Kleidung und Werkzeug")
@@ -324,7 +324,7 @@ struct ToolShopView: View {
                     ForEach(Catalog.tools) { tool in
                         let owned = store.state.ownedTools.contains(tool.id)
                         ShopRow(symbol: tool.symbol, title: tool.name,
-                                subtitle: tool.effect.title + (tool.effect.usableInExam ? " · auch in der Prüfung" : "")) {
+                                subtitle: tool.effect.title + (tool.effect.usableInExam ? " · in der Prüfung: nur Streichen" : "")) {
                             if owned {
                                 Label("Im Eimer", systemImage: "checkmark.circle.fill")
                                     .labelStyle(.iconOnly)
@@ -339,7 +339,7 @@ struct ToolShopView: View {
                         }
                     }
                 } footer: {
-                    Text("In den Stufen kannst du jedes Werkzeug einmal pro Stufe einsetzen, richtig gibt es dann \(GameStore.coinsWithJoker.signedPoints) Coins. In der Runde der Schande gibt es keine Werkzeuge. In der Abschlussprüfung darfst du höchstens \(GameStore.examMaxJokers) Streich-Werkzeuge einsetzen – sie sind danach verbraucht und müssen neu gekauft werden.")
+                    Text("Je teurer, desto stärker. In den Stufen kannst du jedes Werkzeug einmal pro Stufe einsetzen, höchstens 1 Werkzeug pro Frage. Richtig mit Werkzeug gibt \(GameStore.coinsWithJoker.signedPoints) Coins, mit gezeigter Lösung 0 Coins. In der Runde der Schande gibt es keine Werkzeuge. In der Abschlussprüfung darfst du höchstens \(GameStore.examMaxJokers) Streich-Werkzeuge einsetzen (nicht den Lecksucher) – dort wirkt nur das Streichen, danach sind sie verbraucht und müssen neu gekauft werden.")
                 }
             }
             .navigationTitle("Werkzeugeimer")

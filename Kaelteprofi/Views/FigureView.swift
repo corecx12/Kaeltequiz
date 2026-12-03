@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// Das Männchen der Würth-Werkstatt. Startet in Unterhose, gekaufte
+/// Das Männchen bei Würth. Startet in Unterhose, gekaufte
 /// Kleidung wird darübergezeichnet. Gezeichnet in einem 200 × 380 Raster.
 struct FigureView: View {
     var worn: [String]
