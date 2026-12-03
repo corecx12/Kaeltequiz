@@ -6,6 +6,8 @@ struct WorkshopView: View {
     @EnvironmentObject private var store: GameStore
     @Environment(\.dismiss) private var dismiss
     @State private var sheet: Sheet?
+    @State private var renaming = false
+    @State private var draft = ""
 
     enum Sheet: String, Identifiable {
         case clothes, tools, certificates
@@ -25,13 +27,15 @@ struct WorkshopView: View {
                     header
                     certificateWall
                     Spacer(minLength: 0)
-                    HStack(alignment: .bottom, spacing: wide ? 40 : 14) {
+                    HStack(alignment: .bottom, spacing: wide ? 40 : 8) {
                         Button { sheet = .clothes } label: {
                             VStack(spacing: 8) {
                                 WardrobeShape()
-                                    .frame(width: wide ? 120 : 92, height: wide ? 190 : 150)
+                                    .frame(width: wide ? 120 : 80, height: wide ? 190 : 130)
                                 Text("Kleiderschrank")
                                     .font(.subheadline.weight(.semibold))
+                                    .lineLimit(1)
+                                    .minimumScaleFactor(0.7)
                                     .foregroundStyle(Theme.textPrimary)
                             }
                         }
@@ -39,17 +43,20 @@ struct WorkshopView: View {
 
                         VStack(spacing: 6) {
                             FigureView(worn: store.state.wornClothes)
-                                .frame(width: wide ? 160 : 130,
-                                       height: min(geo.size.height * 0.55, wide ? 300 : 260))
+                                .frame(width: wide ? 200 : 170,
+                                       height: min(geo.size.height * 0.62, wide ? 380 : 340))
+                            NameButton { draft = store.state.playerName; renaming = true }
                             toolsAtFeet
                         }
 
                         Button { sheet = .tools } label: {
                             VStack(spacing: 8) {
                                 BucketView(tools: ownedTools, total: store.state.ownedTools.count)
-                                    .frame(width: wide ? 120 : 92, height: wide ? 150 : 120)
+                                    .frame(width: wide ? 120 : 80, height: wide ? 150 : 104)
                                 Text("Werkzeugeimer")
                                     .font(.subheadline.weight(.semibold))
+                                    .lineLimit(1)
+                                    .minimumScaleFactor(0.7)
                                     .foregroundStyle(Theme.textPrimary)
                             }
                         }
@@ -72,6 +79,14 @@ struct WorkshopView: View {
             case .tools: ToolShopView().environmentObject(store)
             case .certificates: CertificateShopView().environmentObject(store)
             }
+        }
+        .alert("Name für dein Männchen", isPresented: $renaming) {
+            TextField("Name", text: $draft)
+                .textInputAutocapitalization(.words)
+            Button("Speichern") { store.setPlayerName(draft) }
+            Button("Abbrechen", role: .cancel) {}
+        } message: {
+            Text("Höchstens \(GameStore.playerNameMaxLength) Zeichen.")
         }
     }
 
@@ -339,47 +354,182 @@ private struct StyleSwatch: View {
     }
 }
 
+/// Großes Männchen mit Namen oben in Kleiderschrank und Werkzeugeimer.
+/// Tippen auf den Namen öffnet das Umbenennen.
+struct PlayerShowcase: View {
+    @EnvironmentObject private var store: GameStore
+    var height: CGFloat = 300
+    var showTools = false
+    @State private var renaming = false
+    @State private var draft = ""
+
+    var body: some View {
+        VStack(spacing: 10) {
+            ZStack(alignment: .bottom) {
+                Ellipse()
+                    .fill(Theme.border.opacity(0.6))
+                    .frame(width: height * 0.42, height: height * 0.06)
+                FigureView(worn: store.state.wornClothes)
+                    .frame(width: height * 0.55, height: height)
+            }
+            NameButton { draft = store.state.playerName; renaming = true }
+            if showTools {
+                let owned = Catalog.tools.filter { store.toolCount($0) > 0 }
+                if owned.isEmpty {
+                    Text("Noch keine Werkzeuge im Eimer")
+                        .font(.caption)
+                        .foregroundStyle(Theme.textSecondary)
+                } else {
+                    ScrollView(.horizontal, showsIndicators: false) {
+                        HStack(spacing: 6) {
+                            ForEach(owned) { tool in
+                                HStack(spacing: 3) {
+                                    Image(systemName: tool.symbol)
+                                    Text("×\(store.toolCount(tool))").monospacedDigit()
+                                }
+                                .font(.caption.weight(.semibold))
+                                .foregroundStyle(Theme.accent)
+                                .padding(.horizontal, 8)
+                                .padding(.vertical, 5)
+                                .background(Capsule().fill(Theme.accentSoft))
+                            }
+                        }
+                        .padding(.horizontal, 16)
+                    }
+                }
+            }
+        }
+        .frame(maxWidth: .infinity)
+        .padding(.vertical, 12)
+        .alert("Name für dein Männchen", isPresented: $renaming) {
+            TextField("Name", text: $draft)
+                .textInputAutocapitalization(.words)
+            Button("Speichern") { store.setPlayerName(draft) }
+            Button("Abbrechen", role: .cancel) {}
+        } message: {
+            Text("Höchstens \(GameStore.playerNameMaxLength) Zeichen.")
+        }
+    }
+}
+
+/// Name des Männchens mit Stift, zum Umbenennen.
+struct NameButton: View {
+    @EnvironmentObject private var store: GameStore
+    var action: () -> Void
+
+    var body: some View {
+        Button {
+            Haptics.tap()
+            action()
+        } label: {
+            HStack(spacing: 6) {
+                Text(store.displayName)
+                    .font(.title3.weight(.bold))
+                    .foregroundStyle(store.state.playerName.isEmpty ? Theme.textSecondary : Theme.textPrimary)
+                    .lineLimit(1)
+                Image(systemName: "pencil")
+                    .font(.subheadline.weight(.semibold))
+                    .foregroundStyle(Theme.accent)
+            }
+            .padding(.horizontal, 14)
+            .padding(.vertical, 6)
+            .background(Capsule().fill(Theme.card))
+            .overlay(Capsule().stroke(Theme.border, lineWidth: 1))
+        }
+        .buttonStyle(PressableStyle())
+        .accessibilityLabel("Name: \(store.displayName). Tippen zum Ändern")
+    }
+}
+
+/// Kachel im Shop-Raster.
+private struct ShopTile<Footer: View>: View {
+    var symbol: String
+    var tint: Color
+    var title: String
+    var subtitle: String
+    var highlighted = false
+    var dimmed = false
+    @ViewBuilder var footer: Footer
+
+    var body: some View {
+        VStack(spacing: 8) {
+            Image(systemName: symbol)
+                .font(.system(size: 26, weight: .semibold))
+                .foregroundStyle(tint)
+                .frame(width: 56, height: 56)
+                .background(RoundedRectangle(cornerRadius: 14, style: .continuous).fill(Theme.cardRaised))
+            Text(title)
+                .font(.subheadline.weight(.semibold))
+                .foregroundStyle(Theme.textPrimary)
+                .multilineTextAlignment(.center)
+                .lineLimit(2)
+                .minimumScaleFactor(0.8)
+            Text(subtitle)
+                .font(.caption)
+                .foregroundStyle(Theme.textSecondary)
+                .multilineTextAlignment(.center)
+                .lineLimit(3)
+                .fixedSize(horizontal: false, vertical: true)
+            Spacer(minLength: 0)
+            footer
+        }
+        .padding(12)
+        .frame(maxWidth: .infinity, minHeight: 190)
+        .background(RoundedRectangle(cornerRadius: 16, style: .continuous).fill(Theme.card))
+        .overlay(RoundedRectangle(cornerRadius: 16, style: .continuous)
+            .stroke(highlighted ? Theme.correct : Theme.border, lineWidth: highlighted ? 2 : 1))
+        .opacity(dimmed ? 0.6 : 1)
+    }
+}
+
+private let shopColumns = [GridItem(.adaptive(minimum: 150), spacing: 12)]
+
 struct ClothingShopView: View {
     @EnvironmentObject private var store: GameStore
     @Environment(\.dismiss) private var dismiss
     @State private var pending: ClothingItem?
+    @State private var stage = 0
 
     private static let styleNames = ["grün mit Streifen", "grau und hellblau", "dunkelblau mit Reflektoren", "schwarz und gold"]
 
+    private var unlocked: Bool { store.state.allCompleted || stage <= store.state.currentStage }
+
     var body: some View {
         NavigationStack {
-            List {
-                Section {
-                    HStack {
-                        Spacer()
-                        FigureView(worn: store.state.wornClothes)
-                            .frame(width: 110, height: 200)
-                        Spacer()
-                    }
-                    .listRowBackground(Color.clear)
-                } footer: {
-                    Text("Teile aller Stufen lassen sich frei kombinieren. Pro Körperstelle passt ein Teil, z. B. Helm oder Cap, T-Shirt oder Polo, eine Jacke. Warnweste und Stirnlampe kommen dazu.")
-                }
+            ScrollView {
+                VStack(spacing: 14) {
+                    PlayerShowcase(height: 300)
 
-                ForEach(0..<Stages.count, id: \.self) { stage in
-                    let title = Stages.all[stage].title
-                    let unlocked = store.state.allCompleted || stage <= store.state.currentStage
-                    Section {
-                        ForEach(Catalog.clothes.filter { $0.stage == stage }) { item in
-                            row(item, unlocked: unlocked, stageTitle: title)
+                    Picker("Stufe", selection: $stage) {
+                        ForEach(0..<Stages.count, id: \.self) { i in
+                            Text(Stages.all[i].title).tag(i)
                         }
-                    } header: {
-                        HStack(spacing: 8) {
-                            StyleSwatch(stage: stage)
-                            Text(title)
-                            Spacer()
-                            if !unlocked { LockedBadge(text: "ab \(title)") }
-                        }
-                    } footer: {
-                        Text("Ausführung: \(Self.styleNames[min(stage, Self.styleNames.count - 1)])")
                     }
+                    .pickerStyle(.segmented)
+
+                    HStack(spacing: 8) {
+                        StyleSwatch(stage: stage)
+                        Text("Ausführung: \(Self.styleNames[min(stage, Self.styleNames.count - 1)])")
+                            .font(.footnote)
+                            .foregroundStyle(Theme.textSecondary)
+                        Spacer()
+                        if !unlocked { LockedBadge(text: "ab \(Stages.all[stage].title)") }
+                    }
+
+                    LazyVGrid(columns: shopColumns, spacing: 12) {
+                        ForEach(Catalog.clothes.filter { $0.stage == stage }) { item in
+                            tile(item)
+                        }
+                    }
+
+                    Text("Teile aller Stufen lassen sich frei kombinieren. Pro Körperstelle passt ein Teil, z. B. Helm oder Cap, T-Shirt oder Polo, eine Jacke. Warnweste und Stirnlampe kommen dazu.")
+                        .font(.footnote)
+                        .foregroundStyle(Theme.textSecondary)
+                        .frame(maxWidth: .infinity, alignment: .leading)
                 }
+                .padding(16)
             }
+            .background(Theme.background.ignoresSafeArea())
             .navigationTitle("Kleiderschrank")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
@@ -390,6 +540,7 @@ struct ClothingShopView: View {
                     Button("Fertig") { dismiss() }
                 }
             }
+            .onAppear { stage = min(store.state.currentStage, Stages.count - 1) }
             .alert(item: $pending) { item in
                 Alert(title: Text("\(item.name) (\(Stages.all[item.stage].title)) kaufen?"),
                       message: Text("Für \(item.price) Coins. Zurückgeben ist nicht möglich."),
@@ -402,21 +553,27 @@ struct ClothingShopView: View {
     }
 
     @ViewBuilder
-    private func row(_ item: ClothingItem, unlocked: Bool, stageTitle: String) -> some View {
+    private func tile(_ item: ClothingItem) -> some View {
         let owned = store.state.ownedClothes.contains(item.id)
+        let worn = store.isWorn(item)
         let style = OutfitStyle.forStage(item.stage)
-        ShopRow(symbol: item.symbol, title: item.name,
-                subtitle: owned ? (store.isWorn(item) ? "Angezogen" : "Im Schrank") : "Arbeitskleidung \(stageTitle)",
-                tint: item.slot == .vest ? style.vest : (item.slot == .head && item.kind == "helm" ? style.helmet : style.main)) {
+        let tint = item.slot == .vest ? style.vest : (item.kind == "helm" ? style.helmet : style.main)
+        ShopTile(symbol: item.symbol, tint: tint, title: item.name,
+                 subtitle: owned ? (worn ? "Angezogen" : "Im Schrank") : Stages.all[item.stage].title,
+                 highlighted: worn, dimmed: !unlocked && !owned) {
             if owned {
-                Button(store.isWorn(item) ? "Ausziehen" : "Anziehen") {
+                Button {
                     Haptics.tap()
                     withAnimation { store.toggleWear(item) }
+                } label: {
+                    Text(worn ? "Ausziehen" : "Anziehen")
+                        .font(.subheadline.weight(.semibold))
+                        .frame(maxWidth: .infinity)
+                        .padding(.vertical, 8)
+                        .background(Capsule().fill(worn ? Theme.cardRaised : Theme.accentSoft))
+                        .foregroundStyle(worn ? Theme.textPrimary : Theme.accent)
                 }
                 .buttonStyle(.borderless)
-                .font(.subheadline.weight(.semibold))
-                .lineLimit(1)
-                .fixedSize()
             } else if unlocked {
                 BuyButton(price: item.price, affordable: store.canAfford(item.price)) {
                     pending = item
@@ -429,7 +586,6 @@ struct ClothingShopView: View {
                 .foregroundStyle(Theme.locked)
             }
         }
-        .opacity(unlocked || owned ? 1 : 0.6)
     }
 }
 
@@ -440,30 +596,39 @@ struct ToolShopView: View {
 
     var body: some View {
         NavigationStack {
-            List {
-                Section {
-                    ForEach(Catalog.tools) { tool in
-                        let count = store.toolCount(tool)
-                        ShopRow(symbol: tool.symbol, title: tool.name,
-                                subtitle: tool.effect.title + (tool.effect.usableInExam ? " · in der Prüfung: nur Streichen" : "")) {
-                            VStack(alignment: .trailing, spacing: 4) {
-                                BuyButton(price: tool.price, affordable: store.canAfford(tool.price)) {
-                                    pending = tool
-                                }
-                                if count > 0 {
-                                    Text("Im Eimer: ×\(count)")
-                                        .font(.caption.weight(.semibold))
-                                        .foregroundStyle(Theme.correct)
-                                        .lineLimit(1)
-                                        .fixedSize()
+            ScrollView {
+                VStack(spacing: 14) {
+                    PlayerShowcase(height: 260, showTools: true)
+
+                    LazyVGrid(columns: shopColumns, spacing: 12) {
+                        ForEach(Catalog.tools) { tool in
+                            let count = store.toolCount(tool)
+                            ShopTile(symbol: tool.symbol, tint: Theme.accent, title: tool.name,
+                                     subtitle: tool.effect.title + (tool.effect.usableInExam ? " · Prüfung: nur Streichen" : ""),
+                                     highlighted: count > 0) {
+                                VStack(spacing: 6) {
+                                    if count > 0 {
+                                        Text("Im Eimer: ×\(count)")
+                                            .font(.caption.weight(.semibold))
+                                            .foregroundStyle(Theme.correct)
+                                            .lineLimit(1)
+                                    }
+                                    BuyButton(price: tool.price, affordable: store.canAfford(tool.price)) {
+                                        pending = tool
+                                    }
                                 }
                             }
                         }
                     }
-                } footer: {
+
                     Text("Je teurer, desto stärker. Werkzeuge kannst du mehrfach kaufen. In den Stufen geht jede Werkzeugsorte einmal pro Stufe (ohne Verbrauch), höchstens 1 Werkzeug pro Frage. Richtig mit Werkzeug gibt \(store.coinsWithJoker.signedPoints) Coins, mit gezeigter Lösung 0 Coins. In der Runde der Schande gibt es keine Werkzeuge. In der Abschlussprüfung darfst du höchstens \(GameStore.examMaxJokers) Streich-Werkzeuge einsetzen (nicht den Lecksucher) – dort wirkt nur das Streichen, und je Einsatz wird ein Stück verbraucht.")
+                        .font(.footnote)
+                        .foregroundStyle(Theme.textSecondary)
+                        .frame(maxWidth: .infinity, alignment: .leading)
                 }
+                .padding(16)
             }
+            .background(Theme.background.ignoresSafeArea())
             .navigationTitle("Werkzeugeimer")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {

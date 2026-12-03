@@ -476,6 +476,18 @@ final class GameStore: ObservableObject {
         return gifts
     }
 
+    static let playerNameMaxLength = 20
+
+    /// Angezeigter Name des Männchens.
+    var displayName: String { state.playerName.isEmpty ? "Ohne Namen" : state.playerName }
+
+    func setPlayerName(_ name: String) {
+        let trimmed = String(name.trimmingCharacters(in: .whitespacesAndNewlines).prefix(Self.playerNameMaxLength))
+        guard trimmed != state.playerName else { return }
+        state.playerName = trimmed
+        save()
+    }
+
     func toggleWear(_ item: ClothingItem) {
         guard state.ownedClothes.contains(item.id) else { return }
         if isWorn(item) {

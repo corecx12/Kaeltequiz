@@ -104,6 +104,12 @@ struct HomeView: View {
                     Text("Würth")
                         .font(.headline)
                         .foregroundStyle(Theme.textPrimary)
+                    if !store.state.playerName.isEmpty {
+                        Text(store.state.playerName)
+                            .font(.subheadline.weight(.semibold))
+                            .foregroundStyle(Theme.accent)
+                            .lineLimit(1)
+                    }
                     Text("Werkzeuge \(Set(store.state.ownedTools).count)/\(Catalog.tools.count) · Kleidung \(store.state.ownedClothes.count)/\(Catalog.clothes.count) · Urkunden \(store.state.ownedCertificates.count)/\(Catalog.certificates.count)")
                         .font(.subheadline)
                         .foregroundStyle(Theme.textSecondary)

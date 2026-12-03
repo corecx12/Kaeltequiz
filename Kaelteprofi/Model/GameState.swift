@@ -160,11 +160,13 @@ struct GameState: Codable, Equatable {
     var ownedClothes: [String] = []
     var wornClothes: [String] = []
     var ownedCertificates: [String] = []
+    /// Selbst vergebener Name des Männchens (leer = noch keiner).
+    var playerName = ""
 
     init() {}
 
     enum CodingKeys: String, CodingKey {
-        case formatVersion, currentStage, stages, coins, ownedTools, ownedClothes, wornClothes, ownedCertificates
+        case formatVersion, currentStage, stages, coins, ownedTools, ownedClothes, wornClothes, ownedCertificates, playerName
     }
 
     init(from decoder: Decoder) throws {
@@ -177,6 +179,7 @@ struct GameState: Codable, Equatable {
         ownedClothes = c.value(.ownedClothes, [])
         wornClothes = c.value(.wornClothes, [])
         ownedCertificates = c.value(.ownedCertificates, [])
+        playerName = c.value(.playerName, "")
     }
 
     /// Summe der in allen Stufen verdienten Coins.
