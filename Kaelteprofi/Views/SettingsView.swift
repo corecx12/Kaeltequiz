@@ -59,7 +59,7 @@ struct SettingsView: View {
 
                 Section("Info") {
                     LabeledContent("Fragen", value: "\(store.bank.totalCount)")
-                    LabeledContent("Gesamtpunkte", value: "\(store.state.totalPoints)")
+                    LabeledContent("Coins", value: "\(store.state.coins)")
                     LabeledContent("Version", value: appVersion)
                 }
             }
@@ -92,7 +92,7 @@ struct SettingsView: View {
                 }
                 Button("Abbrechen", role: .cancel) { }
             } message: { file in
-                Text("Der aktuelle Spielstand wird durch den importierten ersetzt (\(file.state.totalPoints) Punkte, exportiert am \(file.exportedAt.formatted(date: .abbreviated, time: .shortened))).")
+                Text("Der aktuelle Spielstand wird durch den importierten ersetzt (\(file.state.coins) Coins, exportiert am \(file.exportedAt.formatted(date: .abbreviated, time: .shortened))).")
             }
             .alert(message ?? "",
                    isPresented: Binding(get: { message != nil },

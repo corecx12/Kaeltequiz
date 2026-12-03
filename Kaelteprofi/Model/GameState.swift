@@ -7,10 +7,22 @@ enum StagePhase: String, Codable {
     case shameIntro
     /// Runde der Schande: falsch beantwortete Fragen werden wiederholt.
     case shame
-    /// Stufe geschafft, Ergebnisbildschirm wird angezeigt.
+    /// Hinweisbildschirm vor der Abschlussprüfung (auch nach nicht bestandener Prüfung).
+    case examIntro
+    /// Abschlussprüfung läuft.
+    case exam
+    /// Auswertung der Prüfung mit Erklärungen.
+    case examReview
+    /// Prüfung bestanden, Beförderung wird angezeigt.
     case result
     /// Stufe abgeschlossen und bestätigt.
     case completed
+}
+
+private extension KeyedDecodingContainer {
+    func value<T: Decodable>(_ key: Key, _ fallback: T) -> T {
+        (try? decodeIfPresent(T.self, forKey: key)) ?? fallback
+    }
 }
 
 /// Die gerade angezeigte Frage, inklusive der gemischten Antworten.
@@ -21,29 +33,136 @@ struct PresentedQuestion: Codable, Equatable {
     var options: [String]
     var selected: String?
     var isRepeat: Bool
+    /// Durch Werkzeuge gestrichene falsche Antworten.
+    var hidden: [String] = []
+    var tipShown = false
+    var shielded = false
+    /// Für diese Frage wurde mindestens ein Werkzeug eingesetzt.
+    var jokerUsed = false
+
+    init(questionID: String, options: [String], selected: String? = nil, isRepeat: Bool) {
+        self.questionID = questionID
+        self.options = options
+        self.selected = selected
+        self.isRepeat = isRepeat
+    }
+
+    enum CodingKeys: String, CodingKey {
+        case questionID, options, selected, isRepeat, hidden, tipShown, shielded, jokerUsed
+    }
+
+    init(from decoder: Decoder) throws {
+        let c = try decoder.container(keyedBy: CodingKeys.self)
+        questionID = try c.decode(String.self, forKey: .questionID)
+        options = try c.decode([String].self, forKey: .options)
+        selected = try c.decodeIfPresent(String.self, forKey: .selected)
+        isRepeat = c.value(.isRepeat, false)
+        hidden = c.value(.hidden, [])
+        tipShown = c.value(.tipShown, false)
+        shielded = c.value(.shielded, false)
+        jokerUsed = c.value(.jokerUsed, false)
+    }
+}
+
+/// Eine beantwortete Prüfungsfrage für die Auswertung am Ende.
+struct ExamRecord: Codable, Equatable {
+    var questionID: String
+    var options: [String]
+    var selected: String
 }
 
 struct StageProgress: Codable, Equatable {
     var phase: StagePhase = .main
-    var mainIndex: Int = 0
+    var mainIndex = 0
     var shameQueue: [String] = []
-    var shameTotal: Int = 0
-    var points: Int = 0
-    var firstTryCorrect: Int = 0
-    var mistakes: Int = 0
+    var shameTotal = 0
+    /// In dieser Stufe verdiente Coins (Summe aller Gutschriften und Abzüge).
+    var points = 0
+    var firstTryCorrect = 0
+    var mistakes = 0
     var current: PresentedQuestion? = nil
     /// Zuletzt angezeigte falsche Antworten je Frage.
     var lastWrong: [String: [String]] = [:]
     /// Alle bisher angezeigten falschen Antworten je Frage.
     var usedWrong: [String: [String]] = [:]
+    /// In dieser Stufe bereits eingesetzte Werkzeuge (je Werkzeug einmal pro Stufe).
+    var toolsUsed: [String] = []
+
+    // Abschlussprüfung
+    var examPassed = false
+    /// Anzahl begonnener Prüfungsversuche.
+    var examAttempts = 0
+    /// Fragensatz des laufenden bzw. letzten Versuchs (0–4).
+    var examSet = 0
+    var examIndex = 0
+    var examRecords: [ExamRecord] = []
+    var examJokersUsed = 0
+
+    init() {}
+
+    enum CodingKeys: String, CodingKey {
+        case phase, mainIndex, shameQueue, shameTotal, points, firstTryCorrect, mistakes, current,
+             lastWrong, usedWrong, toolsUsed, examPassed, examAttempts, examSet, examIndex,
+             examRecords, examJokersUsed
+    }
+
+    init(from decoder: Decoder) throws {
+        let c = try decoder.container(keyedBy: CodingKeys.self)
+        phase = c.value(.phase, .main)
+        mainIndex = c.value(.mainIndex, 0)
+        shameQueue = c.value(.shameQueue, [])
+        shameTotal = c.value(.shameTotal, 0)
+        points = c.value(.points, 0)
+        firstTryCorrect = c.value(.firstTryCorrect, 0)
+        mistakes = c.value(.mistakes, 0)
+        current = try? c.decodeIfPresent(PresentedQuestion.self, forKey: .current)
+        lastWrong = c.value(.lastWrong, [:])
+        usedWrong = c.value(.usedWrong, [:])
+        toolsUsed = c.value(.toolsUsed, [])
+        examPassed = c.value(.examPassed, false)
+        examAttempts = c.value(.examAttempts, 0)
+        examSet = c.value(.examSet, 0)
+        examIndex = c.value(.examIndex, 0)
+        examRecords = c.value(.examRecords, [])
+        examJokersUsed = c.value(.examJokersUsed, 0)
+    }
+
+    var examCorrectCount: Int {
+        examRecords.filter { QuestionBank.shared.question($0.questionID)?.correct == $0.selected }.count
+    }
 }
 
 struct GameState: Codable, Equatable {
-    var formatVersion: Int = 1
-    var currentStage: Int = 0
-    var stages: [StageProgress] = Array(repeating: StageProgress(), count: Stages.count)
+    static let currentFormat = 2
 
-    var totalPoints: Int { stages.reduce(0) { $0 + $1.points } }
+    var formatVersion = GameState.currentFormat
+    var currentStage = 0
+    var stages: [StageProgress] = Array(repeating: StageProgress(), count: Stages.count)
+    /// Coin-Guthaben, nie unter 0.
+    var coins = 0
+    var ownedTools: [String] = []
+    var ownedClothes: [String] = []
+    var wornClothes: [String] = []
+
+    init() {}
+
+    enum CodingKeys: String, CodingKey {
+        case formatVersion, currentStage, stages, coins, ownedTools, ownedClothes, wornClothes
+    }
+
+    init(from decoder: Decoder) throws {
+        let c = try decoder.container(keyedBy: CodingKeys.self)
+        formatVersion = c.value(.formatVersion, 1)
+        currentStage = c.value(.currentStage, 0)
+        stages = try c.decode([StageProgress].self, forKey: .stages)
+        coins = c.value(.coins, 0)
+        ownedTools = c.value(.ownedTools, [])
+        ownedClothes = c.value(.ownedClothes, [])
+        wornClothes = c.value(.wornClothes, [])
+    }
+
+    /// Summe der in allen Stufen verdienten Coins.
+    var totalEarned: Int { stages.reduce(0) { $0 + $1.points } }
     var allCompleted: Bool { currentStage >= Stages.count }
 
     var isValid: Bool {
@@ -51,6 +170,26 @@ struct GameState: Codable, Equatable {
     }
 
     var isFresh: Bool { self == GameState() }
+
+    /// Bringt Spielstände älterer App-Versionen auf den aktuellen Stand:
+    /// Punkte werden 1:1 zu Coins, abgeschlossene Stufen ohne Prüfung
+    /// müssen die Abschlussprüfung nachholen.
+    mutating func migrate() {
+        guard formatVersion < GameState.currentFormat else { return }
+        coins = max(0, totalEarned)
+        var firstPending: Int?
+        for i in stages.indices where !stages[i].examPassed {
+            if stages[i].phase == .completed || stages[i].phase == .result {
+                stages[i].phase = .examIntro
+                stages[i].current = nil
+                if firstPending == nil { firstPending = i }
+            }
+        }
+        if let first = firstPending {
+            currentStage = min(currentStage, first)
+        }
+        formatVersion = GameState.currentFormat
+    }
 }
 
 /// Format der exportierten Spielstand-Datei.

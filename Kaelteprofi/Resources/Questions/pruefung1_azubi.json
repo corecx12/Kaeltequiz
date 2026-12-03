@@ -1,0 +1,1202 @@
+[
+  {
+    "id": "p1-1-01",
+    "category": "Physikalische Grundlagen",
+    "question": "Wie viel Grad Celsius entsprechen 300 K?",
+    "correct": "26,85 °C",
+    "wrong": [
+      "300 °C",
+      "-26,85 °C",
+      "573,15 °C"
+    ],
+    "explanation": "°C = K − 273,15. 300 − 273,15 = 26,85 °C."
+  },
+  {
+    "id": "p1-1-02",
+    "category": "Kältekreislauf",
+    "question": "Welcher Bereich einer Kälteanlage gehört zur Hochdruckseite?",
+    "correct": "Vom Verdichteraustritt bis zum Expansionsventil",
+    "wrong": [
+      "Vom Expansionsventil bis zum Verdichter",
+      "Nur der Verdampfer",
+      "Nur die Saugleitung"
+    ],
+    "explanation": "Auf der Hochdruckseite liegen Druckleitung, Verflüssiger und Flüssigkeitsleitung."
+  },
+  {
+    "id": "p1-1-03",
+    "category": "Kältemittel & Umwelt",
+    "question": "Wofür steht das „R“ in Kältemittelbezeichnungen wie R134a?",
+    "correct": "Für Refrigerant (englisch für Kältemittel)",
+    "wrong": [
+      "Für Russland als Herstellungsland",
+      "Für Recycling",
+      "Für Reinstoff"
+    ],
+    "explanation": "Die Bezeichnung nach DIN EN 378 bzw. ISO 817 beginnt immer mit R für Refrigerant."
+  },
+  {
+    "id": "p1-1-04",
+    "category": "Verdichter",
+    "question": "Welcher Verdichter ist in Haushaltskühlschränken üblich?",
+    "correct": "Ein hermetischer Hubkolbenverdichter",
+    "wrong": [
+      "Ein offener Schraubenverdichter",
+      "Ein Turboverdichter",
+      "Ein halbhermetischer Zweistufenverdichter"
+    ],
+    "explanation": "Kleine, dicht verschweißte Kolbenverdichter sind günstig und wartungsfrei."
+  },
+  {
+    "id": "p1-1-05",
+    "category": "Wärmeübertrager",
+    "question": "Welche Verflüssigerarten unterscheidet man nach dem Kühlmedium?",
+    "correct": "Luftgekühlt, wassergekühlt und Verdunstungsverflüssiger",
+    "wrong": [
+      "Stille, offene und geschlossene Verflüssiger",
+      "Nur luftgekühlte Verflüssiger",
+      "Kolben-, Scroll- und Schraubenverflüssiger"
+    ],
+    "explanation": "Die Wärme wird an Luft, Wasser oder durch Verdunstung von Wasser abgegeben."
+  },
+  {
+    "id": "p1-1-06",
+    "category": "Expansionsorgane",
+    "question": "Kann ein Kapillarrohr die Kältemittelmenge selbstständig an die Last anpassen?",
+    "correct": "Nein, es hat einen festen Querschnitt",
+    "wrong": [
+      "Ja, über eine eingebaute Feder",
+      "Ja, über einen Temperaturfühler",
+      "Ja, über eine Membran"
+    ],
+    "explanation": "Das Kapillarrohr ist ein starres Drosselorgan ohne Regelfunktion."
+  },
+  {
+    "id": "p1-1-07",
+    "category": "Rohrleitungen & Löten",
+    "question": "Welchen Außendurchmesser hat ein 1/2-Zoll-Kältekupferrohr?",
+    "correct": "12,7 mm",
+    "wrong": [
+      "12 mm",
+      "15 mm",
+      "10 mm"
+    ],
+    "explanation": "1 Zoll sind 25,4 mm, ein halber Zoll also 12,7 mm."
+  },
+  {
+    "id": "p1-1-08",
+    "category": "Elektrik & Regelung",
+    "question": "Welche Spannung liegt im deutschen Drehstromnetz zwischen zwei Außenleitern an?",
+    "correct": "400 V",
+    "wrong": [
+      "230 V",
+      "110 V",
+      "690 V"
+    ],
+    "explanation": "Zwischen Außenleiter und Neutralleiter liegen 230 V, zwischen zwei Außenleitern 400 V."
+  },
+  {
+    "id": "p1-1-09",
+    "category": "Sicherheit",
+    "question": "Welche Schuhe gehören auf der Baustelle zur Grundausstattung?",
+    "correct": "Sicherheitsschuhe mit Zehenschutzkappe",
+    "wrong": [
+      "Sportschuhe",
+      "Sandalen",
+      "Gummistiefel ohne Schutzkappe"
+    ],
+    "explanation": "Sicherheitsschuhe schützen vor herabfallenden Teilen und Durchtritt, z. B. Klasse S3."
+  },
+  {
+    "id": "p1-1-10",
+    "category": "Messen & Fehlersuche",
+    "question": "Was zeigen die farbigen Zusatzskalen auf den Manometern der Monteurhilfe an?",
+    "correct": "Die Sättigungstemperaturen verschiedener Kältemittel",
+    "wrong": [
+      "Die Öltemperatur",
+      "Die Raumtemperatur",
+      "Die Stromaufnahme"
+    ],
+    "explanation": "So kann man zum gemessenen Druck direkt die Verdampfungs- oder Verflüssigungstemperatur ablesen."
+  },
+  {
+    "id": "p1-1-11",
+    "category": "Physikalische Grundlagen",
+    "question": "Wie nennt man den Übergang vom gasförmigen in den flüssigen Zustand?",
+    "correct": "Kondensation (Verflüssigung)",
+    "wrong": [
+      "Sublimation",
+      "Verdampfung",
+      "Erstarrung"
+    ],
+    "explanation": "Beim Kondensieren geht ein Gas in den flüssigen Zustand über und gibt dabei Wärme ab."
+  },
+  {
+    "id": "p1-1-12",
+    "category": "Kältekreislauf",
+    "question": "Welche Bauteile liegen auf der Niederdruckseite einer Kälteanlage?",
+    "correct": "Verdampfer und Saugleitung",
+    "wrong": [
+      "Verflüssiger und Druckleitung",
+      "Sammler und Flüssigkeitsleitung",
+      "Druckleitung und Sammler"
+    ],
+    "explanation": "Die Niederdruckseite reicht vom Expansionsventil über den Verdampfer bis zum Verdichtereingang."
+  },
+  {
+    "id": "p1-1-13",
+    "category": "Kältemittel & Umwelt",
+    "question": "Welches Kältemittel steckt heute in den meisten neuen Haushaltskühlschränken?",
+    "correct": "R600a (Isobutan)",
+    "wrong": [
+      "R22",
+      "R12",
+      "R404A"
+    ],
+    "explanation": "Isobutan ist ein natürliches Kältemittel mit sehr niedrigem GWP und wird in kleinen Füllmengen eingesetzt."
+  },
+  {
+    "id": "p1-1-14",
+    "category": "Verdichter",
+    "question": "Was kennzeichnet einen offenen Verdichter?",
+    "correct": "Der Motor sitzt außerhalb und treibt den Verdichter über eine Welle an",
+    "wrong": [
+      "Der Verdichter hat kein Gehäuse",
+      "Das Kältemittel strömt frei in die Umgebung",
+      "Motor und Verdichter sind verschweißt"
+    ],
+    "explanation": "Beim offenen Verdichter muss die Antriebswelle mit einer Wellendichtung abgedichtet werden."
+  },
+  {
+    "id": "p1-1-15",
+    "category": "Wärmeübertrager",
+    "question": "Wo befindet sich der Verflüssiger bei vielen Haushaltskühlschränken?",
+    "correct": "An der Rückseite oder in den Seitenwänden",
+    "wrong": [
+      "Im Gefrierfach",
+      "Unter der Gemüseschublade im Innenraum",
+      "In der Tür"
+    ],
+    "explanation": "Die warme Rückseite oder die warmen Seitenwände zeigen, wo die Wärme abgegeben wird."
+  },
+  {
+    "id": "p1-1-16",
+    "category": "Expansionsorgane",
+    "question": "Warum sitzt vor einem Kapillarrohr ein Filter bzw. Filtertrockner?",
+    "correct": "Schon kleine Schmutzteilchen können das enge Rohr verstopfen",
+    "wrong": [
+      "Damit das Kältemittel schneller strömt",
+      "Damit das Öl gefiltert wird",
+      "Damit das Kapillarrohr nicht vereist"
+    ],
+    "explanation": "Der Innendurchmesser eines Kapillarrohrs liegt oft unter 1 mm."
+  },
+  {
+    "id": "p1-1-17",
+    "category": "Rohrleitungen & Löten",
+    "question": "Warum werden Kältekupferrohre an den Enden verschlossen geliefert?",
+    "correct": "Damit sie innen sauber und trocken bleiben",
+    "wrong": [
+      "Damit sie nicht rosten",
+      "Damit sie leichter zu transportieren sind",
+      "Damit kein Licht hineinfällt"
+    ],
+    "explanation": "Schmutz und Feuchtigkeit im Rohr schaden später dem Kältekreislauf."
+  },
+  {
+    "id": "p1-1-18",
+    "category": "Elektrik & Regelung",
+    "question": "Welche Farbe hat der Schutzleiter (PE)?",
+    "correct": "Grün-gelb",
+    "wrong": [
+      "Blau",
+      "Schwarz",
+      "Braun"
+    ],
+    "explanation": "Die grün-gelbe Kennzeichnung ist ausschließlich dem Schutzleiter vorbehalten."
+  },
+  {
+    "id": "p1-1-19",
+    "category": "Sicherheit",
+    "question": "Warum darf eine Kältemittelflasche niemals mit offener Flamme erwärmt werden?",
+    "correct": "Der Druck steigt stark an, die Flasche kann bersten",
+    "wrong": [
+      "Weil das Kältemittel dann gefriert",
+      "Weil die Farbe abplatzt",
+      "Weil sich das Ventil verklemmt"
+    ],
+    "explanation": "Flaschen dürfen nur kontrolliert, z. B. im warmen Wasserbad bis höchstens 40–50 °C, erwärmt werden."
+  },
+  {
+    "id": "p1-1-20",
+    "category": "Messen & Fehlersuche",
+    "question": "Welche Farbe hat bei der Monteurhilfe üblicherweise das Niederdruckmanometer?",
+    "correct": "Blau",
+    "wrong": [
+      "Rot",
+      "Gelb",
+      "Grün"
+    ],
+    "explanation": "Niederdruck ist blau, Hochdruck rot, der mittlere Serviceschlauch meist gelb."
+  },
+  {
+    "id": "p1-2-01",
+    "category": "Physikalische Grundlagen",
+    "question": "Was versteht man unter Sublimation?",
+    "correct": "Den direkten Übergang von fest zu gasförmig",
+    "wrong": [
+      "Den Übergang von flüssig zu fest",
+      "Das Mischen zweier Gase",
+      "Den Übergang von gasförmig zu flüssig"
+    ],
+    "explanation": "Bei der Sublimation wird die flüssige Phase übersprungen, z. B. bei Trockeneis."
+  },
+  {
+    "id": "p1-2-02",
+    "category": "Kältekreislauf",
+    "question": "Wie heißt die Leitung zwischen Verdichter und Verflüssiger?",
+    "correct": "Druckleitung (Heißgasleitung)",
+    "wrong": [
+      "Saugleitung",
+      "Flüssigkeitsleitung",
+      "Einspritzleitung"
+    ],
+    "explanation": "In der Druckleitung strömt das heiße, verdichtete Gas zum Verflüssiger."
+  },
+  {
+    "id": "p1-2-03",
+    "category": "Kältemittel & Umwelt",
+    "question": "Welchen GWP-Wert hat CO2 (R744)?",
+    "correct": "1",
+    "wrong": [
+      "0",
+      "100",
+      "1430"
+    ],
+    "explanation": "CO2 ist die Bezugsgröße für das Treibhauspotenzial und hat deshalb den GWP 1."
+  },
+  {
+    "id": "p1-2-04",
+    "category": "Verdichter",
+    "question": "Welche Aufgabe haben die Lamellenventile im Hubkolbenverdichter?",
+    "correct": "Sie lassen das Gas nur in eine Richtung strömen",
+    "wrong": [
+      "Sie regeln die Öltemperatur",
+      "Sie kühlen den Motor",
+      "Sie messen den Saugdruck"
+    ],
+    "explanation": "Saugventil und Druckventil öffnen und schließen abwechselnd, damit der Kolben fördern kann."
+  },
+  {
+    "id": "p1-2-05",
+    "category": "Wärmeübertrager",
+    "question": "Was ist ein stiller Verdampfer?",
+    "correct": "Ein Verdampfer ohne Ventilator, die Luft bewegt sich durch natürliche Konvektion",
+    "wrong": [
+      "Ein Verdampfer mit besonders leisem Ventilator",
+      "Ein abgeschalteter Verdampfer",
+      "Ein Verdampfer mit Wasserkühlung"
+    ],
+    "explanation": "Stille Verdampfer findet man z. B. in Kühlschränken oder Kühlvitrinen."
+  },
+  {
+    "id": "p1-2-06",
+    "category": "Expansionsorgane",
+    "question": "Was passiert, wenn das Expansionsventil zu wenig öffnet?",
+    "correct": "Der Verdampfer wird unterversorgt, die Kälteleistung sinkt",
+    "wrong": [
+      "Der Verdichter saugt Flüssigkeit an",
+      "Der Hochdruck sinkt stark",
+      "Der Verdampfer läuft über"
+    ],
+    "explanation": "Zu wenig Kältemittel im Verdampfer führt zu hoher Überhitzung und schlechter Kühlung."
+  },
+  {
+    "id": "p1-2-07",
+    "category": "Rohrleitungen & Löten",
+    "question": "Womit wird Kupferrohr ohne Knicken gebogen?",
+    "correct": "Mit einer Rohrbiegezange bzw. einem Biegegerät",
+    "wrong": [
+      "Mit dem Hammer über die Kante",
+      "Mit der Rohrzange",
+      "Mit dem Rohrabschneider"
+    ],
+    "explanation": "Das Biegegerät stützt das Rohr ab und hält den Mindestbiegeradius ein."
+  },
+  {
+    "id": "p1-2-08",
+    "category": "Elektrik & Regelung",
+    "question": "Welche Farbe hat der Neutralleiter (N)?",
+    "correct": "Blau",
+    "wrong": [
+      "Grün-gelb",
+      "Braun",
+      "Grau"
+    ],
+    "explanation": "Der Neutralleiter ist blau, Außenleiter sind meist braun, schwarz oder grau."
+  },
+  {
+    "id": "p1-2-09",
+    "category": "Sicherheit",
+    "question": "Wie sollten Kältemittelflaschen gelagert werden?",
+    "correct": "Kühl, gut belüftet, gegen Umfallen gesichert und vor Sonne geschützt",
+    "wrong": [
+      "Im Heizungsraum neben dem Kessel",
+      "Liegend im Kofferraum in der Sonne",
+      "Im Keller ohne Lüftung"
+    ],
+    "explanation": "Wärme lässt den Druck steigen, und auslaufendes Kältemittel kann sich in Senken sammeln."
+  },
+  {
+    "id": "p1-2-10",
+    "category": "Messen & Fehlersuche",
+    "question": "Wofür wird der mittlere (gelbe) Schlauch der Monteurhilfe verwendet?",
+    "correct": "Zum Anschluss von Vakuumpumpe, Kältemittelflasche oder Absauggerät",
+    "wrong": [
+      "Nur als Reserve",
+      "Zum Ablassen von Kältemittel in die Luft",
+      "Zum Anschluss des Stromkabels"
+    ],
+    "explanation": "Über den mittleren Anschluss wird evakuiert, gefüllt oder abgesaugt."
+  },
+  {
+    "id": "p1-2-11",
+    "category": "Physikalische Grundlagen",
+    "question": "Warum kocht Wasser auf einem hohen Berg schon unter 100 °C?",
+    "correct": "Weil der Luftdruck dort niedriger ist",
+    "wrong": [
+      "Weil die Luft dort kälter ist",
+      "Weil dort weniger Sauerstoff vorhanden ist",
+      "Weil das Wasser dort weniger Mineralien enthält"
+    ],
+    "explanation": "Je niedriger der Druck, desto niedriger die Siedetemperatur – dasselbe Prinzip nutzt der Verdampfer."
+  },
+  {
+    "id": "p1-2-12",
+    "category": "Kältekreislauf",
+    "question": "Wie heißt die Leitung zwischen Verflüssiger und Expansionsventil?",
+    "correct": "Flüssigkeitsleitung",
+    "wrong": [
+      "Saugleitung",
+      "Druckleitung",
+      "Ausgleichsleitung"
+    ],
+    "explanation": "Hier fließt das verflüssigte Kältemittel zum Expansionsventil."
+  },
+  {
+    "id": "p1-2-13",
+    "category": "Kältemittel & Umwelt",
+    "question": "Warum wurden FCKW-Kältemittel wie R12 verboten?",
+    "correct": "Sie schädigen die Ozonschicht",
+    "wrong": [
+      "Sie sind giftig wie Ammoniak",
+      "Sie sind leicht entzündlich",
+      "Sie greifen Kupferrohre an"
+    ],
+    "explanation": "Die Chloratome der FCKW bauen das Ozon in der Stratosphäre ab."
+  },
+  {
+    "id": "p1-2-14",
+    "category": "Verdichter",
+    "question": "Wozu dient das Schauglas am Kurbelgehäuse eines Verdichters?",
+    "correct": "Zur Kontrolle des Ölstands",
+    "wrong": [
+      "Zur Kontrolle der Kältemittelfüllung",
+      "Zur Kontrolle der Drehrichtung",
+      "Zur Kontrolle der Motortemperatur"
+    ],
+    "explanation": "Der Ölstand sollte im Betrieb meist zwischen 1/4 und 3/4 des Schauglases liegen."
+  },
+  {
+    "id": "p1-2-15",
+    "category": "Wärmeübertrager",
+    "question": "Wohin wird das Tauwasser beim Abtauen eines Verdampfers geleitet?",
+    "correct": "Über Tropfwanne und Ablaufleitung nach außen",
+    "wrong": [
+      "In den Verdichter",
+      "In den Kältemittelkreislauf",
+      "In die Lamellen zurück"
+    ],
+    "explanation": "Tropfwanne und Ablauf müssen frei sein, sonst läuft Wasser in den Kühlraum oder friert fest."
+  },
+  {
+    "id": "p1-2-16",
+    "category": "Expansionsorgane",
+    "question": "Wozu dient der wechselbare Düseneinsatz bei vielen thermostatischen Expansionsventilen?",
+    "correct": "Um das Ventil an die Leistung der Anlage anzupassen",
+    "wrong": [
+      "Um das Kältemittel zu filtern",
+      "Um den Fühler zu tauschen",
+      "Um den Verdichter zu schützen"
+    ],
+    "explanation": "Verschiedene Düsengrößen ermöglichen ein Ventilgehäuse für verschiedene Leistungen."
+  },
+  {
+    "id": "p1-2-17",
+    "category": "Rohrleitungen & Löten",
+    "question": "In welcher Form wird weiches Kupferrohr meistens geliefert?",
+    "correct": "Als Ring",
+    "wrong": [
+      "Als 5-m-Stange",
+      "Als Platte",
+      "Als Pulver"
+    ],
+    "explanation": "Weiches Rohr gibt es als Ringware, hartes Rohr als gerade Stangen."
+  },
+  {
+    "id": "p1-2-18",
+    "category": "Elektrik & Regelung",
+    "question": "Wie lautet die zweite der fünf Sicherheitsregeln?",
+    "correct": "Gegen Wiedereinschalten sichern",
+    "wrong": [
+      "Erden und kurzschließen",
+      "Benachbarte unter Spannung stehende Teile abdecken",
+      "Spannungsfreiheit feststellen"
+    ],
+    "explanation": "Nach dem Freischalten wird verhindert, dass jemand die Anlage wieder einschaltet."
+  },
+  {
+    "id": "p1-2-19",
+    "category": "Sicherheit",
+    "question": "Was ist beim Hartlöten in der Nähe brennbarer Materialien zu beachten?",
+    "correct": "Brennbares entfernen oder abdecken und einen Feuerlöscher bereithalten",
+    "wrong": [
+      "Schneller löten, dann passiert nichts",
+      "Mit Wasser auf die Lötstelle spritzen",
+      "Nichts, Hartlöten ist ungefährlich"
+    ],
+    "explanation": "Bei Heißarbeiten sind Brandschutzmaßnahmen Pflicht, ggf. auch eine Brandwache."
+  },
+  {
+    "id": "p1-2-20",
+    "category": "Messen & Fehlersuche",
+    "question": "Womit misst man die Temperatur an einer Rohrleitung?",
+    "correct": "Mit einem Rohranlegefühler bzw. Klemmthermometer",
+    "wrong": [
+      "Mit dem Manometer",
+      "Mit dem Vakuummeter",
+      "Mit der Strommesszange"
+    ],
+    "explanation": "Der Fühler muss guten Kontakt zum Rohr haben und sollte isoliert werden."
+  },
+  {
+    "id": "p1-3-01",
+    "category": "Physikalische Grundlagen",
+    "question": "In welcher Einheit wird Energie bzw. Wärmemenge angegeben?",
+    "correct": "Joule (J)",
+    "wrong": [
+      "Watt (W)",
+      "Pascal (Pa)",
+      "Kelvin (K)"
+    ],
+    "explanation": "Wärme ist Energie und wird in Joule gemessen. Watt ist die Leistung, also Energie pro Zeit."
+  },
+  {
+    "id": "p1-3-02",
+    "category": "Kältekreislauf",
+    "question": "In welchem Zustand tritt das Kältemittel in den Verdampfer ein?",
+    "correct": "Als Nassdampf, also ein Gemisch aus Flüssigkeit und Dampf",
+    "wrong": [
+      "Als überhitzter Dampf",
+      "Als unterkühlte Flüssigkeit",
+      "Als reines Gas mit hoher Temperatur"
+    ],
+    "explanation": "Bei der Drosselung verdampft schon ein Teil des Kältemittels, es entsteht Nassdampf."
+  },
+  {
+    "id": "p1-3-03",
+    "category": "Kältemittel & Umwelt",
+    "question": "Welches dieser Kältemittel ist ein Einstoff-Kältemittel und kein Gemisch?",
+    "correct": "R134a",
+    "wrong": [
+      "R404A",
+      "R407C",
+      "R410A"
+    ],
+    "explanation": "Kältemittel der 400er-Reihe sind Gemische, R134a ist ein reiner Stoff."
+  },
+  {
+    "id": "p1-3-04",
+    "category": "Verdichter",
+    "question": "Was passiert, wenn ein Verdichter dauerhaft zu wenig Öl hat?",
+    "correct": "Erhöhter Verschleiß bis zum Festfressen",
+    "wrong": [
+      "Die Kälteleistung steigt",
+      "Der Verdichter läuft leiser",
+      "Der Saugdruck steigt stark an"
+    ],
+    "explanation": "Ohne ausreichende Schmierung reiben Metallteile aufeinander, Lager und Kolben werden zerstört."
+  },
+  {
+    "id": "p1-3-05",
+    "category": "Wärmeübertrager",
+    "question": "Welche Abtauart arbeitet mit Heizstäben im Verdampfer?",
+    "correct": "Die elektrische Abtauung",
+    "wrong": [
+      "Die Umluftabtauung",
+      "Die Heißgasabtauung",
+      "Die Wasserabtauung"
+    ],
+    "explanation": "Elektrische Heizstäbe zwischen den Lamellen schmelzen den Reif ab."
+  },
+  {
+    "id": "p1-3-06",
+    "category": "Expansionsorgane",
+    "question": "Womit verstellt man die Überhitzung an einem thermostatischen Expansionsventil?",
+    "correct": "Mit der Einstellspindel, die die Federvorspannung ändert",
+    "wrong": [
+      "Durch Verbiegen des Kapillarrohrs",
+      "Durch Nachfüllen von Kältemittel",
+      "Durch Drehen des Verdampferventilators"
+    ],
+    "explanation": "Mehr Federvorspannung bedeutet eine höhere Überhitzung, weniger Vorspannung eine kleinere."
+  },
+  {
+    "id": "p1-3-07",
+    "category": "Rohrleitungen & Löten",
+    "question": "Wie groß sollte der Lötspalt beim Hartlöten ungefähr sein?",
+    "correct": "Etwa 0,05 bis 0,2 mm",
+    "wrong": [
+      "Etwa 1 bis 2 mm",
+      "Etwa 5 mm",
+      "Es darf überhaupt kein Spalt vorhanden sein"
+    ],
+    "explanation": "Nur in einem engen Spalt zieht die Kapillarwirkung das flüssige Lot in die Verbindung."
+  },
+  {
+    "id": "p1-3-08",
+    "category": "Elektrik & Regelung",
+    "question": "Welche Sicherheitsregel folgt auf „gegen Wiedereinschalten sichern“?",
+    "correct": "Spannungsfreiheit allpolig feststellen",
+    "wrong": [
+      "Freischalten",
+      "Abdecken benachbarter Teile",
+      "Erden und kurzschließen"
+    ],
+    "explanation": "Die Reihenfolge lautet: freischalten, sichern, Spannungsfreiheit feststellen, erden und kurzschließen, abdecken."
+  },
+  {
+    "id": "p1-3-09",
+    "category": "Sicherheit",
+    "question": "Was kann entstehen, wenn fluorhaltiges Kältemittel in eine Flamme gelangt?",
+    "correct": "Giftige Zersetzungsprodukte wie Fluorwasserstoff",
+    "wrong": [
+      "Reiner Sauerstoff",
+      "Harmloser Wasserdampf",
+      "Ammoniak"
+    ],
+    "explanation": "Deshalb vor dem Löten das Kältemittel vollständig absaugen und mit Stickstoff spülen."
+  },
+  {
+    "id": "p1-3-10",
+    "category": "Messen & Fehlersuche",
+    "question": "Wozu dient eine Kältemittelwaage?",
+    "correct": "Um die eingefüllte Kältemittelmenge genau abzuwiegen",
+    "wrong": [
+      "Um den Verdichter zu wiegen",
+      "Um den Öldruck zu messen",
+      "Um Lecks zu finden"
+    ],
+    "explanation": "Die Füllmenge wird nach Gewicht eingefüllt und dokumentiert."
+  },
+  {
+    "id": "p1-3-11",
+    "category": "Physikalische Grundlagen",
+    "question": "Welche Art der Wärmeübertragung braucht keinen Stoff als Träger?",
+    "correct": "Wärmestrahlung",
+    "wrong": [
+      "Wärmeleitung",
+      "Konvektion",
+      "Verdunstung"
+    ],
+    "explanation": "Strahlung funktioniert auch im Vakuum, so erreicht die Sonnenwärme die Erde."
+  },
+  {
+    "id": "p1-3-12",
+    "category": "Kältekreislauf",
+    "question": "Welche drei Vorgänge laufen nacheinander im Verflüssiger ab?",
+    "correct": "Enthitzung, Verflüssigung, Unterkühlung",
+    "wrong": [
+      "Verdampfung, Überhitzung, Verdichtung",
+      "Drosselung, Verdampfung, Enthitzung",
+      "Unterkühlung, Verdampfung, Überhitzung"
+    ],
+    "explanation": "Erst kühlt das heiße Gas ab, dann verflüssigt es sich, zuletzt wird die Flüssigkeit unterkühlt."
+  },
+  {
+    "id": "p1-3-13",
+    "category": "Kältemittel & Umwelt",
+    "question": "Was kennzeichnet die 400er-Reihe bei Kältemitteln (z. B. R407C)?",
+    "correct": "Zeotrope Kältemittelgemische",
+    "wrong": [
+      "Natürliche Kältemittel",
+      "Organische Einstoffkältemittel",
+      "Anorganische Kältemittel wie Ammoniak"
+    ],
+    "explanation": "R4xx steht für zeotrope Gemische, R5xx für azeotrope, R7xx für anorganische Stoffe."
+  },
+  {
+    "id": "p1-3-14",
+    "category": "Verdichter",
+    "question": "Welcher Verdichter mit exzentrisch umlaufendem Kolben ist in kleinen Klimageräten verbreitet?",
+    "correct": "Der Rollkolbenverdichter",
+    "wrong": [
+      "Der Schraubenverdichter",
+      "Der Turboverdichter",
+      "Der Membranverdichter"
+    ],
+    "explanation": "Rollkolben- bzw. Rotationsverdichter sind kompakt und in Split-Klimageräten häufig."
+  },
+  {
+    "id": "p1-3-15",
+    "category": "Wärmeübertrager",
+    "question": "Wie funktioniert die Umluftabtauung bei Pluskühlräumen?",
+    "correct": "Der Verdichter stoppt, der Ventilator läuft weiter und die Raumluft taut den Reif ab",
+    "wrong": [
+      "Heißes Druckgas strömt durch den Verdampfer",
+      "Der Verdampfer wird mit Wasser übergossen",
+      "Elektrische Heizstäbe heizen die Lamellen"
+    ],
+    "explanation": "Liegt die Raumtemperatur über 0 °C, reicht die warme Raumluft zum Abtauen."
+  },
+  {
+    "id": "p1-3-16",
+    "category": "Expansionsorgane",
+    "question": "Welche Aufgabe hat ein Magnetventil in der Flüssigkeitsleitung?",
+    "correct": "Es sperrt den Kältemittelfluss, wenn die Anlage steht",
+    "wrong": [
+      "Es regelt die Überhitzung",
+      "Es misst die Kältemittelmenge",
+      "Es trocknet das Kältemittel"
+    ],
+    "explanation": "So kann im Stillstand kein flüssiges Kältemittel in den Verdampfer laufen."
+  },
+  {
+    "id": "p1-3-17",
+    "category": "Rohrleitungen & Löten",
+    "question": "Welche Flammeneinstellung verwendet man beim Hartlöten von Kupfer?",
+    "correct": "Eine neutrale Flamme",
+    "wrong": [
+      "Eine stark sauerstoffreiche Flamme",
+      "Eine rußende, gelbe Flamme",
+      "Gar keine Flamme"
+    ],
+    "explanation": "Die neutrale Flamme erhitzt gleichmäßig und oxidiert das Kupfer nicht unnötig."
+  },
+  {
+    "id": "p1-3-18",
+    "category": "Elektrik & Regelung",
+    "question": "Womit stellt man die Spannungsfreiheit sicher fest?",
+    "correct": "Mit einem zweipoligen Spannungsprüfer",
+    "wrong": [
+      "Mit einem einpoligen Phasenprüfer-Schraubendreher",
+      "Durch Anfassen der Leitung",
+      "Mit einem Thermometer"
+    ],
+    "explanation": "Einpolige Prüfschraubendreher sind für das Feststellen der Spannungsfreiheit nicht zulässig."
+  },
+  {
+    "id": "p1-3-19",
+    "category": "Sicherheit",
+    "question": "Was ist zu tun, wenn Kältemittel ins Auge gelangt ist?",
+    "correct": "Sofort lange mit viel Wasser spülen und einen Arzt aufsuchen",
+    "wrong": [
+      "Das Auge reiben",
+      "Abwarten, das verdunstet von selbst",
+      "Mit warmem Öl spülen"
+    ],
+    "explanation": "Flüssiges Kältemittel kann das Auge durch Kälte schwer schädigen. Schutzbrille tragen!"
+  },
+  {
+    "id": "p1-3-20",
+    "category": "Messen & Fehlersuche",
+    "question": "Wie arbeitet ein elektronischer Lecksucher?",
+    "correct": "Er erkennt Kältemittel in der Luft und meldet es akustisch",
+    "wrong": [
+      "Er misst den Druck der Anlage",
+      "Er färbt das Leck rot ein",
+      "Er misst die Temperatur am Leck"
+    ],
+    "explanation": "Man führt den Sensor langsam an Verbindungsstellen entlang."
+  },
+  {
+    "id": "p1-4-01",
+    "category": "Physikalische Grundlagen",
+    "question": "Wie nennt man die Wärmeübertragung durch eine strömende Flüssigkeit oder ein strömendes Gas?",
+    "correct": "Konvektion",
+    "wrong": [
+      "Wärmestrahlung",
+      "Wärmeleitung",
+      "Sublimation"
+    ],
+    "explanation": "Bei der Konvektion transportiert das bewegte Medium die Wärme mit, z. B. Luft im Verdampfer."
+  },
+  {
+    "id": "p1-4-02",
+    "category": "Kältekreislauf",
+    "question": "Warum muss der Druck im Verdampfer niedrig sein?",
+    "correct": "Damit das Kältemittel schon bei tiefer Temperatur siedet",
+    "wrong": [
+      "Damit der Verdichter weniger Öl braucht",
+      "Damit das Kältemittel flüssig bleibt",
+      "Damit die Rohre dünner sein können"
+    ],
+    "explanation": "Niedriger Druck bedeutet niedrige Siedetemperatur, so kann das Kältemittel Wärme aus dem Kühlraum aufnehmen."
+  },
+  {
+    "id": "p1-4-03",
+    "category": "Kältemittel & Umwelt",
+    "question": "Was bedeutet ein hoher GWP-Wert bei einem Kältemittel?",
+    "correct": "Es hat eine starke Treibhauswirkung",
+    "wrong": [
+      "Es kühlt besonders gut",
+      "Es ist besonders ungiftig",
+      "Es hat einen niedrigen Siedepunkt"
+    ],
+    "explanation": "Der GWP gibt an, wie stark ein Stoff im Vergleich zu CO2 zur Erderwärmung beiträgt."
+  },
+  {
+    "id": "p1-4-04",
+    "category": "Verdichter",
+    "question": "Welche Angaben findet man typischerweise auf dem Typenschild eines Verdichters?",
+    "correct": "Zulässige Kältemittel, Spannung und Stromaufnahme",
+    "wrong": [
+      "Die Füllmenge des Kühlraums",
+      "Das Datum der letzten Wartung",
+      "Die Raumtemperatur"
+    ],
+    "explanation": "Das Typenschild nennt die elektrischen Daten und die freigegebenen Kältemittel."
+  },
+  {
+    "id": "p1-4-05",
+    "category": "Wärmeübertrager",
+    "question": "Warum haben Tiefkühlverdampfer größere Lamellenabstände?",
+    "correct": "Damit Reif die Lamellen nicht so schnell zusetzt",
+    "wrong": [
+      "Damit sie leichter sind",
+      "Damit der Ventilator leiser läuft",
+      "Damit weniger Kältemittel benötigt wird"
+    ],
+    "explanation": "Bei tiefen Temperaturen bildet sich viel Reif, ein großer Abstand verlängert die Zeit bis zur Abtauung."
+  },
+  {
+    "id": "p1-4-06",
+    "category": "Expansionsorgane",
+    "question": "Was hält ein automatisches Expansionsventil (Konstantdruckventil) konstant?",
+    "correct": "Den Verdampfungsdruck",
+    "wrong": [
+      "Die Überhitzung",
+      "Den Verflüssigungsdruck",
+      "Die Unterkühlung"
+    ],
+    "explanation": "Das AEV regelt auf einen festen Druck hinter dem Ventil, nicht auf die Überhitzung."
+  },
+  {
+    "id": "p1-4-07",
+    "category": "Rohrleitungen & Löten",
+    "question": "Woran erkennt man, dass Kupfer beim Hartlöten ungefähr die richtige Temperatur hat?",
+    "correct": "An einer dunkel- bis kirschroten Glühfarbe",
+    "wrong": [
+      "Wenn das Kupfer schmilzt",
+      "Wenn das Rohr schwarz wird",
+      "Wenn es weiß glüht"
+    ],
+    "explanation": "Bei etwa 700 bis 800 °C glüht Kupfer kirschrot, dann fließt das Hartlot."
+  },
+  {
+    "id": "p1-4-08",
+    "category": "Elektrik & Regelung",
+    "question": "Was ist ein Öffner-Kontakt?",
+    "correct": "Ein Kontakt, der in Ruhe geschlossen ist und bei Betätigung öffnet",
+    "wrong": [
+      "Ein Kontakt, der in Ruhe offen ist und bei Betätigung schließt",
+      "Ein Kontakt, der immer offen ist",
+      "Ein Kontakt zum Öffnen von Ventilen von Hand"
+    ],
+    "explanation": "Öffner werden z. B. für Sicherheitsabschaltungen verwendet, Schließer schalten bei Betätigung ein."
+  },
+  {
+    "id": "p1-4-09",
+    "category": "Sicherheit",
+    "question": "Was bedeutet das GHS-Symbol mit der Gasflasche?",
+    "correct": "Gas unter Druck",
+    "wrong": [
+      "Brennbarer Stoff",
+      "Giftiger Stoff",
+      "Umweltgefährlicher Stoff"
+    ],
+    "explanation": "Das Symbol GHS04 kennzeichnet Gase unter Druck, also auch Kältemittelflaschen."
+  },
+  {
+    "id": "p1-4-10",
+    "category": "Messen & Fehlersuche",
+    "question": "Wozu dient ein Kältemittel-Absauggerät (Recyclinggerät)?",
+    "correct": "Um Kältemittel aus der Anlage in eine Recyclingflasche abzusaugen",
+    "wrong": [
+      "Um die Anlage zu evakuieren",
+      "Um Öl nachzufüllen",
+      "Um Luft in die Anlage zu pumpen"
+    ],
+    "explanation": "Kältemittel muss vor Arbeiten am Kreislauf zurückgewonnen werden."
+  },
+  {
+    "id": "p1-4-11",
+    "category": "Physikalische Grundlagen",
+    "question": "Welcher dieser Stoffe leitet Wärme am besten?",
+    "correct": "Kupfer",
+    "wrong": [
+      "Stahl",
+      "Glas",
+      "Luft"
+    ],
+    "explanation": "Kupfer hat eine sehr hohe Wärmeleitfähigkeit und wird deshalb für Rohre und Wärmeübertrager genutzt."
+  },
+  {
+    "id": "p1-4-12",
+    "category": "Kältekreislauf",
+    "question": "Wird das Kältemittel im normalen Betrieb verbraucht?",
+    "correct": "Nein, es läuft in einem geschlossenen Kreislauf ständig um",
+    "wrong": [
+      "Ja, es muss jährlich nachgefüllt werden",
+      "Ja, es verbrennt im Verdichter",
+      "Ja, ein Teil entweicht absichtlich über das Sicherheitsventil"
+    ],
+    "explanation": "Eine dichte Anlage verliert kein Kältemittel. Fehlt Kältemittel, gibt es ein Leck."
+  },
+  {
+    "id": "p1-4-13",
+    "category": "Kältemittel & Umwelt",
+    "question": "Warum darf man verschiedene Kältemittel nicht in einer Recyclingflasche mischen?",
+    "correct": "Das Gemisch lässt sich kaum noch aufbereiten und muss teuer entsorgt werden",
+    "wrong": [
+      "Weil sich die Flasche sofort erhitzt",
+      "Weil das Gemisch sofort brennt",
+      "Weil es keine Vorschrift dazu gibt"
+    ],
+    "explanation": "Sortenreines Absaugen ermöglicht die Wiederaufbereitung des Kältemittels."
+  },
+  {
+    "id": "p1-4-14",
+    "category": "Verdichter",
+    "question": "Wofür stehen die Anschlussbezeichnungen „S“ und „D“ am Verdichter?",
+    "correct": "Sauganschluss und Druckanschluss",
+    "wrong": [
+      "Start und Dauerbetrieb",
+      "Sicherung und Draht",
+      "Sammler und Drossel"
+    ],
+    "explanation": "S steht für Suction (Saugen), D für Discharge (Druck)."
+  },
+  {
+    "id": "p1-4-15",
+    "category": "Wärmeübertrager",
+    "question": "Wie verändert sich der Verflüssigungsdruck eines luftgekühlten Verflüssigers an heißen Sommertagen?",
+    "correct": "Er steigt",
+    "wrong": [
+      "Er sinkt",
+      "Er bleibt immer gleich",
+      "Er fällt unter den Saugdruck"
+    ],
+    "explanation": "Wärmere Luft nimmt weniger Wärme auf, deshalb steigen Verflüssigungstemperatur und -druck."
+  },
+  {
+    "id": "p1-4-16",
+    "category": "Expansionsorgane",
+    "question": "Was passiert, wenn ein Kapillarrohr verstopft ist?",
+    "correct": "Kaum Kältemittel gelangt in den Verdampfer, der Saugdruck fällt sehr tief",
+    "wrong": [
+      "Der Saugdruck steigt stark an",
+      "Der Verdampfer vereist vollständig",
+      "Die Anlage kühlt besonders gut"
+    ],
+    "explanation": "Ohne Kältemittelzufuhr pumpt der Verdichter die Niederdruckseite leer."
+  },
+  {
+    "id": "p1-4-17",
+    "category": "Rohrleitungen & Löten",
+    "question": "Warum muss die Bördelmutter vor dem Bördeln auf das Rohr geschoben werden?",
+    "correct": "Danach passt sie nicht mehr über den aufgeweiteten Rand",
+    "wrong": [
+      "Damit das Rohr beim Bördeln nicht rutscht",
+      "Weil die Mutter das Werkzeug ersetzt",
+      "Weil sie sonst rostet"
+    ],
+    "explanation": "Wer die Mutter vergisst, muss den Bördel abschneiden und neu anfertigen."
+  },
+  {
+    "id": "p1-4-18",
+    "category": "Elektrik & Regelung",
+    "question": "In welcher Einheit wird elektrische Leistung angegeben?",
+    "correct": "In Watt (W)",
+    "wrong": [
+      "In Volt (V)",
+      "In Ampere (A)",
+      "In Ohm (Ω)"
+    ],
+    "explanation": "Spannung in Volt, Strom in Ampere, Widerstand in Ohm, Leistung in Watt."
+  },
+  {
+    "id": "p1-4-19",
+    "category": "Sicherheit",
+    "question": "Ab welchem Lärmpegel muss Gehörschutz getragen werden?",
+    "correct": "Ab 85 dB(A)",
+    "wrong": [
+      "Ab 50 dB(A)",
+      "Ab 120 dB(A)",
+      "Erst ab 150 dB(A)"
+    ],
+    "explanation": "Ab 80 dB(A) muss der Arbeitgeber Gehörschutz bereitstellen, ab 85 dB(A) ist das Tragen Pflicht."
+  },
+  {
+    "id": "p1-4-20",
+    "category": "Messen & Fehlersuche",
+    "question": "Woran erkennt man ein Leck oft schon ohne Messgerät?",
+    "correct": "An Ölspuren an Verbindungen oder Bauteilen",
+    "wrong": [
+      "An einem süßlichen Geschmack",
+      "An einer bläulichen Flamme",
+      "An Rostflecken am Gehäuse"
+    ],
+    "explanation": "Mit dem Kältemittel tritt auch Öl aus, das Staub bindet und dunkle Stellen bildet."
+  },
+  {
+    "id": "p1-5-01",
+    "category": "Physikalische Grundlagen",
+    "question": "Wie nennt man Wärme, die eine messbare Temperaturänderung bewirkt?",
+    "correct": "Sensible (fühlbare) Wärme",
+    "wrong": [
+      "Latente Wärme",
+      "Strahlungswärme",
+      "Reibungswärme"
+    ],
+    "explanation": "Sensible Wärme ändert die Temperatur, latente Wärme ändert den Aggregatzustand."
+  },
+  {
+    "id": "p1-5-02",
+    "category": "Kältekreislauf",
+    "question": "Welche Rohrleitung ist im Betrieb normalerweise kalt und kann beschlagen?",
+    "correct": "Die Saugleitung",
+    "wrong": [
+      "Die Druckleitung",
+      "Die Flüssigkeitsleitung nach dem Verflüssiger",
+      "Die Leitung zum Sicherheitsventil"
+    ],
+    "explanation": "In der Saugleitung strömt kalter Kältemitteldampf vom Verdampfer zum Verdichter."
+  },
+  {
+    "id": "p1-5-03",
+    "category": "Kältemittel & Umwelt",
+    "question": "In welche Behälter wird Kältemittel bei der Rückgewinnung abgesaugt?",
+    "correct": "In zugelassene, gekennzeichnete Recyclingflaschen",
+    "wrong": [
+      "In Einwegflaschen des Herstellers",
+      "In einen beliebigen Druckbehälter",
+      "In einen Kanister mit Wasser"
+    ],
+    "explanation": "Einwegflaschen dürfen nicht wiederbefüllt werden, für Altkältemittel gibt es spezielle Rücknahmeflaschen."
+  },
+  {
+    "id": "p1-5-04",
+    "category": "Verdichter",
+    "question": "Was passiert, wenn ein Verdichter bei geschlossenem Druckabsperrventil läuft?",
+    "correct": "Der Druck steigt unzulässig hoch, es drohen schwere Schäden",
+    "wrong": [
+      "Der Verdichter läuft einfach im Leerlauf",
+      "Der Saugdruck steigt",
+      "Es passiert nichts, das Ventil ist dafür ausgelegt"
+    ],
+    "explanation": "Ohne Abfluss steigt der Druck sehr schnell. Deshalb müssen Absperrventile vor dem Start geöffnet sein."
+  },
+  {
+    "id": "p1-5-05",
+    "category": "Wärmeübertrager",
+    "question": "Warum dürfen vor einem luftgekühlten Verflüssiger keine Kartons gestapelt werden?",
+    "correct": "Sie behindern den Luftstrom, der Verflüssigungsdruck steigt",
+    "wrong": [
+      "Weil die Kartons nass werden",
+      "Weil der Verflüssiger sonst einfriert",
+      "Weil die Kartons den Ventilator antreiben"
+    ],
+    "explanation": "Ein freier Luftstrom ist Voraussetzung für die Wärmeabgabe."
+  },
+  {
+    "id": "p1-5-06",
+    "category": "Expansionsorgane",
+    "question": "Welches Bauteil im thermostatischen Expansionsventil überträgt den Fühlerdruck auf den Ventilkegel?",
+    "correct": "Die Membran",
+    "wrong": [
+      "Das Schauglas",
+      "Der Filter",
+      "Die Überwurfmutter"
+    ],
+    "explanation": "Fühlerdruck drückt von oben auf die Membran, Verdampfungsdruck und Feder wirken dagegen."
+  },
+  {
+    "id": "p1-5-07",
+    "category": "Rohrleitungen & Löten",
+    "question": "Warum gibt man vor dem Anziehen etwas Kältemaschinenöl auf den Bördel?",
+    "correct": "Die Flächen gleiten besser, die Verbindung wird dichter und das Rohr reißt nicht",
+    "wrong": [
+      "Damit der Bördel schneller rostet",
+      "Damit man keinen Drehmomentschlüssel braucht",
+      "Als Ersatz für eine Dichtung aus Gummi"
+    ],
+    "explanation": "Ein wenig passendes Öl auf der Bördelfläche verhindert Verdrehen und Einreißen."
+  },
+  {
+    "id": "p1-5-08",
+    "category": "Elektrik & Regelung",
+    "question": "Wie berechnet man die elektrische Leistung bei Gleichstrom?",
+    "correct": "P = U · I",
+    "wrong": [
+      "P = U / I",
+      "P = I / U",
+      "P = U + I"
+    ],
+    "explanation": "Leistung ist Spannung mal Strom. Bei Wechselstrom kommt noch der Leistungsfaktor hinzu."
+  },
+  {
+    "id": "p1-5-09",
+    "category": "Sicherheit",
+    "question": "Wann muss auf der Baustelle ein Schutzhelm getragen werden?",
+    "correct": "Wenn Gefahr durch herabfallende Teile oder Anstoßen des Kopfes besteht",
+    "wrong": [
+      "Nur bei Regen",
+      "Nur beim Autofahren",
+      "Nur bei Arbeiten an Kältemittelflaschen"
+    ],
+    "explanation": "Der Helm schützt den Kopf vor schweren Verletzungen und ist auf vielen Baustellen generell Pflicht."
+  },
+  {
+    "id": "p1-5-10",
+    "category": "Messen & Fehlersuche",
+    "question": "Was zeigt der Farbindikator vieler Schaugläser an, wenn er sich verfärbt (z. B. von grün nach gelb)?",
+    "correct": "Feuchtigkeit im Kältekreislauf",
+    "wrong": [
+      "Zu viel Öl",
+      "Zu hohen Druck",
+      "Zu niedrige Spannung"
+    ],
+    "explanation": "Der Feuchteindikator wechselt die Farbe, wenn zu viel Wasser im Kältemittel ist. Dann den Filtertrockner tauschen."
+  },
+  {
+    "id": "p1-5-11",
+    "category": "Physikalische Grundlagen",
+    "question": "In welcher Einheit werden Temperaturdifferenzen in der Kältetechnik angegeben?",
+    "correct": "In Kelvin (K)",
+    "wrong": [
+      "In Grad Fahrenheit",
+      "In Bar",
+      "In Prozent"
+    ],
+    "explanation": "Eine Temperaturdifferenz von 1 °C entspricht 1 K, angegeben wird sie in Kelvin."
+  },
+  {
+    "id": "p1-5-12",
+    "category": "Kältekreislauf",
+    "question": "Welches Bauteil trennt neben dem Verdichter die Hoch- von der Niederdruckseite?",
+    "correct": "Das Expansionsventil",
+    "wrong": [
+      "Der Verflüssiger",
+      "Der Filtertrockner",
+      "Das Schauglas"
+    ],
+    "explanation": "Verdichter und Drosselorgan sind die beiden Grenzen zwischen Hoch- und Niederdruck."
+  },
+  {
+    "id": "p1-5-13",
+    "category": "Kältemittel & Umwelt",
+    "question": "Welche Kältemittelbezeichnung steht für Wasser?",
+    "correct": "R718",
+    "wrong": [
+      "R717",
+      "R744",
+      "R290"
+    ],
+    "explanation": "R718 ist Wasser, R717 Ammoniak und R744 Kohlendioxid."
+  },
+  {
+    "id": "p1-5-14",
+    "category": "Verdichter",
+    "question": "Was versteht man unter dem Fördervolumenstrom eines Verdichters?",
+    "correct": "Das angesaugte Kältemittelvolumen pro Zeit, z. B. in m³/h",
+    "wrong": [
+      "Die Ölmenge im Verdichter",
+      "Die Kältemittelmenge in der Anlage",
+      "Das Gewicht des Verdichters"
+    ],
+    "explanation": "Der Volumenstrom bestimmt zusammen mit dem Kältemittel und den Drücken die Kälteleistung."
+  },
+  {
+    "id": "p1-5-15",
+    "category": "Wärmeübertrager",
+    "question": "Aus welchem Material bestehen die Lamellen von Luftwärmeübertragern meistens?",
+    "correct": "Aus Aluminium",
+    "wrong": [
+      "Aus Edelstahl",
+      "Aus Kunststoff",
+      "Aus Blei"
+    ],
+    "explanation": "Aluminium leitet Wärme gut, ist leicht und günstig. Die Rohre sind meist aus Kupfer."
+  },
+  {
+    "id": "p1-5-16",
+    "category": "Expansionsorgane",
+    "question": "Was befindet sich im Fühler eines thermostatischen Expansionsventils?",
+    "correct": "Eine Füllung, deren Druck sich mit der Temperatur ändert",
+    "wrong": [
+      "Ein elektrischer Widerstand",
+      "Ein Magnet",
+      "Reines Öl"
+    ],
+    "explanation": "Meist ist es eine Kältemittelfüllung. Steigt die Temperatur am Fühler, steigt der Druck und das Ventil öffnet."
+  },
+  {
+    "id": "p1-5-17",
+    "category": "Rohrleitungen & Löten",
+    "question": "Was ist eine Rohrschelle in der Kälteinstallation?",
+    "correct": "Eine Halterung, mit der Rohrleitungen befestigt werden",
+    "wrong": [
+      "Ein Werkzeug zum Bördeln",
+      "Ein Ventil zur Absperrung",
+      "Ein Lötzusatz"
+    ],
+    "explanation": "Rohre müssen in passenden Abständen befestigt werden, damit sie nicht schwingen oder durchhängen."
+  },
+  {
+    "id": "p1-5-18",
+    "category": "Elektrik & Regelung",
+    "question": "Welche Aufgabe hat ein Fehlerstromschutzschalter (RCD)?",
+    "correct": "Er schaltet bei einem Fehlerstrom ab und schützt Menschen",
+    "wrong": [
+      "Er begrenzt die Spannung auf 230 V",
+      "Er misst den Stromverbrauch",
+      "Er schützt nur vor Überlast der Leitung"
+    ],
+    "explanation": "Fließt Strom über einen falschen Weg ab, z. B. durch einen Menschen, schaltet der RCD in Millisekunden ab."
+  },
+  {
+    "id": "p1-5-19",
+    "category": "Sicherheit",
+    "question": "Was muss vor der Benutzung einer Leiter geprüft werden?",
+    "correct": "Ob sie unbeschädigt ist und sicher steht",
+    "wrong": [
+      "Ob sie frisch gestrichen ist",
+      "Ob sie aus Aluminium besteht",
+      "Nichts, Leitern sind immer sicher"
+    ],
+    "explanation": "Stürze von Leitern gehören zu den häufigsten Arbeitsunfällen."
+  },
+  {
+    "id": "p1-5-20",
+    "category": "Messen & Fehlersuche",
+    "question": "Warum liest man die Betriebsdrücke erst nach einigen Minuten Laufzeit ab?",
+    "correct": "Die Anlage muss erst stabile Betriebsbedingungen erreichen",
+    "wrong": [
+      "Weil die Manometer warmlaufen müssen",
+      "Weil sonst der Verdichter abschaltet",
+      "Weil das Öl erst schmelzen muss"
+    ],
+    "explanation": "Direkt nach dem Start schwanken Drücke und Temperaturen stark."
+  }
+]

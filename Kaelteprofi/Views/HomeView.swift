@@ -4,12 +4,14 @@ struct HomeView: View {
     @EnvironmentObject private var store: GameStore
     var onPlay: () -> Void
     @State private var showSettings = false
+    @State private var showWorkshop = false
 
     var body: some View {
         ScrollView {
             VStack(spacing: 20) {
                 header
                 titleCard
+                workshopCard
                 stageList
                 playButton
             }
@@ -20,6 +22,10 @@ struct HomeView: View {
         .scrollIndicators(.hidden)
         .sheet(isPresented: $showSettings) {
             SettingsView()
+                .environmentObject(store)
+        }
+        .fullScreenCover(isPresented: $showWorkshop) {
+            WorkshopView()
                 .environmentObject(store)
         }
     }
@@ -74,17 +80,43 @@ struct HomeView: View {
             }
             Spacer()
             VStack(alignment: .trailing, spacing: 4) {
-                Text("Punkte")
+                Text("Coins")
                     .font(.caption.weight(.semibold))
                     .foregroundStyle(Theme.textSecondary)
                     .textCase(.uppercase)
-                Text("\(store.state.totalPoints)")
-                    .font(.title.weight(.bold).monospacedDigit())
-                    .foregroundStyle(Theme.accent)
+                CoinLabel(amount: store.state.coins, font: .title.weight(.bold))
+                    .foregroundStyle(Theme.textPrimary)
             }
         }
         .padding(18)
         .card()
+    }
+
+    private var workshopCard: some View {
+        Button {
+            Haptics.tap()
+            showWorkshop = true
+        } label: {
+            HStack(spacing: 14) {
+                FigureView(worn: store.state.wornClothes)
+                    .frame(width: 46, height: 78)
+                VStack(alignment: .leading, spacing: 3) {
+                    Text("Würth-Werkstatt")
+                        .font(.headline)
+                        .foregroundStyle(Theme.textPrimary)
+                    Text("Werkzeugeimer \(store.state.ownedTools.count)/\(Catalog.tools.count) · Kleiderschrank \(store.state.ownedClothes.count)/\(Catalog.clothes.count)")
+                        .font(.subheadline)
+                        .foregroundStyle(Theme.textSecondary)
+                }
+                Spacer()
+                Image(systemName: "chevron.right")
+                    .font(.headline)
+                    .foregroundStyle(Theme.textSecondary)
+            }
+            .padding(14)
+            .card()
+        }
+        .buttonStyle(PressableStyle())
     }
 
     private var stageList: some View {
@@ -108,6 +140,14 @@ struct HomeView: View {
 
     private var playLabel: String {
         if store.state.allCompleted { return "Abschluss ansehen" }
+        if let p = store.currentProgress {
+            switch p.phase {
+            case .examIntro: return p.examAttempts == 0 ? "Zur Abschlussprüfung" : "Prüfung wiederholen"
+            case .exam: return "Prüfung fortsetzen"
+            case .examReview: return "Prüfungsauswertung ansehen"
+            default: break
+            }
+        }
         return store.state.isFresh ? "Quiz starten" : "Weiterspielen"
     }
 
@@ -147,9 +187,8 @@ struct StageRow: View {
             }
             Spacer()
             if status != .locked {
-                Text("\(progress.points) P")
-                    .font(.headline.monospacedDigit())
-                    .foregroundStyle(status == .done ? Theme.correct : Theme.accent)
+                CoinLabel(amount: progress.points)
+                    .foregroundStyle(status == .done ? Theme.correct : Theme.textPrimary)
             }
         }
         .padding(14)
@@ -196,8 +235,14 @@ struct StageRow: View {
             switch progress.phase {
             case .shameIntro, .shame:
                 return "Runde der Schande · noch \(progress.shameQueue.count) offen"
+            case .examIntro:
+                return progress.examAttempts == 0 ? "Abschlussprüfung bereit" : "Prüfung wiederholen · \(progress.examAttempts) Versuch(e)"
+            case .exam:
+                return "Abschlussprüfung · Frage \(progress.examIndex + 1) von \(QuestionBank.examSetSize)"
+            case .examReview:
+                return "Prüfungsauswertung"
             case .result, .completed:
-                return "\(info.difficulty) · geschafft"
+                return "\(info.difficulty) · bestanden"
             case .main:
                 return "\(info.difficulty) · \(progress.mainIndex) von \(questionCount)"
             }

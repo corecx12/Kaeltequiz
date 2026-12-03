@@ -5,9 +5,12 @@ import SwiftUI
 /// sofort auf das Gerät geschrieben.
 @MainActor
 final class GameStore: ObservableObject {
-    static let pointsFirstTry = 10
-    static let pointsRepeat = 5
-    static let pointsWrong = -5
+    static let coinsFirstTry = 10
+    static let coinsWithJoker = 5
+    static let coinsRepeat = 5
+    static let coinsWrong = -5
+    static let examBonus = 150
+    static let examMaxJokers = 2
     static let optionsWrongCount = 3
 
     @Published private(set) var state: GameState
@@ -23,18 +26,20 @@ final class GameStore: ObservableObject {
         try? fm.createDirectory(at: dir, withIntermediateDirectories: true)
         saveURL = dir.appendingPathComponent("spielstand.json")
 
+        var loadedState = GameState()
         if let data = try? Data(contentsOf: saveURL) {
             if let loaded = try? JSONDecoder().decode(GameState.self, from: data), loaded.isValid {
-                state = loaded
+                loadedState = loaded
             } else {
                 // Defekte Datei nicht stillschweigend überschreiben, sondern beiseitelegen.
                 let backup = dir.appendingPathComponent("spielstand-defekt-\(Int(Date().timeIntervalSince1970)).json")
                 try? fm.copyItem(at: saveURL, to: backup)
-                state = GameState()
             }
-        } else {
-            state = GameState()
         }
+        let needsMigration = loadedState.formatVersion < GameState.currentFormat
+        loadedState.migrate()
+        state = loadedState
+        if needsMigration { save() }
     }
 
     // MARK: - Abfragen
@@ -51,6 +56,11 @@ final class GameStore: ObservableObject {
 
     var stageQuestions: [Question] { bank.questions(forStage: stageIndex) }
 
+    var currentExamSet: [Question] {
+        guard let p = currentProgress else { return [] }
+        return bank.examSet(stage: stageIndex, set: p.examSet)
+    }
+
     var currentPresented: PresentedQuestion? { currentProgress?.current }
 
     var currentQuestion: Question? {
@@ -62,9 +72,18 @@ final class GameStore: ObservableObject {
         state.allCompleted ? "Kälteprofi" : Stages.all[stageIndex].title
     }
 
-    func pointsDelta(for presented: PresentedQuestion, correct: Bool) -> Int {
-        if !correct { return Self.pointsWrong }
-        return presented.isRepeat ? Self.pointsRepeat : Self.pointsFirstTry
+    var isExam: Bool { currentProgress?.phase == .exam }
+
+    /// Coins für eine beantwortete Frage (Stufe bzw. Runde der Schande).
+    func coinDelta(for presented: PresentedQuestion, correct: Bool) -> Int {
+        if !correct { return presented.shielded ? 0 : Self.coinsWrong }
+        if presented.isRepeat { return Self.coinsRepeat }
+        return presented.jokerUsed ? Self.coinsWithJoker : Self.coinsFirstTry
+    }
+
+    private func addCoins(_ delta: Int, to p: inout StageProgress) {
+        p.points += delta
+        state.coins = max(0, state.coins + delta)
     }
 
     // MARK: - Ablauf
@@ -88,9 +107,19 @@ final class GameStore: ObservableObject {
             if let id = p.shameQueue.first, let q = bank.question(id) {
                 p.current = present(q, in: &p, isRepeat: true)
             } else {
-                p.phase = .result
+                p.phase = .examIntro
             }
-        case .shameIntro, .result, .completed:
+        case .exam:
+            let set = bank.examSet(stage: stageIndex, set: p.examSet)
+            if p.examIndex < set.count {
+                let q = set[p.examIndex]
+                let wrong = Array(q.wrong.shuffled().prefix(Self.optionsWrongCount))
+                p.current = PresentedQuestion(questionID: q.id, options: (wrong + [q.correct]).shuffled(),
+                                              isRepeat: false)
+            } else {
+                finishExam(&p)
+            }
+        case .shameIntro, .examIntro, .examReview, .result, .completed:
             break
         }
 
@@ -98,23 +127,33 @@ final class GameStore: ObservableObject {
         save()
     }
 
-    /// Antwort auswählen. Punkte werden sofort verbucht und gespeichert.
+    /// Antwort auswählen. In Stufe und Runde der Schande wird sofort ausgewertet,
+    /// in der Prüfung kann die Auswahl bis „Weiter“ noch geändert werden.
     @discardableResult
     func answer(_ option: String) -> Bool? {
         guard !state.allCompleted else { return nil }
         var p = state.stages[stageIndex]
-        guard var cur = p.current, cur.selected == nil,
-              let q = bank.question(cur.questionID) else { return nil }
+        guard var cur = p.current, let q = bank.question(cur.questionID),
+              !cur.hidden.contains(option) else { return nil }
 
+        if p.phase == .exam {
+            cur.selected = option
+            p.current = cur
+            state.stages[stageIndex] = p
+            save()
+            return nil
+        }
+
+        guard cur.selected == nil else { return nil }
         cur.selected = option
         let correct = option == q.correct
-        p.points += pointsDelta(for: cur, correct: correct)
+        addCoins(coinDelta(for: cur, correct: correct), to: &p)
 
         if correct {
             if !cur.isRepeat { p.firstTryCorrect += 1 }
         } else {
             p.mistakes += 1
-            if !cur.isRepeat && !p.shameQueue.contains(q.id) {
+            if !cur.isRepeat && !cur.shielded && !p.shameQueue.contains(q.id) {
                 p.shameQueue.append(q.id)
             }
         }
@@ -146,13 +185,19 @@ final class GameStore: ObservableObject {
                 // Falsch beantwortet: Frage kommt später in dieser Runde noch einmal.
                 if !correct { p.shameQueue.append(id) }
             }
-            if p.shameQueue.isEmpty { p.phase = .result }
-        case .shameIntro, .result, .completed:
+            if p.shameQueue.isEmpty { p.phase = .examIntro }
+        case .exam:
+            p.examRecords.append(ExamRecord(questionID: q.id, options: cur.options, selected: selected))
+            p.examIndex += 1
+            if p.examIndex >= bank.examSet(stage: stageIndex, set: p.examSet).count {
+                finishExam(&p)
+            }
+        case .shameIntro, .examIntro, .examReview, .result, .completed:
             break
         }
 
         state.stages[stageIndex] = p
-        if p.phase == .main || p.phase == .shame {
+        if p.phase == .main || p.phase == .shame || p.phase == .exam {
             ensureCurrentQuestion()
         } else {
             save()
@@ -166,7 +211,31 @@ final class GameStore: ObservableObject {
         ensureCurrentQuestion()
     }
 
-    /// Ergebnisbildschirm bestätigt: Stufe abschließen, nächste freischalten.
+    /// Startet einen neuen Prüfungsversuch mit dem nächsten Fragensatz.
+    /// Nach allen 5 Sätzen beginnen die Sätze von vorn, mit neu gemischten Antworten.
+    func startExam() {
+        guard !state.allCompleted else { return }
+        var p = state.stages[stageIndex]
+        guard p.phase == .examIntro else { return }
+        p.examSet = p.examAttempts % QuestionBank.examSetCount
+        p.examAttempts += 1
+        p.examIndex = 0
+        p.examRecords = []
+        p.examJokersUsed = 0
+        p.current = nil
+        p.phase = .exam
+        state.stages[stageIndex] = p
+        ensureCurrentQuestion()
+    }
+
+    /// Nach der Auswertung: bestanden → Beförderung, sonst zurück zum Prüfungsstart.
+    func finishExamReview() {
+        guard !state.allCompleted, state.stages[stageIndex].phase == .examReview else { return }
+        state.stages[stageIndex].phase = state.stages[stageIndex].examPassed ? .result : .examIntro
+        save()
+    }
+
+    /// Beförderung bestätigt: Stufe abschließen, nächste freischalten.
     func acknowledgeResult() {
         guard !state.allCompleted, state.stages[stageIndex].phase == .result else { return }
         state.stages[stageIndex].phase = .completed
@@ -176,11 +245,125 @@ final class GameStore: ObservableObject {
 
     private func finishMainRound(_ p: inout StageProgress) {
         if p.shameQueue.isEmpty {
-            p.phase = .result
+            p.phase = .examIntro
         } else {
             p.shameTotal = p.shameQueue.count
             p.phase = .shameIntro
         }
+    }
+
+    private func finishExam(_ p: inout StageProgress) {
+        let total = bank.examSet(stage: stageIndex, set: p.examSet).count
+        let passed = total > 0 && p.examRecords.count == total && p.examCorrectCount == total
+        if passed && !p.examPassed {
+            p.examPassed = true
+            addCoins(Self.examBonus, to: &p)
+        }
+        p.current = nil
+        p.phase = .examReview
+    }
+
+    // MARK: - Werkzeuge als Joker
+
+    enum ToolAvailability: Equatable {
+        case available, used, notInExam, noTip, nothingToRemove, answered, limitReached
+    }
+
+    func availability(of tool: ToolItem) -> ToolAvailability {
+        guard let p = currentProgress, let cur = p.current, let q = currentQuestion else { return .answered }
+        let exam = p.phase == .exam
+        if !exam && cur.selected != nil { return .answered }
+        if exam {
+            if !tool.effect.usableInExam { return .notInExam }
+            if p.examJokersUsed >= Self.examMaxJokers { return .limitReached }
+        } else {
+            if p.phase != .main { return .used }
+            if p.toolsUsed.contains(tool.id) { return .used }
+        }
+        switch tool.effect {
+        case .eliminateOne, .eliminateTwo:
+            let removable = cur.options.filter { $0 != q.correct && !cur.hidden.contains($0) }
+            if removable.isEmpty { return .nothingToRemove }
+        case .tip:
+            if q.tip == nil { return .noTip }
+            if cur.tipShown { return .used }
+        case .shield:
+            if cur.shielded { return .used }
+        }
+        return .available
+    }
+
+    /// Setzt ein Werkzeug ein. In der Prüfung ist es danach verbraucht.
+    func useTool(_ tool: ToolItem) {
+        guard availability(of: tool) == .available, state.ownedTools.contains(tool.id) else { return }
+        var p = state.stages[stageIndex]
+        guard var cur = p.current, let q = bank.question(cur.questionID) else { return }
+
+        switch tool.effect {
+        case .eliminateOne, .eliminateTwo:
+            let count = tool.effect == .eliminateTwo ? 2 : 1
+            let removable = cur.options.filter { $0 != q.correct && !cur.hidden.contains($0) }.shuffled()
+            for option in removable.prefix(count) {
+                cur.hidden.append(option)
+                if cur.selected == option { cur.selected = nil }
+            }
+        case .tip:
+            cur.tipShown = true
+        case .shield:
+            cur.shielded = true
+        }
+        cur.jokerUsed = true
+
+        if p.phase == .exam {
+            p.examJokersUsed += 1
+            state.ownedTools.removeAll { $0 == tool.id }
+        } else {
+            p.toolsUsed.append(tool.id)
+        }
+        p.current = cur
+        state.stages[stageIndex] = p
+        save()
+    }
+
+    // MARK: - Würth-Werkstatt
+
+    func canAfford(_ price: Int) -> Bool { state.coins >= price }
+
+    @discardableResult
+    func buyTool(_ tool: ToolItem) -> Bool {
+        guard !state.ownedTools.contains(tool.id), state.coins >= tool.price else { return false }
+        state.coins -= tool.price
+        state.ownedTools.append(tool.id)
+        save()
+        return true
+    }
+
+    @discardableResult
+    func buyClothing(_ item: ClothingItem) -> Bool {
+        guard !state.ownedClothes.contains(item.id), state.coins >= item.price else { return false }
+        state.coins -= item.price
+        state.ownedClothes.append(item.id)
+        wear(item)
+        return true
+    }
+
+    func isWorn(_ item: ClothingItem) -> Bool { state.wornClothes.contains(item.id) }
+
+    func toggleWear(_ item: ClothingItem) {
+        guard state.ownedClothes.contains(item.id) else { return }
+        if isWorn(item) {
+            state.wornClothes.removeAll { $0 == item.id }
+            save()
+        } else {
+            wear(item)
+        }
+    }
+
+    /// Zieht ein Teil an. Pro Körperstelle nur ein Teil (z. B. Helm ersetzt Cap).
+    private func wear(_ item: ClothingItem) {
+        state.wornClothes.removeAll { Catalog.clothing($0)?.slot == item.slot }
+        state.wornClothes.append(item.id)
+        save()
     }
 
     // MARK: - Antworten zusammenstellen
@@ -193,7 +376,7 @@ final class GameStore: ObservableObject {
         for w in wrong where !newUsed.contains(w) { newUsed.append(w) }
         p.usedWrong[q.id] = newUsed
         let options = (wrong + [q.correct]).shuffled()
-        return PresentedQuestion(questionID: q.id, options: options, selected: nil, isRepeat: isRepeat)
+        return PresentedQuestion(questionID: q.id, options: options, isRepeat: isRepeat)
     }
 
     /// Wählt 3 falsche Antworten:
@@ -264,13 +447,19 @@ final class GameStore: ObservableObject {
 
     func applyImport(_ file: SaveFile) {
         var imported = file.state
-        // Unbekannte Fragen (z. B. aus einer anderen App-Version) entfernen.
+        imported.migrate()
+        // Unbekannte Fragen und Artikel (z. B. aus einer anderen App-Version) entfernen.
         for i in imported.stages.indices {
             if let cur = imported.stages[i].current, bank.question(cur.questionID) == nil {
                 imported.stages[i].current = nil
             }
             imported.stages[i].shameQueue.removeAll { bank.question($0) == nil }
+            imported.stages[i].examRecords.removeAll { bank.question($0.questionID) == nil }
         }
+        imported.coins = max(0, imported.coins)
+        imported.ownedTools.removeAll { Catalog.tool($0) == nil }
+        imported.ownedClothes.removeAll { Catalog.clothing($0) == nil }
+        imported.wornClothes.removeAll { !imported.ownedClothes.contains($0) }
         state = imported
         save()
     }

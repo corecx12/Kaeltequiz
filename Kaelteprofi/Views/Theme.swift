@@ -117,3 +117,27 @@ extension Int {
         self > 0 ? "+\(self)" : (self < 0 ? "−\(-self)" : "0")
     }
 }
+
+extension Theme {
+    static let coin     = Color.dynamic(light: 0xC98A06, dark: 0xF5C042)
+    static let coinSoft = Color.dynamic(light: 0xFBF0D2, dark: 0x4A3F22)
+    static let exam     = Color.dynamic(light: 0x6D4BD1, dark: 0xA68BFF)
+    static let examSoft = Color.dynamic(light: 0xEAE4FB, dark: 0x3A3355)
+}
+
+/// Coin-Symbol mit Betrag.
+struct CoinLabel: View {
+    var amount: Int
+    var font: Font = .headline
+    var signed = false
+
+    var body: some View {
+        HStack(spacing: 5) {
+            Image(systemName: "c.circle.fill")
+                .foregroundStyle(Theme.coin)
+            Text(signed ? amount.signedPoints : "\(amount)")
+                .monospacedDigit()
+        }
+        .font(font)
+    }
+}

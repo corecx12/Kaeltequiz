@@ -1,0 +1,1202 @@
+[
+  {
+    "id": "p4-1-01",
+    "category": "Physikalische Grundlagen",
+    "question": "Wie groß ist die Carnot-Leistungszahl bei −30 °C Verdampfung und +30 °C Verflüssigung?",
+    "correct": "Etwa 4,1",
+    "wrong": [
+      "Etwa 1,0",
+      "Etwa 8,1",
+      "Etwa 0,5"
+    ],
+    "explanation": "ε = T0 / (Tc − T0) = 243,15 K / 60 K ≈ 4,05."
+  },
+  {
+    "id": "p4-1-02",
+    "category": "Kältekreislauf",
+    "question": "Was ist ein CO2-Boostersystem?",
+    "correct": "Normal- und Tiefkühlung in einem CO2-Kreislauf, die TK-Verdichter fördern auf den Saugdruck der NK",
+    "wrong": [
+      "Eine Anlage mit zwei getrennten Kältemitteln",
+      "Eine Kaskade mit Ammoniak",
+      "Ein Kreislauf ohne Verdichter"
+    ],
+    "explanation": "Die Tiefkühlverdichter bilden die erste Stufe, die Normalkühlverdichter die zweite."
+  },
+  {
+    "id": "p4-1-03",
+    "category": "Kältemittel & Umwelt",
+    "question": "Welche Verordnung ist seit März 2024 die geltende EU-F-Gase-Verordnung?",
+    "correct": "Die Verordnung (EU) 2024/573",
+    "wrong": [
+      "Die Verordnung (EG) 842/2006",
+      "Die Verordnung (EU) 517/2014",
+      "Die Richtlinie 2006/40/EG"
+    ],
+    "explanation": "Sie hat die Verordnung 517/2014 abgelöst und verschärft den Ausstieg aus HFKW."
+  },
+  {
+    "id": "p4-1-04",
+    "category": "Verdichter",
+    "question": "Was passiert bei einem Schraubenverdichter mit zu kleinem eingebautem Volumenverhältnis (Unterverdichtung)?",
+    "correct": "Beim Öffnen zur Druckseite strömt Gas zurück in die Arbeitskammer, es entstehen Verluste",
+    "wrong": [
+      "Der Verdichter fördert mehr als theoretisch möglich",
+      "Das Öl wird nicht mehr benötigt",
+      "Der Saugdruck steigt stark an"
+    ],
+    "explanation": "Der Innendruck ist beim Ausschub niedriger als der Gegendruck, das kostet Leistung."
+  },
+  {
+    "id": "p4-1-05",
+    "category": "Wärmeübertrager",
+    "question": "Warum wird bei transkritischen CO2-Anlagen der Hochdruck geregelt statt sich frei einzustellen?",
+    "correct": "Für jede Gaskühleraustrittstemperatur gibt es einen optimalen Hochdruck mit bester Leistungszahl",
+    "wrong": [
+      "Weil der Hochdruck immer null sein muss",
+      "Weil sonst das CO2 brennt",
+      "Weil der Hochdruck die Raumtemperatur bestimmt"
+    ],
+    "explanation": "Ohne Verflüssigung sind Druck und Temperatur im Gaskühler unabhängig, der Druck wird optimiert."
+  },
+  {
+    "id": "p4-1-06",
+    "category": "Expansionsorgane",
+    "question": "Was macht eine adaptive Überhitzungsregelung bei elektronischen Expansionsventilen?",
+    "correct": "Sie sucht selbstständig die kleinste stabile Überhitzung und regelt darauf",
+    "wrong": [
+      "Sie hält die Überhitzung immer bei 15 K fest",
+      "Sie regelt den Verflüssigungsdruck",
+      "Sie schaltet den Verdichter ab"
+    ],
+    "explanation": "So wird die Verdampferfläche optimal genutzt, ohne Flüssigkeit zum Verdichter zu lassen."
+  },
+  {
+    "id": "p4-1-07",
+    "category": "Rohrleitungen & Löten",
+    "question": "Nach welchem Kriterium begrenzt man den zulässigen Druckverlust in Saug- und Druckleitungen meist?",
+    "correct": "Er soll etwa 1 K Änderung der Sättigungstemperatur nicht überschreiten",
+    "wrong": [
+      "Er soll mindestens 5 bar betragen",
+      "Er spielt keine Rolle",
+      "Er soll genau dem Saugdruck entsprechen"
+    ],
+    "explanation": "Größere Druckverluste kosten Leistung und Energie."
+  },
+  {
+    "id": "p4-1-08",
+    "category": "Elektrik & Regelung",
+    "question": "Worauf reagiert der D-Anteil eines PID-Reglers?",
+    "correct": "Auf die Änderungsgeschwindigkeit der Regelabweichung",
+    "wrong": [
+      "Auf die Summe der Regelabweichung über die Zeit",
+      "Nur auf die Größe der Regelabweichung",
+      "Auf die Netzfrequenz"
+    ],
+    "explanation": "Der D-Anteil wirkt schnellen Änderungen früh entgegen."
+  },
+  {
+    "id": "p4-1-09",
+    "category": "Sicherheit",
+    "question": "Warum brauchen CO2-Anlagen Maßnahmen gegen hohen Stillstandsdruck?",
+    "correct": "Im Stillstand steigt der Druck mit der Umgebungstemperatur über den zulässigen Druck",
+    "wrong": [
+      "Weil CO2 im Stillstand brennt",
+      "Weil das Öl im Stillstand verdampft",
+      "Weil sonst der Verdampfer schmilzt"
+    ],
+    "explanation": "Notkühlaggregate oder ausreichend ausgelegte Bauteile verhindern ein Abblasen der Sicherheitsventile."
+  },
+  {
+    "id": "p4-1-10",
+    "category": "Messen & Fehlersuche",
+    "question": "Hohe Überhitzung, niedriger Saugdruck, aber klares Schauglas und hohe Unterkühlung – was ist wahrscheinlich?",
+    "correct": "Das Expansionsventil versorgt zu wenig, z. B. verstopftes Sieb oder verlorene Fühlerfüllung",
+    "wrong": [
+      "Kältemittelmangel",
+      "Zu viel Luftstrom am Verdampfer",
+      "Ein verschmutzter Verflüssiger"
+    ],
+    "explanation": "Genug Kältemittel steht vor dem Ventil an, gelangt aber nicht in den Verdampfer."
+  },
+  {
+    "id": "p4-1-11",
+    "category": "Physikalische Grundlagen",
+    "question": "Eine Wärmepumpe liefert 7 kW Heizleistung bei einem COP von 3,5. Wie viel Wärme entzieht sie der Umgebung?",
+    "correct": "5 kW",
+    "wrong": [
+      "2 kW",
+      "7 kW",
+      "24,5 kW"
+    ],
+    "explanation": "Elektrische Leistung = 7 / 3,5 = 2 kW. Umweltwärme = 7 − 2 = 5 kW."
+  },
+  {
+    "id": "p4-1-12",
+    "category": "Kältekreislauf",
+    "question": "Welche Aufgabe hat ein Parallelverdichter in einer CO2-Anlage?",
+    "correct": "Er saugt das Flashgas aus dem Mitteldrucksammler direkt ab",
+    "wrong": [
+      "Er ersetzt den Gaskühler",
+      "Er pumpt Öl zum Verdampfer",
+      "Er dient nur als Reserve bei Ausfall"
+    ],
+    "explanation": "So muss das Flashgas nicht erst auf Saugdruck gedrosselt werden, die Effizienz steigt."
+  },
+  {
+    "id": "p4-1-13",
+    "category": "Kältemittel & Umwelt",
+    "question": "Was regelt die deutsche Chemikalien-Klimaschutzverordnung?",
+    "correct": "Ergänzende nationale Vorschriften zur F-Gase-Verordnung, z. B. zu Sachkunde und Rücknahme",
+    "wrong": [
+      "Den Strompreis für Kälteanlagen",
+      "Die Ausbildungsvergütung",
+      "Die Kennzeichnung von Lebensmitteln"
+    ],
+    "explanation": "Sie konkretisiert unter anderem Sachkundeanforderungen und Pflichten zur Rücknahme von Kältemitteln."
+  },
+  {
+    "id": "p4-1-14",
+    "category": "Verdichter",
+    "question": "Wozu dient die Öleinspritzung bei ölüberfluteten Schraubenverdichtern?",
+    "correct": "Zum Abdichten der Spalte, zum Kühlen und zum Schmieren",
+    "wrong": [
+      "Nur zur Geräuschdämmung",
+      "Zur Erhöhung der Druckgastemperatur",
+      "Zum Reinigen der Saugleitung"
+    ],
+    "explanation": "Das eingespritzte Öl dichtet die Rotoren ab und nimmt Verdichtungswärme auf."
+  },
+  {
+    "id": "p4-1-15",
+    "category": "Wärmeübertrager",
+    "question": "Was ist ein Mikrokanal-Wärmeübertrager?",
+    "correct": "Ein Wärmeübertrager aus Aluminium-Flachrohren mit vielen sehr kleinen Kanälen",
+    "wrong": [
+      "Ein Plattenwärmeübertrager aus Edelstahl",
+      "Ein Rohrbündel mit Wasser",
+      "Ein Verdampfer ohne Lamellen aus Kupfer"
+    ],
+    "explanation": "Mikrokanal-Wärmeübertrager sind kompakt und brauchen wenig Kältemittel."
+  },
+  {
+    "id": "p4-1-16",
+    "category": "Expansionsorgane",
+    "question": "Warum regelt ein elektronisches Expansionsventil bei Teillast meist stabiler als ein TEV?",
+    "correct": "Es hat einen großen Regelbereich und der Regler kann schnell und gezielt reagieren",
+    "wrong": [
+      "Weil es keine Überhitzung braucht",
+      "Weil es mit Druckluft arbeitet",
+      "Weil es immer voll geöffnet ist"
+    ],
+    "explanation": "Ein TEV ist auf einen Lastpunkt optimiert und neigt bei kleiner Last zum Pendeln."
+  },
+  {
+    "id": "p4-1-17",
+    "category": "Rohrleitungen & Löten",
+    "question": "Wovon hängt die Kategorie einer Rohrleitung nach Druckgeräterichtlinie ab?",
+    "correct": "Von Fluidgruppe, maximal zulässigem Druck PS und Nennweite DN",
+    "wrong": [
+      "Nur von der Farbe des Rohrs",
+      "Nur von der Länge der Leitung",
+      "Vom Hersteller des Verdichters"
+    ],
+    "explanation": "Je gefährlicher das Fluid und je größer Druck und Nennweite, desto höher die Kategorie."
+  },
+  {
+    "id": "p4-1-18",
+    "category": "Elektrik & Regelung",
+    "question": "Was versteht man in der Regelungstechnik unter Totzeit?",
+    "correct": "Die Zeit, bis eine Stellgrößenänderung überhaupt an der Messgröße sichtbar wird",
+    "wrong": [
+      "Die Zeit, in der die Anlage ausgeschaltet ist",
+      "Die Lebensdauer eines Fühlers",
+      "Die Dauer der Abtauung"
+    ],
+    "explanation": "Lange Totzeiten, z. B. durch weit entfernte Fühler, erschweren eine stabile Regelung."
+  },
+  {
+    "id": "p4-1-19",
+    "category": "Sicherheit",
+    "question": "Was bedeutet der Zugangsbereich a nach EN 378?",
+    "correct": "Allgemeiner Zugang, z. B. für die Öffentlichkeit",
+    "wrong": [
+      "Nur Zugang für autorisierte Fachleute",
+      "Beaufsichtigter Zugang",
+      "Kein Zugang erlaubt"
+    ],
+    "explanation": "In Zugangsbereich a gelten die strengsten Füllmengenbegrenzungen."
+  },
+  {
+    "id": "p4-1-20",
+    "category": "Messen & Fehlersuche",
+    "question": "Wie bestimmt man die Überhitzung bei einem zeotropen Kältemittel wie R407C?",
+    "correct": "Saugleitungstemperatur minus Taupunkttemperatur zum Saugdruck",
+    "wrong": [
+      "Saugleitungstemperatur minus Siedepunkttemperatur",
+      "Druckgastemperatur minus Raumtemperatur",
+      "Flüssigkeitstemperatur minus Saugtemperatur"
+    ],
+    "explanation": "Mit der Siedepunkttemperatur würde die Überhitzung um den Gleit zu groß berechnet."
+  },
+  {
+    "id": "p4-2-01",
+    "category": "Physikalische Grundlagen",
+    "question": "Was gibt der Gütegrad einer Kälteanlage an?",
+    "correct": "Das Verhältnis der tatsächlichen zur idealen Carnot-Leistungszahl",
+    "wrong": [
+      "Das Verhältnis von Kälte- zu Heizleistung",
+      "Den Anteil des Öls im Kältemittel",
+      "Die Dichtheit der Anlage"
+    ],
+    "explanation": "Reale Anlagen erreichen oft einen Gütegrad von 0,4 bis 0,6."
+  },
+  {
+    "id": "p4-2-02",
+    "category": "Kältekreislauf",
+    "question": "Was macht ein Ejektor in einer CO2-Kälteanlage?",
+    "correct": "Er nutzt die Expansionsenergie, um Sauggas auf einen höheren Druck zu fördern",
+    "wrong": [
+      "Er ersetzt den Verdichter vollständig",
+      "Er trennt Öl vom CO2",
+      "Er misst den Hochdruck"
+    ],
+    "explanation": "Der Treibstrahl aus dem Gaskühler reißt Sauggas mit und entlastet die Verdichter."
+  },
+  {
+    "id": "p4-2-03",
+    "category": "Kältemittel & Umwelt",
+    "question": "Warum findet man für dasselbe Kältemittel unterschiedliche GWP-Werte?",
+    "correct": "Sie stammen aus verschiedenen IPCC-Sachstandsberichten (z. B. AR4, AR5, AR6)",
+    "wrong": [
+      "Weil jeder Hersteller sie frei festlegt",
+      "Weil der GWP von der Flaschengröße abhängt",
+      "Weil sie sich jedes Jahr ändern müssen"
+    ],
+    "explanation": "Für rechtliche Berechnungen ist der Wert maßgeblich, den die jeweilige Verordnung vorgibt."
+  },
+  {
+    "id": "p4-2-04",
+    "category": "Verdichter",
+    "question": "Warum braucht ein ölüberfluteter Schraubenverdichter einen leistungsfähigen Ölabscheider?",
+    "correct": "Mit dem Druckgas verlässt sehr viel Öl den Verdichter",
+    "wrong": [
+      "Weil er gar kein Öl braucht",
+      "Weil das Öl die Saugleitung kühlen soll",
+      "Weil der Ölabscheider den Verflüssiger ersetzt"
+    ],
+    "explanation": "Das Öl muss abgeschieden, gekühlt und zur Einspritzung zurückgeführt werden."
+  },
+  {
+    "id": "p4-2-05",
+    "category": "Wärmeübertrager",
+    "question": "Warum setzt man Mikrokanal-Wärmeübertrager vor allem als Verflüssiger ein?",
+    "correct": "Im Verdampferbetrieb sind Kältemittelverteilung und Tauwasserablauf schwierig",
+    "wrong": [
+      "Weil sie keine Wärme aufnehmen können",
+      "Weil sie nur mit Wasser funktionieren",
+      "Weil sie zu schwer für Verdampfer sind"
+    ],
+    "explanation": "Die Flachrohre halten Tauwasser fest, und die Zweiphasenströmung verteilt sich ungleich."
+  },
+  {
+    "id": "p4-2-06",
+    "category": "Expansionsorgane",
+    "question": "Warum verwenden reversible Wärmepumpen häufig ein bidirektionales elektronisches Expansionsventil?",
+    "correct": "Es kann in beiden Strömungsrichtungen regeln",
+    "wrong": [
+      "Weil es keine Spannung braucht",
+      "Weil es Öl abscheidet",
+      "Weil es den Verdichter ersetzt"
+    ],
+    "explanation": "Beim Umschalten zwischen Heizen und Kühlen kehrt sich die Strömungsrichtung um."
+  },
+  {
+    "id": "p4-2-07",
+    "category": "Rohrleitungen & Löten",
+    "question": "In welchem Verhältnis steht der Prüfdruck der Festigkeitsprüfung zum maximal zulässigen Druck PS?",
+    "correct": "Er liegt über PS",
+    "wrong": [
+      "Er liegt deutlich unter PS",
+      "Er ist immer genau 1 bar",
+      "Er ist gleich dem Saugdruck"
+    ],
+    "explanation": "Die Festigkeitsprüfung belastet die Anlage stärker als der spätere Betrieb, um die Sicherheit nachzuweisen."
+  },
+  {
+    "id": "p4-2-08",
+    "category": "Elektrik & Regelung",
+    "question": "Was passiert bei einem PI-Regler mit zu kurzer Nachstellzeit?",
+    "correct": "Der Regelkreis neigt zum Schwingen",
+    "wrong": [
+      "Er regelt besonders ruhig",
+      "Er reagiert gar nicht mehr",
+      "Er erzeugt eine größere bleibende Abweichung"
+    ],
+    "explanation": "Ein zu starker I-Anteil schießt über den Sollwert hinaus."
+  },
+  {
+    "id": "p4-2-09",
+    "category": "Sicherheit",
+    "question": "Wie ergibt sich vereinfacht die zulässige Füllmenge eines Raumes aus dem praktischen Grenzwert?",
+    "correct": "Praktischer Grenzwert mal Raumvolumen",
+    "wrong": [
+      "Praktischer Grenzwert geteilt durch die Raumhöhe",
+      "Raumfläche mal GWP",
+      "Raumvolumen geteilt durch den GWP"
+    ],
+    "explanation": "So bleibt die Konzentration auch bei vollständigem Austritt unter dem Grenzwert."
+  },
+  {
+    "id": "p4-2-10",
+    "category": "Messen & Fehlersuche",
+    "question": "Wie bestimmt man die Unterkühlung bei einem zeotropen Kältemittel?",
+    "correct": "Siedepunkttemperatur zum Hochdruck minus Flüssigkeitstemperatur",
+    "wrong": [
+      "Taupunkttemperatur minus Flüssigkeitstemperatur",
+      "Druckgastemperatur minus Flüssigkeitstemperatur",
+      "Raumtemperatur minus Flüssigkeitstemperatur"
+    ],
+    "explanation": "Erst unterhalb des Siedepunkts ist das Gemisch vollständig flüssig."
+  },
+  {
+    "id": "p4-2-11",
+    "category": "Physikalische Grundlagen",
+    "question": "Wie berechnet man den Kältemittelmassenstrom aus der Kälteleistung?",
+    "correct": "Kälteleistung geteilt durch die Enthalpiedifferenz im Verdampfer",
+    "wrong": [
+      "Kälteleistung mal Verdampfungsdruck",
+      "Verdichterleistung mal Saugdruck",
+      "Kälteleistung geteilt durch die Verflüssigungstemperatur"
+    ],
+    "explanation": "ṁ = Q0 / (h1 − h4), die Enthalpien liest man im log p-h-Diagramm ab."
+  },
+  {
+    "id": "p4-2-12",
+    "category": "Kältekreislauf",
+    "question": "Ab wann arbeitet eine CO2-Anlage transkritisch?",
+    "correct": "Wenn die Austrittstemperatur am Gaskühler über etwa 31 °C liegen muss",
+    "wrong": [
+      "Ab −10 °C Außentemperatur",
+      "Immer, auch im Winter",
+      "Nur bei Tiefkühlung"
+    ],
+    "explanation": "Liegt die Wärmesenke über dem kritischen Punkt, kann CO2 nicht mehr verflüssigen."
+  },
+  {
+    "id": "p4-2-13",
+    "category": "Kältemittel & Umwelt",
+    "question": "Welches Umweltproblem wird bei HFO-Kältemitteln wie R1234yf diskutiert?",
+    "correct": "Der Abbau zu Trifluoressigsäure (TFA), einer langlebigen PFAS-Verbindung",
+    "wrong": [
+      "Ein sehr hohes Treibhauspotenzial",
+      "Ozonabbau wie bei FCKW",
+      "Radioaktive Zerfallsprodukte"
+    ],
+    "explanation": "TFA reichert sich im Wasser an, deshalb laufen Diskussionen über PFAS-Beschränkungen."
+  },
+  {
+    "id": "p4-2-14",
+    "category": "Verdichter",
+    "question": "Was versteht man beim Turboverdichter unter der Pumpgrenze?",
+    "correct": "Bei zu kleinem Volumenstrom bzw. zu hohem Druckverhältnis reißt die Strömung ab und schlägt zurück",
+    "wrong": [
+      "Die maximale Drehzahl des Motors",
+      "Die Menge Öl, die gepumpt wird",
+      "Die Grenze für die Füllmenge"
+    ],
+    "explanation": "Pumpen verursacht starke Druckschwankungen und kann den Verdichter schädigen."
+  },
+  {
+    "id": "p4-2-15",
+    "category": "Wärmeübertrager",
+    "question": "Was berücksichtigt der Verschmutzungsfaktor bei der Auslegung eines Wärmeübertragers?",
+    "correct": "Einen zusätzlichen Wärmewiderstand durch spätere Ablagerungen",
+    "wrong": [
+      "Die Kosten der Reinigung",
+      "Die Verschmutzung der Umgebungsluft durch Kältemittel",
+      "Den Ölanteil im Kältemittel"
+    ],
+    "explanation": "So bringt der Wärmeübertrager auch nach einiger Betriebszeit noch die geforderte Leistung."
+  },
+  {
+    "id": "p4-2-16",
+    "category": "Expansionsorgane",
+    "question": "Auf welche Temperatur bezieht man die Überhitzung bei einem zeotropen Kältemittel?",
+    "correct": "Auf die Taupunkttemperatur",
+    "wrong": [
+      "Auf die Siedepunkttemperatur",
+      "Auf die Raumtemperatur",
+      "Auf die Druckgastemperatur"
+    ],
+    "explanation": "Erst am Taupunkt ist das Gemisch vollständig verdampft."
+  },
+  {
+    "id": "p4-2-17",
+    "category": "Rohrleitungen & Löten",
+    "question": "Zu welcher Fluidgruppe nach Druckgeräterichtlinie gehören brennbare Kältemittel wie R290?",
+    "correct": "Zur Fluidgruppe 1",
+    "wrong": [
+      "Zur Fluidgruppe 2",
+      "Zur Fluidgruppe 0",
+      "Zu keiner Fluidgruppe"
+    ],
+    "explanation": "Gruppe 1 umfasst gefährliche Fluide, z. B. brennbare oder giftige. Nicht brennbare HFKW gehören zu Gruppe 2."
+  },
+  {
+    "id": "p4-2-18",
+    "category": "Elektrik & Regelung",
+    "question": "Was ist Modbus in der Kälte- und Gebäudetechnik?",
+    "correct": "Ein serielles Kommunikationsprotokoll zwischen Reglern und Leittechnik",
+    "wrong": [
+      "Ein Bus für Monteure",
+      "Ein Kältemittel",
+      "Ein Verdichtertyp"
+    ],
+    "explanation": "Über Modbus lassen sich Messwerte, Sollwerte und Alarme austauschen."
+  },
+  {
+    "id": "p4-2-19",
+    "category": "Sicherheit",
+    "question": "Was ist für Ammoniak-Maschinenräume bei Gasalarm vorgeschrieben?",
+    "correct": "Eine mechanische Notlüftung, die von der Gaswarnanlage eingeschaltet wird",
+    "wrong": [
+      "Nur ein offenes Fenster",
+      "Eine Klimaanlage im Umluftbetrieb",
+      "Gar keine Lüftung"
+    ],
+    "explanation": "Die Notlüftung senkt die Konzentration schnell und verhindert gefährliche Ansammlungen."
+  },
+  {
+    "id": "p4-2-20",
+    "category": "Messen & Fehlersuche",
+    "question": "Wie lässt sich die Kälteleistung eines Luftkühlers vor Ort näherungsweise bestimmen?",
+    "correct": "Luftmassenstrom mal Enthalpiedifferenz der Luft zwischen Ein- und Austritt",
+    "wrong": [
+      "Saugdruck mal Hochdruck",
+      "Stromaufnahme mal Raumvolumen",
+      "Kältemittelfüllung geteilt durch Laufzeit"
+    ],
+    "explanation": "Die Enthalpie der Luft berücksichtigt Temperatur und Feuchte."
+  },
+  {
+    "id": "p4-3-01",
+    "category": "Physikalische Grundlagen",
+    "question": "Was versteht man unter der volumetrischen Kälteleistung eines Kältemittels?",
+    "correct": "Die Kälteleistung je m³ angesaugtem Dampf",
+    "wrong": [
+      "Die Kälteleistung je kg Öl",
+      "Das Volumen der Anlage je kW",
+      "Die Dichte der Flüssigkeit"
+    ],
+    "explanation": "Sie bestimmt, wie groß der Verdichter für eine bestimmte Leistung sein muss."
+  },
+  {
+    "id": "p4-3-02",
+    "category": "Kältekreislauf",
+    "question": "Welche Aufgabe hat der Mitteldrucksammler in einer CO2-Anlage?",
+    "correct": "Er trennt Flashgas und Flüssigkeit und versorgt die Verbraucher mit niedrigerem Druck",
+    "wrong": [
+      "Er speichert Öl",
+      "Er kühlt das Gas wie ein Verflüssiger",
+      "Er ersetzt die Sicherheitsventile"
+    ],
+    "explanation": "Die Verbraucherleitungen müssen so nicht für den hohen Gaskühlerdruck ausgelegt sein."
+  },
+  {
+    "id": "p4-3-03",
+    "category": "Kältemittel & Umwelt",
+    "question": "Was bedeutet die Kennzahl LFL bei brennbaren Kältemitteln?",
+    "correct": "Die untere Zündgrenze bzw. Explosionsgrenze",
+    "wrong": [
+      "Die maximale Füllmenge je Flasche",
+      "Die Siedetemperatur bei 1 bar",
+      "Den Ölbedarf je kg Kältemittel"
+    ],
+    "explanation": "Unterhalb der LFL ist das Gemisch mit Luft zu mager, um zu brennen."
+  },
+  {
+    "id": "p4-3-04",
+    "category": "Verdichter",
+    "question": "Wie wird die Leistung eines Turboverdichters häufig geregelt?",
+    "correct": "Über verstellbare Vorleitschaufeln und die Drehzahl",
+    "wrong": [
+      "Über Zylinderabschaltung",
+      "Über einen Regelschieber wie beim Schraubenverdichter",
+      "Nur durch Ein- und Ausschalten"
+    ],
+    "explanation": "Die Vorleitschaufeln geben dem Gas einen Drall und verringern so den Durchsatz."
+  },
+  {
+    "id": "p4-3-05",
+    "category": "Wärmeübertrager",
+    "question": "Was ist eine adiabate Vorkühlung am Verflüssiger?",
+    "correct": "Die Luft wird vor dem Verflüssiger durch Verdunstung von Wasser abgekühlt",
+    "wrong": [
+      "Der Verflüssiger wird mit Kältemittel besprüht",
+      "Der Verflüssiger wird isoliert",
+      "Die Luft wird elektrisch vorgeheizt"
+    ],
+    "explanation": "An heißen Tagen sinkt so die Verflüssigungstemperatur deutlich."
+  },
+  {
+    "id": "p4-3-06",
+    "category": "Expansionsorgane",
+    "question": "Wozu dient die Notschließfunktion bei elektronischen Expansionsventilen?",
+    "correct": "Bei Stromausfall schließt das Ventil, z. B. über einen Energiespeicher",
+    "wrong": [
+      "Sie öffnet das Ventil bei Stromausfall ganz",
+      "Sie verhindert das Abtauen",
+      "Sie misst den Öldruck"
+    ],
+    "explanation": "Sonst könnte das Ventil offen stehen bleiben und Flüssigkeit in Verdampfer und Verdichter laufen."
+  },
+  {
+    "id": "p4-3-07",
+    "category": "Rohrleitungen & Löten",
+    "question": "Welche Rohrwerkstoffe werden in Ammoniakanlagen verwendet?",
+    "correct": "Stahl bzw. Edelstahl",
+    "wrong": [
+      "Kupfer",
+      "Messing",
+      "PVC"
+    ],
+    "explanation": "Ammoniak greift Kupfer und Kupferlegierungen an."
+  },
+  {
+    "id": "p4-3-08",
+    "category": "Elektrik & Regelung",
+    "question": "Was prüft man mit der Messung der Schleifenimpedanz?",
+    "correct": "Ob die Schutzeinrichtung im Fehlerfall schnell genug abschaltet",
+    "wrong": [
+      "Den Isolationswiderstand der Wicklung",
+      "Die Drehrichtung",
+      "Den Kältemitteldruck"
+    ],
+    "explanation": "Ist die Impedanz zu hoch, fließt im Fehlerfall zu wenig Strom zum Auslösen."
+  },
+  {
+    "id": "p4-3-09",
+    "category": "Sicherheit",
+    "question": "Was löst der Hauptalarm einer Ammoniak-Gaswarnanlage typischerweise aus?",
+    "correct": "Alarm, Notlüftung und Abschaltung von nicht explosionsgeschützten Geräten",
+    "wrong": [
+      "Nur eine E-Mail an den Monteur",
+      "Das Öffnen aller Absperrventile",
+      "Das Abschalten der Notlüftung"
+    ],
+    "explanation": "Voralarm warnt früh, der Hauptalarm leitet die Schutzmaßnahmen ein."
+  },
+  {
+    "id": "p4-3-10",
+    "category": "Messen & Fehlersuche",
+    "question": "Wozu dienen Verdichterpolynome nach EN 12900?",
+    "correct": "Um Kälteleistung, Leistungsaufnahme und Massenstrom aus Verdampfungs- und Verflüssigungstemperatur zu berechnen",
+    "wrong": [
+      "Um die Ölmenge zu bestimmen",
+      "Um das Kältemittel zu identifizieren",
+      "Um den Schallpegel zu berechnen"
+    ],
+    "explanation": "Mit den Herstellerkoeffizienten lässt sich der Betriebspunkt vor Ort nachrechnen."
+  },
+  {
+    "id": "p4-3-11",
+    "category": "Physikalische Grundlagen",
+    "question": "Welches Kältemittel hat eine besonders hohe volumetrische Kälteleistung?",
+    "correct": "R744 (CO2)",
+    "wrong": [
+      "R1234ze(E)",
+      "R600a (Isobutan)",
+      "R718 (Wasser)"
+    ],
+    "explanation": "Wegen des hohen Drucks ist das CO2-Sauggas sehr dicht, die Verdichter fallen klein aus."
+  },
+  {
+    "id": "p4-3-12",
+    "category": "Kältekreislauf",
+    "question": "Warum kombiniert man in Industrieanlagen gern Ammoniak und CO2 als Kaskade?",
+    "correct": "Das Ammoniak bleibt im Maschinenraum, in den Verbraucherbereichen zirkuliert nur das ungiftige CO2",
+    "wrong": [
+      "Weil Ammoniak allein nicht kühlen kann",
+      "Weil CO2 brennbar ist",
+      "Weil beide Kältemittel gemischt werden"
+    ],
+    "explanation": "Die Kombination verbindet die Effizienz von NH3 mit der Ungefährlichkeit von CO2 im Raum."
+  },
+  {
+    "id": "p4-3-13",
+    "category": "Kältemittel & Umwelt",
+    "question": "Wo liegt die untere Explosionsgrenze von Propan (R290) ungefähr?",
+    "correct": "Bei etwa 2 Volumenprozent in Luft",
+    "wrong": [
+      "Bei etwa 50 Volumenprozent",
+      "Bei etwa 0,001 Volumenprozent",
+      "R290 ist nicht brennbar"
+    ],
+    "explanation": "Schon kleine Mengen reichen für ein zündfähiges Gemisch, deshalb sind die Füllmengen stark begrenzt."
+  },
+  {
+    "id": "p4-3-14",
+    "category": "Verdichter",
+    "question": "Welchen Vorteil bieten magnetgelagerte Turboverdichter?",
+    "correct": "Sie arbeiten ölfrei, es gibt keine Probleme mit der Ölrückführung",
+    "wrong": [
+      "Sie brauchen keinen Strom",
+      "Sie sind immer billiger als Kolbenverdichter",
+      "Sie können nur mit Ammoniak arbeiten"
+    ],
+    "explanation": "Ohne Öl bleibt der Wärmeübergang in den Wärmeübertragern sehr gut."
+  },
+  {
+    "id": "p4-3-15",
+    "category": "Wärmeübertrager",
+    "question": "Welche Vorschrift gilt in Deutschland für Verdunstungskühlanlagen wegen Legionellen?",
+    "correct": "Die 42. BImSchV mit Anzeige- und regelmäßigen Untersuchungspflichten",
+    "wrong": [
+      "Die Trinkwasserverordnung allein",
+      "Es gibt keine Vorschrift",
+      "Die F-Gase-Verordnung"
+    ],
+    "explanation": "Verdunstungskühlanlagen müssen angezeigt und regelmäßig auf Legionellen untersucht werden."
+  },
+  {
+    "id": "p4-3-16",
+    "category": "Expansionsorgane",
+    "question": "Was ist beim Austausch eines TEV gegen ein Fabrikat eines anderen Herstellers zu prüfen?",
+    "correct": "Kältemittel, Füllungstyp, Leistung, Druckausgleich und gegebenenfalls MOP",
+    "wrong": [
+      "Nur die Farbe",
+      "Nur den Preis",
+      "Nur die Anschlussgröße"
+    ],
+    "explanation": "Ein falsches Ventil führt zu Pendeln, Unterversorgung oder Flüssigkeitsschlägen."
+  },
+  {
+    "id": "p4-3-17",
+    "category": "Rohrleitungen & Löten",
+    "question": "Was ist beim Schweißen von Rohrleitungen für Ammoniakanlagen gefordert?",
+    "correct": "Geprüfte Schweißer und eine Prüfung der Schweißnähte",
+    "wrong": [
+      "Nur eine Sichtprüfung durch den Kunden",
+      "Keine besonderen Anforderungen",
+      "Weichlöten statt Schweißen"
+    ],
+    "explanation": "Je nach Kategorie werden Nähte z. B. durch Durchstrahlung geprüft."
+  },
+  {
+    "id": "p4-3-18",
+    "category": "Elektrik & Regelung",
+    "question": "Was regelt die DGUV Vorschrift 3?",
+    "correct": "Die Prüfung elektrischer Anlagen und Betriebsmittel zum Schutz der Beschäftigten",
+    "wrong": [
+      "Den Umgang mit Kältemittelflaschen",
+      "Die Ausbildung zum Meister",
+      "Die Rücknahme von Altgeräten"
+    ],
+    "explanation": "Auch Werkzeuge und Messgeräte des Monteurs müssen regelmäßig geprüft werden."
+  },
+  {
+    "id": "p4-3-19",
+    "category": "Sicherheit",
+    "question": "Wozu dient ein Wechselventil vor zwei Sicherheitsventilen?",
+    "correct": "Ein Sicherheitsventil kann getauscht werden, ohne die Anlage zu entleeren",
+    "wrong": [
+      "Es verdoppelt den Abblasedruck",
+      "Es ersetzt beide Sicherheitsventile",
+      "Es regelt den Saugdruck"
+    ],
+    "explanation": "Immer ist mindestens ein Sicherheitsventil wirksam."
+  },
+  {
+    "id": "p4-3-20",
+    "category": "Messen & Fehlersuche",
+    "question": "Warum sollte das Öl einer Vakuumpumpe regelmäßig gewechselt werden?",
+    "correct": "Aufgenommene Feuchtigkeit verschlechtert das erreichbare Endvakuum",
+    "wrong": [
+      "Weil es sonst gefriert",
+      "Weil das Öl Kältemittel erzeugt",
+      "Weil die Pumpe sonst rückwärts läuft"
+    ],
+    "explanation": "Am besten nach jedem Einsatz mit viel Feuchtigkeit, solange das Öl warm ist."
+  },
+  {
+    "id": "p4-4-01",
+    "category": "Physikalische Grundlagen",
+    "question": "Was passiert im Gaskühler einer transkritischen CO2-Anlage mit der Temperatur des CO2?",
+    "correct": "Sie sinkt kontinuierlich bei nahezu konstantem Druck, ohne Phasenwechsel",
+    "wrong": [
+      "Sie bleibt konstant, weil das CO2 verflüssigt",
+      "Sie steigt an",
+      "Sie springt auf den Tripelpunkt"
+    ],
+    "explanation": "Oberhalb des kritischen Punkts gibt es keine Verflüssigung, das Gas kühlt nur ab."
+  },
+  {
+    "id": "p4-4-02",
+    "category": "Kältekreislauf",
+    "question": "Womit wird eine Absorptionskältemaschine angetrieben?",
+    "correct": "Hauptsächlich mit Wärme, z. B. Abwärme oder Fernwärme",
+    "wrong": [
+      "Nur mit einem großen Elektromotor",
+      "Mit Druckluft",
+      "Mit einem Dieselmotor ohne Wärmenutzung"
+    ],
+    "explanation": "Statt eines mechanischen Verdichters gibt es Absorber, Lösungspumpe und Austreiber."
+  },
+  {
+    "id": "p4-4-03",
+    "category": "Kältemittel & Umwelt",
+    "question": "Wofür wird R454B eingesetzt?",
+    "correct": "Als A2L-Ersatz für R410A mit deutlich niedrigerem GWP",
+    "wrong": [
+      "Als Ersatz für R600a im Kühlschrank",
+      "Als Ersatz für Ammoniak in Großanlagen",
+      "Als Löschgas"
+    ],
+    "explanation": "R454B hat einen GWP von rund 466 und ähnliche Drücke wie R410A."
+  },
+  {
+    "id": "p4-4-04",
+    "category": "Verdichter",
+    "question": "Wie arbeitet die Leistungsregelung eines Digital-Scroll-Verdichters?",
+    "correct": "Die Spiralen werden zyklisch axial getrennt, der Anteil der Lastzeit bestimmt die Leistung",
+    "wrong": [
+      "Über einen Frequenzumrichter mit 100 Hz",
+      "Über Zylinderabschaltung",
+      "Über einen Heißgas-Bypass im Gehäuse"
+    ],
+    "explanation": "In der Entlastungsphase läuft der Motor weiter, fördert aber nicht."
+  },
+  {
+    "id": "p4-4-05",
+    "category": "Wärmeübertrager",
+    "question": "Woran erkennt man eine Fehlverteilung des Kältemittels auf die Einspritzkreise eines Verdampfers?",
+    "correct": "An unterschiedlichen Temperaturen bzw. Bereifung an den Austritten der einzelnen Kreise",
+    "wrong": [
+      "An der Farbe der Lamellen",
+      "Am Ölstand im Verdichter",
+      "An der Lautstärke des Ventilators"
+    ],
+    "explanation": "Überversorgte Kreise sind kalt, unterversorgte Kreise überhitzt und warm."
+  },
+  {
+    "id": "p4-4-06",
+    "category": "Expansionsorgane",
+    "question": "Welcher Montagefehler kann trotz richtig dimensioniertem TEV zum Pendeln führen?",
+    "correct": "Der Fühler sitzt hinter einem Flüssigkeits- oder Ölsack in der Saugleitung",
+    "wrong": [
+      "Der Fühler ist gut isoliert",
+      "Das Ventil sitzt in der Flüssigkeitsleitung",
+      "Der Druckausgleich ist richtig angeschlossen"
+    ],
+    "explanation": "Flüssigkeit, die sich sammelt und schlagartig mitgerissen wird, kühlt den Fühler stoßweise ab."
+  },
+  {
+    "id": "p4-4-07",
+    "category": "Rohrleitungen & Löten",
+    "question": "Warum müssen Flussmittelreste nach dem Hartlöten entfernt werden?",
+    "correct": "Sie sind korrosiv und können die Verbindung angreifen",
+    "wrong": [
+      "Weil sie die Farbe stören",
+      "Weil sie brennbar sind",
+      "Weil sie den Druck erhöhen"
+    ],
+    "explanation": "Flussmittelreste ziehen Feuchtigkeit an und führen zu Korrosion und Undichtheit."
+  },
+  {
+    "id": "p4-4-08",
+    "category": "Elektrik & Regelung",
+    "question": "Was gibt der Leistungsfaktor cos φ an?",
+    "correct": "Das Verhältnis von Wirkleistung zu Scheinleistung",
+    "wrong": [
+      "Das Verhältnis von Spannung zu Frequenz",
+      "Den Wirkungsgrad des Verdichters",
+      "Die Drehzahl des Motors"
+    ],
+    "explanation": "Motoren benötigen Blindleistung, deshalb ist cos φ kleiner als 1."
+  },
+  {
+    "id": "p4-4-09",
+    "category": "Sicherheit",
+    "question": "Wohin müssen Sicherheitsventile größerer Anlagen abblasen?",
+    "correct": "Gefahrlos ins Freie, weg von Personen und Öffnungen",
+    "wrong": [
+      "In den Maschinenraum",
+      "In die Saugleitung",
+      "In den Kühlraum"
+    ],
+    "explanation": "Abgeblasenes Kältemittel darf niemanden gefährden."
+  },
+  {
+    "id": "p4-4-10",
+    "category": "Messen & Fehlersuche",
+    "question": "Warum nutzt man Formiergas aus 95 % Stickstoff und 5 % Wasserstoff zur Lecksuche?",
+    "correct": "Wasserstoff ist sehr klein und wird von Detektoren gut erkannt, das Gemisch ist nicht brennbar",
+    "wrong": [
+      "Weil es nach Ammoniak riecht",
+      "Weil es Lecks selbst verschließt",
+      "Weil es billiger ist als Wasser"
+    ],
+    "explanation": "Mit einem Wasserstoff-Lecksucher findet man so auch sehr kleine Undichtheiten."
+  },
+  {
+    "id": "p4-4-11",
+    "category": "Physikalische Grundlagen",
+    "question": "Ein Verdichter fördert 0,05 kg/s. Die Enthalpie steigt von 400 auf 440 kJ/kg. Welche Leistung wird dem Gas zugeführt?",
+    "correct": "2 kW",
+    "wrong": [
+      "20 kW",
+      "0,2 kW",
+      "40 kW"
+    ],
+    "explanation": "P = ṁ · Δh = 0,05 kg/s · 40 kJ/kg = 2 kW."
+  },
+  {
+    "id": "p4-4-12",
+    "category": "Kältekreislauf",
+    "question": "Welches Stoffpaar nutzt man bei Absorptionskältemaschinen für Klimakaltwasser üblicherweise?",
+    "correct": "Wasser und Lithiumbromid",
+    "wrong": [
+      "Propan und Öl",
+      "CO2 und Stickstoff",
+      "R134a und POE"
+    ],
+    "explanation": "Wasser ist das Kältemittel, Lithiumbromid das Absorptionsmittel."
+  },
+  {
+    "id": "p4-4-13",
+    "category": "Kältemittel & Umwelt",
+    "question": "Wofür werden Gemische wie R454C oder R455A in der Gewerbekälte eingesetzt?",
+    "correct": "Als A2L-Ersatz für R404A mit einem GWP unter 150",
+    "wrong": [
+      "Als Ersatz für CO2 in Booster-Anlagen",
+      "Als Lecksuchmittel",
+      "Als Öl für Scrollverdichter"
+    ],
+    "explanation": "Sie erfüllen die GWP-Grenze, sind aber schwer entflammbar."
+  },
+  {
+    "id": "p4-4-14",
+    "category": "Verdichter",
+    "question": "Was ist eine häufige Ursache für Ölmangel im Verdichter bei Anlagen mit langen Leitungen?",
+    "correct": "Das Öl bleibt in Leitungen oder Verdampfer liegen, weil die Ölrückführung schlecht ist",
+    "wrong": [
+      "Das Öl verbrennt im Verflüssiger",
+      "Das Öl wird im Filtertrockner chemisch umgewandelt",
+      "Zu viel Unterkühlung"
+    ],
+    "explanation": "Falsch dimensionierte Steigleitungen und fehlende Ölhebebögen sind typische Ursachen."
+  },
+  {
+    "id": "p4-4-15",
+    "category": "Wärmeübertrager",
+    "question": "Warum verschlechtert eine höhere Glykolkonzentration in der Sole den Wärmeübergang?",
+    "correct": "Die Viskosität steigt und die spezifische Wärmekapazität sinkt",
+    "wrong": [
+      "Weil Glykol Wärme reflektiert",
+      "Weil Glykol das Kältemittel bindet",
+      "Weil die Sole dann gefriert"
+    ],
+    "explanation": "Deshalb wählt man nur so viel Glykol, wie der Frostschutz erfordert."
+  },
+  {
+    "id": "p4-4-16",
+    "category": "Expansionsorgane",
+    "question": "Wie arbeitet ein pulsbreitenmoduliertes Expansionsventil?",
+    "correct": "Es öffnet und schließt periodisch vollständig, der Öffnungszeitanteil bestimmt den Durchfluss",
+    "wrong": [
+      "Es öffnet stufenlos über einen Fühler mit Füllung",
+      "Es bleibt immer halb offen",
+      "Es regelt über eine Schwimmerkugel"
+    ],
+    "explanation": "Ein Regler gibt z. B. alle 6 Sekunden vor, wie lange das Ventil offen steht."
+  },
+  {
+    "id": "p4-4-17",
+    "category": "Rohrleitungen & Löten",
+    "question": "Wo soll die erste Rohrbefestigung nach einem Schwingungsdämpfer sitzen?",
+    "correct": "Direkt danach an einem festen, schweren Bauteil",
+    "wrong": [
+      "Möglichst weit entfernt",
+      "Am Verdichtergehäuse selbst",
+      "Gar nicht, die Leitung soll frei schwingen"
+    ],
+    "explanation": "So werden die restlichen Schwingungen abgefangen und nicht ins Rohrnetz übertragen."
+  },
+  {
+    "id": "p4-4-18",
+    "category": "Elektrik & Regelung",
+    "question": "Wie berechnet man die Wirkleistung eines Drehstrommotors?",
+    "correct": "P = √3 · U · I · cos φ",
+    "wrong": [
+      "P = U · I",
+      "P = 3 · U · I",
+      "P = U / I · cos φ"
+    ],
+    "explanation": "U ist die Spannung zwischen zwei Außenleitern, I der Strom in einem Außenleiter."
+  },
+  {
+    "id": "p4-4-19",
+    "category": "Sicherheit",
+    "question": "Was muss bei der endgültigen Außerbetriebnahme einer Anlage mit dem Kältemittel geschehen?",
+    "correct": "Es wird von zertifiziertem Personal zurückgewonnen und die Menge dokumentiert",
+    "wrong": [
+      "Es darf langsam abgelassen werden",
+      "Es bleibt in der Anlage, die verschrottet wird",
+      "Der Betreiber darf es selbst entsorgen"
+    ],
+    "explanation": "Die Rückgewinnung ist Pflicht, das Kältemittel wird aufbereitet oder vernichtet."
+  },
+  {
+    "id": "p4-4-20",
+    "category": "Messen & Fehlersuche",
+    "question": "Welche Mindestempfindlichkeit müssen Lecksuchgeräte für Dichtheitsprüfungen nach F-Gase-Verordnung haben?",
+    "correct": "5 Gramm pro Jahr",
+    "wrong": [
+      "500 Gramm pro Jahr",
+      "5 Kilogramm pro Jahr",
+      "50 Gramm pro Tag"
+    ],
+    "explanation": "Die Geräte werden zudem regelmäßig, meist jährlich, überprüft."
+  },
+  {
+    "id": "p4-5-01",
+    "category": "Physikalische Grundlagen",
+    "question": "Um wie viel steigt die Kälteleistung bei gleichem Massenstrom grob je Kelvin zusätzlicher Unterkühlung?",
+    "correct": "Um etwa 1 Prozent",
+    "wrong": [
+      "Um etwa 25 Prozent",
+      "Gar nicht",
+      "Um etwa 10 Prozent"
+    ],
+    "explanation": "Jedes Kelvin Unterkühlung vergrößert die nutzbare Enthalpiedifferenz im Verdampfer."
+  },
+  {
+    "id": "p4-5-02",
+    "category": "Kältekreislauf",
+    "question": "Was versteht man unter freier Kühlung (Free Cooling)?",
+    "correct": "Bei niedriger Außentemperatur wird Kaltwasser direkt über Rückkühler gekühlt, die Kältemaschine bleibt aus",
+    "wrong": [
+      "Kühlung ohne Stromanschluss mit Eisblöcken",
+      "Kühlung, die der Kunde nicht bezahlen muss",
+      "Kühlung durch offenes Fenster im Kühlraum"
+    ],
+    "explanation": "Im Winter spart das viel elektrische Energie, z. B. bei Rechenzentren."
+  },
+  {
+    "id": "p4-5-03",
+    "category": "Kältemittel & Umwelt",
+    "question": "Welches Niederdruck-Kältemittel mit sehr niedrigem GWP findet man häufig in großen Kaltwassersätzen?",
+    "correct": "R1234ze(E)",
+    "wrong": [
+      "R404A",
+      "R22",
+      "R410A"
+    ],
+    "explanation": "R1234ze(E) wird in Turbo- und Schraubenkaltwassersätzen als Ersatz für R134a eingesetzt."
+  },
+  {
+    "id": "p4-5-04",
+    "category": "Verdichter",
+    "question": "Was versteht man unter Verkupferung (Copper Plating) im Verdichter?",
+    "correct": "Kupfer lagert sich durch Säure und Feuchtigkeit auf Stahlteilen ab und verkleinert die Lagerspiele",
+    "wrong": [
+      "Das Verdichtergehäuse wird absichtlich verkupfert",
+      "Kupferrohre werden im Verdichter gelötet",
+      "Das Öl färbt sich durch Kupfer grün, ohne Folgen"
+    ],
+    "explanation": "Die Ablagerungen können zu Festfressen führen, Ursache ist meist Feuchtigkeit im System."
+  },
+  {
+    "id": "p4-5-05",
+    "category": "Wärmeübertrager",
+    "question": "Wozu dient ein Enthitzer vor dem Verflüssiger?",
+    "correct": "Er nutzt die Heißgaswärme auf hohem Temperaturniveau, z. B. für Warmwasser",
+    "wrong": [
+      "Er kühlt das Sauggas",
+      "Er ersetzt das Expansionsventil",
+      "Er taut den Verdampfer ab"
+    ],
+    "explanation": "Im Enthitzer wird nur die Überhitzung des Druckgases abgebaut, das Temperaturniveau ist hoch."
+  },
+  {
+    "id": "p4-5-06",
+    "category": "Expansionsorgane",
+    "question": "Warum braucht eine hohe Flüssigkeitssteigleitung ausreichend Unterkühlung?",
+    "correct": "Der Höhenunterschied senkt den Druck, ohne Unterkühlung entsteht Flashgas vor dem Ventil",
+    "wrong": [
+      "Weil sonst das Öl gefriert",
+      "Weil die Leitung sonst schwitzt",
+      "Weil die Unterkühlung den Hochdruck senkt"
+    ],
+    "explanation": "Pro Meter Steighöhe fällt der Druck um rund 0,1 bar, die Unterkühlung muss das ausgleichen."
+  },
+  {
+    "id": "p4-5-07",
+    "category": "Rohrleitungen & Löten",
+    "question": "Welche Verbindungen sind bei brennbaren Kältemitteln in Aufenthaltsräumen zu bevorzugen?",
+    "correct": "Dauerhaft dichte Verbindungen wie Löt-, Schweiß- oder Pressverbindungen",
+    "wrong": [
+      "Bördelverbindungen, die man oft löst",
+      "Gesteckte Schlauchverbindungen",
+      "Verschraubungen mit Hanf"
+    ],
+    "explanation": "Lösbare Verbindungen sind eine häufige Leckstelle und daher nur eingeschränkt zulässig."
+  },
+  {
+    "id": "p4-5-08",
+    "category": "Elektrik & Regelung",
+    "question": "Welche Wirkleistung nimmt ein Verdichter bei 400 V, 10 A und cos φ = 0,85 auf?",
+    "correct": "Etwa 5,9 kW",
+    "wrong": [
+      "Etwa 4 kW",
+      "Etwa 3,4 kW",
+      "Etwa 10 kW"
+    ],
+    "explanation": "P = 1,732 · 400 V · 10 A · 0,85 ≈ 5889 W."
+  },
+  {
+    "id": "p4-5-09",
+    "category": "Sicherheit",
+    "question": "Was ist ein Explosionsschutzdokument?",
+    "correct": "Die Dokumentation von Ex-Gefährdungen, Zonen und Schutzmaßnahmen eines Betriebs",
+    "wrong": [
+      "Ein Rezept für Sprengstoff",
+      "Eine Rechnung für Ex-Geräte",
+      "Ein Prüfprotokoll für Feuerlöscher"
+    ],
+    "explanation": "Wer mit explosionsfähiger Atmosphäre rechnen muss, hat es nach Gefahrstoff- und Betriebssicherheitsrecht zu erstellen."
+  },
+  {
+    "id": "p4-5-10",
+    "category": "Messen & Fehlersuche",
+    "question": "Worauf weisen erhöhte Eisen-, Kupfer- und Aluminiumwerte in einer Ölanalyse hin?",
+    "correct": "Auf mechanischen Verschleiß im Verdichter",
+    "wrong": [
+      "Auf zu wenig Kältemittel",
+      "Auf eine zu niedrige Raumtemperatur",
+      "Auf ein falsch eingestelltes Thermostat"
+    ],
+    "explanation": "Metallabrieb im Öl zeigt Verschleiß an Lagern, Kolben oder Spiralen."
+  },
+  {
+    "id": "p4-5-11",
+    "category": "Physikalische Grundlagen",
+    "question": "Was beschreibt der Joule-Thomson-Effekt?",
+    "correct": "Die Temperaturänderung eines realen Gases bei Drosselung ohne Arbeitsleistung",
+    "wrong": [
+      "Die Erwärmung eines Leiters durch Strom",
+      "Die Ausdehnung von Metallen bei Erwärmung",
+      "Die Verdunstung von Wasser an Lamellen"
+    ],
+    "explanation": "Die Drosselung verläuft idealisiert isenthalp, reale Gase kühlen dabei meist ab."
+  },
+  {
+    "id": "p4-5-12",
+    "category": "Kältekreislauf",
+    "question": "Was bewirkt eine gleitende Saugdruckanhebung bei Verbundanlagen?",
+    "correct": "Der Saugdruck wird angehoben, solange alle Kühlstellen ihre Temperatur halten, und spart Energie",
+    "wrong": [
+      "Der Saugdruck wird dauerhaft abgesenkt",
+      "Die Verdichter laufen immer mit Volllast",
+      "Das Öl wird erwärmt"
+    ],
+    "explanation": "Jedes Kelvin höhere Verdampfungstemperatur senkt den Energiebedarf."
+  },
+  {
+    "id": "p4-5-13",
+    "category": "Kältemittel & Umwelt",
+    "question": "Was ist beim Umstellen einer Anlage von R404A auf R448A zu beachten?",
+    "correct": "Größerer Temperaturgleit, Expansionsventil neu einstellen, Öl prüfen und Kennzeichnung ändern",
+    "wrong": [
+      "Nichts, das Kältemittel einfach nachfüllen",
+      "Nur den Verdichter tauschen",
+      "Das Öl vollständig entfernen und ohne Öl betreiben"
+    ],
+    "explanation": "Nach dem Retrofit müssen Etikett, Logbuch und Einstellungen an das neue Kältemittel angepasst werden."
+  },
+  {
+    "id": "p4-5-14",
+    "category": "Verdichter",
+    "question": "Warum darf ein Verdichter mit POE-Öl vor dem Einbau nicht lange offen stehen?",
+    "correct": "Das POE-Öl nimmt schnell Feuchtigkeit aus der Luft auf",
+    "wrong": [
+      "Weil das Öl verdunstet",
+      "Weil das Öl dann zu dick wird",
+      "Weil Staub den Motor kurzschließt"
+    ],
+    "explanation": "Feuchtigkeit im POE-Öl führt zu Säurebildung und lässt sich nur schwer wieder entfernen."
+  },
+  {
+    "id": "p4-5-15",
+    "category": "Wärmeübertrager",
+    "question": "Wie lässt sich der Abtaubedarf eines Luftkühlers messtechnisch erkennen?",
+    "correct": "An steigendem luftseitigem Druckverlust oder sinkender Verdampfungstemperatur",
+    "wrong": [
+      "An steigender Raumfeuchte im Büro",
+      "Am Ölstand des Verdichters",
+      "An der Spannung im Netz"
+    ],
+    "explanation": "Bedarfsabtauung spart Energie gegenüber fest eingestellten Zeitintervallen."
+  },
+  {
+    "id": "p4-5-16",
+    "category": "Expansionsorgane",
+    "question": "Wie wirkt sich eine größere Überhitzung auf die Verdampferleistung aus?",
+    "correct": "Sie sinkt, weil ein größerer Teil der Fläche nur zur Überhitzung dient",
+    "wrong": [
+      "Sie steigt immer",
+      "Sie bleibt gleich",
+      "Der Verdampfer überflutet"
+    ],
+    "explanation": "Die Überhitzungszone hat einen schlechten Wärmeübergang, die Verdampfungszone wird kleiner."
+  },
+  {
+    "id": "p4-5-17",
+    "category": "Rohrleitungen & Löten",
+    "question": "Wie werden die Saugleitungen mehrerer Verdampfer an eine gemeinsame Sammelleitung angeschlossen?",
+    "correct": "Von oben, damit Öl und Flüssigkeit nicht in andere Verdampfer laufen",
+    "wrong": [
+      "Von unten, damit Öl schneller abfließt",
+      "Seitlich mit Steigung zum Verdampfer",
+      "Über ein Kapillarrohr"
+    ],
+    "explanation": "Ein Anschluss von oben verhindert, dass sich die Verdampfer gegenseitig beeinflussen."
+  },
+  {
+    "id": "p4-5-18",
+    "category": "Elektrik & Regelung",
+    "question": "Warum benötigt man vor Frequenzumrichtern häufig einen Fehlerstromschutzschalter Typ B?",
+    "correct": "Umrichter können glatte Gleichfehlerströme verursachen, die ein Typ A nicht sicher erkennt",
+    "wrong": [
+      "Weil Typ B billiger ist",
+      "Weil Typ A nur für Licht zugelassen ist",
+      "Weil Umrichter keine Fehlerströme haben"
+    ],
+    "explanation": "Glatte Gleichfehlerströme können einen RCD Typ A blind machen."
+  },
+  {
+    "id": "p4-5-19",
+    "category": "Sicherheit",
+    "question": "Was gehört zur Übergabe einer neuen Kälteanlage an den Betreiber?",
+    "correct": "Einweisung, Betriebsanleitung und Dokumentation einschließlich Prüfbescheinigungen",
+    "wrong": [
+      "Nur die Rechnung",
+      "Nur der Schlüssel zum Maschinenraum",
+      "Gar nichts, der Betreiber informiert sich selbst"
+    ],
+    "explanation": "Der Betreiber muss wissen, wie die Anlage sicher betrieben wird und welche Prüfpflichten er hat."
+  },
+  {
+    "id": "p4-5-20",
+    "category": "Messen & Fehlersuche",
+    "question": "Warum ist die Sauggasüberhitzung am Verdichter oft größer als am Verdampferausgang?",
+    "correct": "Das Sauggas nimmt in der Saugleitung zusätzlich Wärme aus der Umgebung auf",
+    "wrong": [
+      "Weil der Verdichter das Gas vor dem Ansaugen kühlt",
+      "Weil das Expansionsventil dort sitzt",
+      "Weil die Saugleitung Kältemittel verflüssigt"
+    ],
+    "explanation": "Diese Überhitzung bringt keine Nutzkälte, deshalb muss die Saugleitung gut gedämmt sein."
+  }
+]

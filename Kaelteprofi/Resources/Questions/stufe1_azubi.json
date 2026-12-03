@@ -12,7 +12,8 @@
       "Watt (W)",
       "Pascal (Pa)"
     ],
-    "explanation": "Das Kelvin ist die SI-Basiseinheit der Temperatur. Grad Celsius ist davon abgeleitet und hat dieselbe Schrittweite: 1 K Temperaturdifferenz entspricht 1 °C."
+    "explanation": "Das Kelvin ist die SI-Basiseinheit der Temperatur. Grad Celsius ist davon abgeleitet und hat dieselbe Schrittweite: 1 K Temperaturdifferenz entspricht 1 °C.",
+    "tip": "Sie ist nach einem britischen Physiker benannt und wird ohne Gradzeichen geschrieben."
   },
   {
     "id": "s1-02",
@@ -27,7 +28,8 @@
       "Pumpe, Wärmetauscher, Mischer, Speicher",
       "Kompressor, Turbine, Generator, Kühlturm"
     ],
-    "explanation": "Der Verdichter saugt Dampf an und verdichtet ihn, im Verflüssiger wird die Wärme abgegeben, das Expansionsventil senkt den Druck und im Verdampfer wird Wärme aufgenommen. Alle anderen Bauteile sind Zubehör."
+    "explanation": "Der Verdichter saugt Dampf an und verdichtet ihn, im Verflüssiger wird die Wärme abgegeben, das Expansionsventil senkt den Druck und im Verdampfer wird Wärme aufgenommen. Alle anderen Bauteile sind Zubehör.",
+    "tip": "Verdichten, verflüssigen, entspannen, verdampfen."
   },
   {
     "id": "s1-03",
@@ -42,7 +44,8 @@
       "Gas Warning Point",
       "Gross Work Performance"
     ],
-    "explanation": "Das GWP gibt an, wie stark ein Stoff im Vergleich zu CO2 (GWP = 1) zum Treibhauseffekt beiträgt. Je höher das GWP, desto klimaschädlicher ist das Kältemittel."
+    "explanation": "Das GWP gibt an, wie stark ein Stoff im Vergleich zu CO2 (GWP = 1) zum Treibhauseffekt beiträgt. Je höher das GWP, desto klimaschädlicher ist das Kältemittel.",
+    "tip": "Es geht um die Erderwärmung."
   },
   {
     "id": "s1-04",
@@ -57,7 +60,8 @@
       "Ein Gemisch aus viel Flüssigkeit und Dampf",
       "Stickstoff"
     ],
-    "explanation": "Verdichter sind für Dampf gebaut. Flüssigkeit lässt sich praktisch nicht verdichten und kann Ventile, Kolben oder Spiralen zerstören."
+    "explanation": "Verdichter sind für Dampf gebaut. Flüssigkeit lässt sich praktisch nicht verdichten und kann Ventile, Kolben oder Spiralen zerstören.",
+    "tip": "Flüssigkeiten lassen sich praktisch nicht zusammendrücken."
   },
   {
     "id": "s1-05",
@@ -72,7 +76,8 @@
       "Um Eisbildung zu verhindern",
       "Um den Kältemitteldruck zu erhöhen"
     ],
-    "explanation": "Luft überträgt Wärme schlecht. Die Lamellen vergrößern die Fläche, über die Wärme zwischen Luft und Rohr ausgetauscht wird, um ein Vielfaches."
+    "explanation": "Luft überträgt Wärme schlecht. Die Lamellen vergrößern die Fläche, über die Wärme zwischen Luft und Rohr ausgetauscht wird, um ein Vielfaches.",
+    "tip": "Mehr Fläche bedeutet mehr Wärmeübertragung."
   },
   {
     "id": "s1-06",
@@ -87,7 +92,8 @@
       "Es schaltet den Verdichter ein und aus",
       "Es speichert überschüssiges Kältemittel"
     ],
-    "explanation": "Das Expansionsventil trennt Hoch- und Niederdruckseite. Es entspannt das flüssige Kältemittel und dosiert es so, dass der Verdampfer gut gefüllt ist."
+    "explanation": "Das Expansionsventil trennt Hoch- und Niederdruckseite. Es entspannt das flüssige Kältemittel und dosiert es so, dass der Verdampfer gut gefüllt ist.",
+    "tip": "Es sitzt zwischen Hoch- und Niederdruckseite."
   },
   {
     "id": "s1-07",
@@ -102,7 +108,8 @@
       "PE-Kunststoff",
       "Glas"
     ],
-    "explanation": "Kupferrohr ist gut zu biegen und zu löten, korrosionsbeständig und mit den meisten Kältemitteln verträglich. Ausnahme: Bei Ammoniak darf kein Kupfer verwendet werden."
+    "explanation": "Kupferrohr ist gut zu biegen und zu löten, korrosionsbeständig und mit den meisten Kältemitteln verträglich. Ausnahme: Bei Ammoniak darf kein Kupfer verwendet werden.",
+    "tip": "Das Metall ist rötlich und leitet Wärme sehr gut."
   },
   {
     "id": "s1-08",
@@ -117,7 +124,8 @@
       "Er misst die Luftfeuchtigkeit",
       "Er wandelt Wechselstrom in Gleichstrom um"
     ],
-    "explanation": "Ein Thermostat vergleicht die gemessene Temperatur mit dem Sollwert und schaltet z. B. den Verdichter oder ein Magnetventil ein oder aus."
+    "explanation": "Ein Thermostat vergleicht die gemessene Temperatur mit dem Sollwert und schaltet z. B. den Verdichter oder ein Magnetventil ein oder aus.",
+    "tip": "Thermo hat mit Temperatur zu tun."
   },
   {
     "id": "s1-09",
@@ -132,7 +140,8 @@
       "Eine Sonnenbrille",
       "Ein Fahrradhelm"
     ],
-    "explanation": "Austretendes flüssiges Kältemittel verdampft schlagartig und kann Augen und Haut erfrieren. Schutzbrille und kältebeständige Handschuhe sind deshalb Pflicht."
+    "explanation": "Austretendes flüssiges Kältemittel verdampft schlagartig und kann Augen und Haut erfrieren. Schutzbrille und kältebeständige Handschuhe sind deshalb Pflicht.",
+    "tip": "Augen und Hände sind besonders gefährdet."
   },
   {
     "id": "s1-10",
@@ -147,7 +156,8 @@
       "Mit Lecksuchspray",
       "Mit einer Strommesszange"
     ],
-    "explanation": "Die Monteurhilfe (analog oder digital) hat Manometer für Hoch- und Niederdruck. Digitale Geräte rechnen den Druck direkt in die Sättigungstemperatur um."
+    "explanation": "Die Monteurhilfe (analog oder digital) hat Manometer für Hoch- und Niederdruck. Digitale Geräte rechnen den Druck direkt in die Sättigungstemperatur um.",
+    "tip": "Das Gerät hat meist ein blaues und ein rotes Manometer."
   },
   {
     "id": "s1-11",
@@ -162,7 +172,8 @@
       "32 K",
       "173,15 K"
     ],
-    "explanation": "Der absolute Nullpunkt liegt bei 0 K = −273,15 °C. Deshalb gilt: T in K = t in °C + 273,15. 0 °C sind also 273,15 K."
+    "explanation": "Der absolute Nullpunkt liegt bei 0 K = −273,15 °C. Deshalb gilt: T in K = t in °C + 273,15. 0 °C sind also 273,15 K.",
+    "tip": "Der Abstand zwischen beiden Skalen ist immer gleich groß."
   },
   {
     "id": "s1-12",
@@ -177,7 +188,8 @@
       "Im Filtertrockner",
       "Im Ölabscheider"
     ],
-    "explanation": "Im Verdampfer verdampft das Kältemittel bei niedrigem Druck und niedriger Temperatur. Die dafür nötige Wärme entzieht es der Luft bzw. dem Kühlgut im Kühlraum."
+    "explanation": "Im Verdampfer verdampft das Kältemittel bei niedrigem Druck und niedriger Temperatur. Die dafür nötige Wärme entzieht es der Luft bzw. dem Kühlgut im Kühlraum.",
+    "tip": "Dort siedet das Kältemittel bei tiefer Temperatur."
   },
   {
     "id": "s1-13",
@@ -192,7 +204,8 @@
       "R407C",
       "R507A"
     ],
-    "explanation": "Natürliche Kältemittel kommen auch in der Natur vor, z. B. CO2 (R744), Ammoniak (R717) und Kohlenwasserstoffe wie Propan (R290). Die anderen genannten sind synthetische fluorierte Kältemittel."
+    "explanation": "Natürliche Kältemittel kommen auch in der Natur vor, z. B. CO2 (R744), Ammoniak (R717) und Kohlenwasserstoffe wie Propan (R290). Die anderen genannten sind synthetische fluorierte Kältemittel.",
+    "tip": "Dieses Gas atmest du selbst aus."
   },
   {
     "id": "s1-14",
@@ -207,7 +220,8 @@
       "Vereisungsbruch",
       "Lötschaden"
     ],
-    "explanation": "Beim Flüssigkeitsschlag versucht der Verdichter, nicht verdichtbare Flüssigkeit zu verdichten. Dabei können Ventilplatten, Pleuel oder Spiralen brechen."
+    "explanation": "Beim Flüssigkeitsschlag versucht der Verdichter, nicht verdichtbare Flüssigkeit zu verdichten. Dabei können Ventilplatten, Pleuel oder Spiralen brechen.",
+    "tip": "Der Name beschreibt, was im Zylinder passiert."
   },
   {
     "id": "s1-15",
@@ -222,7 +236,8 @@
       "Die Lamellen flach drücken",
       "Den Verflüssiger dauerhaft mit Wasser fluten"
     ],
-    "explanation": "Staub, Laub und Fett auf den Lamellen behindern den Luftstrom. Dann steigt der Verflüssigungsdruck, die Anlage braucht mehr Strom und kann auf Hochdruck abschalten."
+    "explanation": "Staub, Laub und Fett auf den Lamellen behindern den Luftstrom. Dann steigt der Verflüssigungsdruck, die Anlage braucht mehr Strom und kann auf Hochdruck abschalten.",
+    "tip": "Staub und Laub sind der Feind."
   },
   {
     "id": "s1-16",
@@ -237,7 +252,8 @@
       "Ein Saugdruckregler",
       "Ein Rückschlagventil"
     ],
-    "explanation": "Das Kapillarrohr ist ein langes, sehr dünnes Rohr. Durch seinen Strömungswiderstand fällt der Druck ab. Es ist billig und hat keine beweglichen Teile, regelt aber nicht."
+    "explanation": "Das Kapillarrohr ist ein langes, sehr dünnes Rohr. Durch seinen Strömungswiderstand fällt der Druck ab. Es ist billig und hat keine beweglichen Teile, regelt aber nicht.",
+    "tip": "Es ist sehr dünn und lang."
   },
   {
     "id": "s1-17",
@@ -252,7 +268,8 @@
       "Damit weniger Kältemittel gebraucht wird",
       "Damit die Flamme heißer wird"
     ],
-    "explanation": "Beim Erhitzen bildet Kupfer mit Sauerstoff Zunder. Die Schuppen lösen sich später, verstopfen Filter und Ventile und schaden dem Verdichter. Stickstoff verdrängt den Sauerstoff."
+    "explanation": "Beim Erhitzen bildet Kupfer mit Sauerstoff Zunder. Die Schuppen lösen sich später, verstopfen Filter und Ventile und schaden dem Verdichter. Stickstoff verdrängt den Sauerstoff.",
+    "tip": "Bei hoher Temperatur reagiert Kupfer mit Sauerstoff."
   },
   {
     "id": "s1-18",
@@ -267,7 +284,8 @@
       "380 V",
       "500 V"
     ],
-    "explanation": "Zwischen Außenleiter und Neutralleiter liegen 230 V an. Zwischen zwei Außenleitern im Drehstromnetz sind es 400 V."
+    "explanation": "Zwischen Außenleiter und Neutralleiter liegen 230 V an. Zwischen zwei Außenleitern im Drehstromnetz sind es 400 V.",
+    "tip": "Das ist die Spannung an jeder normalen Steckdose."
   },
   {
     "id": "s1-19",
@@ -282,7 +300,8 @@
       "Es verbrennt die Haut durch Hitze",
       "Es ist völlig ungefährlich"
     ],
-    "explanation": "Kältemittel siedet bei normalem Luftdruck weit unter 0 °C. Beim Verdampfen entzieht es der Haut sehr schnell Wärme, das führt zu Kälteverbrennungen."
+    "explanation": "Kältemittel siedet bei normalem Luftdruck weit unter 0 °C. Beim Verdampfen entzieht es der Haut sehr schnell Wärme, das führt zu Kälteverbrennungen.",
+    "tip": "Beim Verdampfen wird der Umgebung Wärme entzogen."
   },
   {
     "id": "s1-20",
@@ -297,7 +316,8 @@
       "Die Luftfeuchtigkeit",
       "Den Ölstand"
     ],
-    "explanation": "Normale Manometer zeigen den Überdruck. Der absolute Druck ist etwa 1 bar höher (Umgebungsdruck). Druck-Temperatur-Tabellen beziehen sich teils auf den Absolutdruck – darauf achten."
+    "explanation": "Normale Manometer zeigen den Überdruck. Der absolute Druck ist etwa 1 bar höher (Umgebungsdruck). Druck-Temperatur-Tabellen beziehen sich teils auf den Absolutdruck – darauf achten.",
+    "tip": "Die Umgebungsluft drückt auch auf das Messgerät."
   },
   {
     "id": "s1-21",
@@ -312,7 +332,8 @@
       "Gar nicht, Wärme fließt nur mit einer Pumpe",
       "Immer zum größeren Körper"
     ],
-    "explanation": "Nach dem 2. Hauptsatz der Thermodynamik fließt Wärme von selbst nur vom wärmeren zum kälteren Körper. Um Wärme „bergauf“ zu transportieren, braucht eine Kälteanlage Antriebsenergie für den Verdichter."
+    "explanation": "Nach dem 2. Hauptsatz der Thermodynamik fließt Wärme von selbst nur vom wärmeren zum kälteren Körper. Um Wärme „bergauf“ zu transportieren, braucht eine Kälteanlage Antriebsenergie für den Verdichter.",
+    "tip": "Denk an eine heiße Tasse Kaffee auf dem Tisch."
   },
   {
     "id": "s1-22",
@@ -327,7 +348,8 @@
       "Im Magnetventil",
       "Im Kühlraum"
     ],
-    "explanation": "Im Verflüssiger (Kondensator) gibt das heiße, verdichtete Kältemittel seine Wärme an Luft oder Wasser ab und verflüssigt sich dabei."
+    "explanation": "Im Verflüssiger (Kondensator) gibt das heiße, verdichtete Kältemittel seine Wärme an Luft oder Wasser ab und verflüssigt sich dabei.",
+    "tip": "Dort wird aus Dampf wieder Flüssigkeit."
   },
   {
     "id": "s1-23",
@@ -342,7 +364,8 @@
       "Overall Design Pressure",
       "Ölverdünnungsprozent"
     ],
-    "explanation": "Das ODP gibt an, wie stark ein Stoff die Ozonschicht schädigt. Bezugswert ist R11 mit ODP = 1. Moderne Kältemittel haben ein ODP von 0."
+    "explanation": "Das ODP gibt an, wie stark ein Stoff die Ozonschicht schädigt. Bezugswert ist R11 mit ODP = 1. Moderne Kältemittel haben ein ODP von 0.",
+    "tip": "Es geht um die Schutzschicht in der Stratosphäre."
   },
   {
     "id": "s1-24",
@@ -357,7 +380,8 @@
       "Radialverdichter",
       "Spiralverdichter"
     ],
-    "explanation": "Beim Hubkolbenverdichter bewegt sich ein Kolben im Zylinder auf und ab. Saug- und Druckventile steuern dabei den Gaswechsel."
+    "explanation": "Beim Hubkolbenverdichter bewegt sich ein Kolben im Zylinder auf und ab. Saug- und Druckventile steuern dabei den Gaswechsel.",
+    "tip": "Der Kolben bewegt sich auf und ab."
   },
   {
     "id": "s1-25",
@@ -372,7 +396,8 @@
       "Schimmel",
       "Nur flüssiges Kondensat"
     ],
-    "explanation": "Die Feuchtigkeit der Luft schlägt sich auf den kalten Lamellen nieder. Unter 0 °C friert sie als Reif fest. Deshalb müssen solche Verdampfer regelmäßig abgetaut werden."
+    "explanation": "Die Feuchtigkeit der Luft schlägt sich auf den kalten Lamellen nieder. Unter 0 °C friert sie als Reif fest. Deshalb müssen solche Verdampfer regelmäßig abgetaut werden.",
+    "tip": "Feuchte Luft trifft auf eine Fläche unter dem Gefrierpunkt."
   },
   {
     "id": "s1-26",
@@ -387,7 +412,8 @@
       "Nur die Temperatur ändert sich",
       "Der Druck bleibt gleich, nur die Temperatur sinkt"
     ],
-    "explanation": "Bei der Entspannung fällt der Druck. Ein Teil der Flüssigkeit verdampft sofort und kühlt das restliche Kältemittel auf die Verdampfungstemperatur ab."
+    "explanation": "Bei der Entspannung fällt der Druck. Ein Teil der Flüssigkeit verdampft sofort und kühlt das restliche Kältemittel auf die Verdampfungstemperatur ab.",
+    "tip": "Nach der Drosselung ist das Kältemittel kalt."
   },
   {
     "id": "s1-27",
@@ -402,7 +428,8 @@
       "Mit einer Stichsäge",
       "Mit einer Feile"
     ],
-    "explanation": "Der Rohrabschneider trennt das Rohr ohne Späne und mit gerader Schnittkante. Späne von Säge oder Trennscheibe würden in den Kreislauf gelangen."
+    "explanation": "Der Rohrabschneider trennt das Rohr ohne Späne und mit gerader Schnittkante. Späne von Säge oder Trennscheibe würden in den Kreislauf gelangen.",
+    "tip": "Das Werkzeug hat ein scharfes Schneidrad."
   },
   {
     "id": "s1-28",
@@ -417,7 +444,8 @@
       "Es schützt Personen vor Fehlerstrom",
       "Es erhöht die Spannung"
     ],
-    "explanation": "Ein Schütz ist ein elektromagnetischer Schalter. Wenn die Spule Strom bekommt, schließen die Hauptkontakte, z. B. für den Verdichtermotor."
+    "explanation": "Ein Schütz ist ein elektromagnetischer Schalter. Wenn die Spule Strom bekommt, schließen die Hauptkontakte, z. B. für den Verdichtermotor.",
+    "tip": "Es arbeitet wie ein großes Relais."
   },
   {
     "id": "s1-29",
@@ -432,7 +460,8 @@
       "Sie verwandeln sich in Wasser",
       "Sie erzeugen Lärm"
     ],
-    "explanation": "Viele Kältemittel sammeln sich am Boden, z. B. in Kellern oder Gruben. Dort kann Sauerstoffmangel entstehen, es besteht Erstickungsgefahr."
+    "explanation": "Viele Kältemittel sammeln sich am Boden, z. B. in Kellern oder Gruben. Dort kann Sauerstoffmangel entstehen, es besteht Erstickungsgefahr.",
+    "tip": "Denk an Gewicht und Atemluft."
   },
   {
     "id": "s1-30",
@@ -447,7 +476,8 @@
       "Den genauen Verflüssigungsdruck",
       "Die Füllmenge in Kilogramm"
     ],
-    "explanation": "Ein klares Schauglas zeigt blasenfreie Flüssigkeit. Viele Schaugläser haben zusätzlich einen Feuchteindikator, der durch einen Farbumschlag zu viel Wasser im Kreislauf anzeigt."
+    "explanation": "Ein klares Schauglas zeigt blasenfreie Flüssigkeit. Viele Schaugläser haben zusätzlich einen Feuchteindikator, der durch einen Farbumschlag zu viel Wasser im Kreislauf anzeigt.",
+    "tip": "Durch das Glas sieht man das Kältemittel strömen."
   },
   {
     "id": "s1-31",
@@ -462,7 +492,8 @@
       "Die Wärme wird in elektrische Energie umgewandelt",
       "Die Flüssigkeit erzeugt Wärme durch Reibung"
     ],
-    "explanation": "Zum Verdampfen braucht jede Flüssigkeit Energie (Verdampfungswärme). Diese Wärme entzieht das Kältemittel im Verdampfer der Umgebung, dadurch wird gekühlt."
+    "explanation": "Zum Verdampfen braucht jede Flüssigkeit Energie (Verdampfungswärme). Diese Wärme entzieht das Kältemittel im Verdampfer der Umgebung, dadurch wird gekühlt.",
+    "tip": "Darum kühlt Schweiß auf der Haut."
   },
   {
     "id": "s1-32",
@@ -477,7 +508,8 @@
       "Er speichert flüssiges Kältemittel",
       "Er erzeugt Kälte durch Reibung"
     ],
-    "explanation": "Der Verdichter hält im Verdampfer einen niedrigen Druck aufrecht und hebt den Dampf auf einen höheren Druck. Dadurch steigt die Temperatur so weit, dass die Wärme im Verflüssiger an die Umgebung abgegeben werden kann."
+    "explanation": "Der Verdichter hält im Verdampfer einen niedrigen Druck aufrecht und hebt den Dampf auf einen höheren Druck. Dadurch steigt die Temperatur so weit, dass die Wärme im Verflüssiger an die Umgebung abgegeben werden kann.",
+    "tip": "Er arbeitet ähnlich wie eine Luftpumpe."
   },
   {
     "id": "s1-33",
@@ -492,7 +524,8 @@
       "Stickstoff (N2)",
       "Methan (CH4)"
     ],
-    "explanation": "R717 ist Ammoniak. Die 7 am Anfang steht für anorganische Kältemittel, die 17 für die Molmasse (ca. 17 g/mol). Wasser wäre R718, CO2 ist R744."
+    "explanation": "R717 ist Ammoniak. Die 7 am Anfang steht für anorganische Kältemittel, die 17 für die Molmasse (ca. 17 g/mol). Wasser wäre R718, CO2 ist R744.",
+    "tip": "Es riecht stechend und wird seit über 100 Jahren als Kältemittel genutzt."
   },
   {
     "id": "s1-34",
@@ -507,7 +540,8 @@
       "Es färbt das Kältemittel für die Lecksuche",
       "Es senkt den Verflüssigungsdruck"
     ],
-    "explanation": "Das Kältemaschinenöl schmiert Lager und Laufflächen, dichtet Spalte ab und führt Wärme ab. Ein Teil des Öls wandert mit dem Kältemittel durch den Kreislauf und muss zurückkommen."
+    "explanation": "Das Kältemaschinenöl schmiert Lager und Laufflächen, dichtet Spalte ab und führt Wärme ab. Ein Teil des Öls wandert mit dem Kältemittel durch den Kreislauf und muss zurückkommen.",
+    "tip": "Es hat gleich mehrere Aufgaben, nicht nur eine."
   },
   {
     "id": "s1-35",
@@ -522,7 +556,8 @@
       "Um Feuchtigkeit ins Kühllager zu bringen",
       "Um das Öl zu wechseln"
     ],
-    "explanation": "Reif isoliert und verstopft die Lamellen, dadurch sinken Luftstrom und Kälteleistung. Beim Abtauen wird das Eis geschmolzen und das Tauwasser abgeleitet."
+    "explanation": "Reif isoliert und verstopft die Lamellen, dadurch sinken Luftstrom und Kälteleistung. Beim Abtauen wird das Eis geschmolzen und das Tauwasser abgeleitet.",
+    "tip": "Der Name sagt schon, was passiert."
   },
   {
     "id": "s1-36",
@@ -537,7 +572,8 @@
       "Trocken-Expansions-Verdichter",
       "Tiefkühl-Entspannungsventil"
     ],
-    "explanation": "Das thermostatische Expansionsventil regelt die Einspritzung über einen Temperaturfühler am Verdampferausgang so, dass eine bestimmte Überhitzung eingehalten wird."
+    "explanation": "Das thermostatische Expansionsventil regelt die Einspritzung über einen Temperaturfühler am Verdampferausgang so, dass eine bestimmte Überhitzung eingehalten wird.",
+    "tip": "Das T verrät, wie es geregelt wird."
   },
   {
     "id": "s1-37",
@@ -552,7 +588,8 @@
       "Um Feuchtigkeit zu entfernen",
       "Um die Farbe abzukratzen"
     ],
-    "explanation": "Der Grat verengt den Querschnitt, stört die Strömung und kann Bördel oder Lötverbindungen undicht machen. Dabei das Rohr nach unten halten, damit keine Späne hineinfallen."
+    "explanation": "Der Grat verengt den Querschnitt, stört die Strömung und kann Bördel oder Lötverbindungen undicht machen. Dabei das Rohr nach unten halten, damit keine Späne hineinfallen.",
+    "tip": "Nach dem Schneiden bleibt eine scharfe Kante."
   },
   {
     "id": "s1-38",
@@ -567,7 +604,8 @@
       "Jeder, der einen Spannungsprüfer besitzt",
       "Jeder, solange die Sicherung eingeschaltet ist"
     ],
-    "explanation": "Elektrische Arbeiten erfordern Fachkenntnis. Selbstständig darf nur eine Elektrofachkraft arbeiten, elektrotechnisch unterwiesene Personen nur unter deren Leitung und Aufsicht."
+    "explanation": "Elektrische Arbeiten erfordern Fachkenntnis. Selbstständig darf nur eine Elektrofachkraft arbeiten, elektrotechnisch unterwiesene Personen nur unter deren Leitung und Aufsicht.",
+    "tip": "Dafür braucht man eine entsprechende Ausbildung."
   },
   {
     "id": "s1-39",
@@ -582,7 +620,8 @@
       "Sehr hohes Treibhauspotenzial",
       "Schädlich für die Ozonschicht"
     ],
-    "explanation": "Der Buchstabe steht für die Giftigkeit (A = gering, B = höher), die Zahl für die Brennbarkeit (1 = keine Flammenausbreitung, 2L/2 = schwer bis mäßig, 3 = hoch). A1 ist die sicherste Gruppe."
+    "explanation": "Der Buchstabe steht für die Giftigkeit (A = gering, B = höher), die Zahl für die Brennbarkeit (1 = keine Flammenausbreitung, 2L/2 = schwer bis mäßig, 3 = hoch). A1 ist die sicherste Gruppe.",
+    "tip": "A sagt etwas über die Giftigkeit, 1 über die Brennbarkeit."
   },
   {
     "id": "s1-40",
@@ -597,7 +636,8 @@
       "Mit Klebeband",
       "Mit einem Drehmomentschlüssel"
     ],
-    "explanation": "Lecksuchspray bildet an undichten Stellen Schaum oder Blasen. Für kleine Lecks werden zusätzlich elektronische Lecksuchgeräte eingesetzt."
+    "explanation": "Lecksuchspray bildet an undichten Stellen Schaum oder Blasen. Für kleine Lecks werden zusätzlich elektronische Lecksuchgeräte eingesetzt.",
+    "tip": "Man kennt das Prinzip vom Fahrradschlauch im Wasser."
   },
   {
     "id": "s1-41",
@@ -612,7 +652,8 @@
       "Ein Unterdruck in der Luft",
       "Eine elektrische Ladung"
     ],
-    "explanation": "Physikalisch gibt es nur Wärme. „Kälte“ bedeutet, dass einem Körper Wärme entzogen wurde. Eine Kälteanlage erzeugt also keine Kälte, sondern transportiert Wärme ab."
+    "explanation": "Physikalisch gibt es nur Wärme. „Kälte“ bedeutet, dass einem Körper Wärme entzogen wurde. Eine Kälteanlage erzeugt also keine Kälte, sondern transportiert Wärme ab.",
+    "tip": "Physikalisch spielt hier nur eine einzige Energieform eine Rolle."
   },
   {
     "id": "s1-42",
@@ -627,7 +668,8 @@
       "Als Nassdampf mit viel Gasanteil",
       "Vollständig verdampft"
     ],
-    "explanation": "Im Verflüssiger wird der Dampf erst enthitzt, dann verflüssigt und zum Schluss leicht unterkühlt. So kommt am Expansionsventil reine Flüssigkeit ohne Dampfblasen an."
+    "explanation": "Im Verflüssiger wird der Dampf erst enthitzt, dann verflüssigt und zum Schluss leicht unterkühlt. So kommt am Expansionsventil reine Flüssigkeit ohne Dampfblasen an.",
+    "tip": "Der Name des Bauteils verrät schon viel."
   },
   {
     "id": "s1-43",
@@ -642,7 +684,8 @@
       "Weil Kältemittel radioaktiv sind",
       "Es ist erlaubt, solange es weniger als 1 kg ist"
     ],
-    "explanation": "Viele Kältemittel sind starke Treibhausgase. Die F-Gase-Verordnung verbietet das absichtliche Freisetzen. Kältemittel muss mit einem Absauggerät zurückgewonnen werden."
+    "explanation": "Viele Kältemittel sind starke Treibhausgase. Die F-Gase-Verordnung verbietet das absichtliche Freisetzen. Kältemittel muss mit einem Absauggerät zurückgewonnen werden.",
+    "tip": "Denk an Umwelt und Gesetz."
   },
   {
     "id": "s1-44",
@@ -657,7 +700,8 @@
       "Der Verdichter ist wassergekühlt",
       "Der Verdichter ist nur für Ammoniak zugelassen"
     ],
-    "explanation": "Beim vollhermetischen Verdichter sind Motor und Verdichter komplett verschweißt. Er ist sehr dicht, lässt sich aber nicht reparieren. Ein verschraubtes Gehäuse hat der halbhermetische Verdichter."
+    "explanation": "Beim vollhermetischen Verdichter sind Motor und Verdichter komplett verschweißt. Er ist sehr dicht, lässt sich aber nicht reparieren. Ein verschraubtes Gehäuse hat der halbhermetische Verdichter.",
+    "tip": "Hermetisch heißt luftdicht verschlossen."
   },
   {
     "id": "s1-45",
@@ -672,7 +716,8 @@
       "Er bläst Eis vom Verdampfer",
       "Er saugt Kältemittel aus dem Verdampfer"
     ],
-    "explanation": "Ohne Luftstrom kann der Verflüssiger kaum Wärme abgeben. Fällt der Ventilator aus, steigt der Hochdruck schnell an."
+    "explanation": "Ohne Luftstrom kann der Verflüssiger kaum Wärme abgeben. Fällt der Ventilator aus, steigt der Hochdruck schnell an.",
+    "tip": "Ohne Luftbewegung staut sich die Wärme."
   },
   {
     "id": "s1-46",
@@ -687,7 +732,8 @@
       "Vor dem Verflüssiger",
       "In der Ölrückführleitung"
     ],
-    "explanation": "Das Expansionsventil sitzt am Übergang von Hoch- zu Niederdruck, also kurz vor dem Verdampfer. So wird das entspannte Kältemittel direkt dort verdampft, wo gekühlt werden soll."
+    "explanation": "Das Expansionsventil sitzt am Übergang von Hoch- zu Niederdruck, also kurz vor dem Verdampfer. So wird das entspannte Kältemittel direkt dort verdampft, wo gekühlt werden soll.",
+    "tip": "Es versorgt den Verdampfer."
   },
   {
     "id": "s1-47",
@@ -702,7 +748,8 @@
       "Eine Rohrverengung zum Drosseln",
       "Eine Befestigung für die Isolierung"
     ],
-    "explanation": "Beim Bördeln wird das Rohrende kegelförmig aufgeweitet und mit einer Überwurfmutter auf einen Anschluss gepresst. Wichtig sind sauberer Bördel und richtiges Drehmoment."
+    "explanation": "Beim Bördeln wird das Rohrende kegelförmig aufgeweitet und mit einer Überwurfmutter auf einen Anschluss gepresst. Wichtig sind sauberer Bördel und richtiges Drehmoment.",
+    "tip": "Sie lässt sich wieder öffnen."
   },
   {
     "id": "s1-48",
@@ -717,7 +764,8 @@
       "Schutzbrille aufsetzen",
       "Den Kunden informieren"
     ],
-    "explanation": "Die Reihenfolge lautet: 1. Freischalten, 2. gegen Wiedereinschalten sichern, 3. Spannungsfreiheit feststellen, 4. Erden und kurzschließen, 5. benachbarte, unter Spannung stehende Teile abdecken."
+    "explanation": "Die Reihenfolge lautet: 1. Freischalten, 2. gegen Wiedereinschalten sichern, 3. Spannungsfreiheit feststellen, 4. Erden und kurzschließen, 5. benachbarte, unter Spannung stehende Teile abdecken.",
+    "tip": "Bevor man prüft, muss man erst einmal trennen."
   },
   {
     "id": "s1-49",
@@ -732,7 +780,8 @@
       "Im Fahrgastraum neben dem Fahrer",
       "Noch an die Monteurhilfe angeschlossen"
     ],
-    "explanation": "Flaschen müssen gesichert, mit Schutzkappe und möglichst nicht im Fahrgastraum transportiert werden. Das Fahrzeug soll belüftet sein und die Flaschen dürfen sich nicht stark erwärmen."
+    "explanation": "Flaschen müssen gesichert, mit Schutzkappe und möglichst nicht im Fahrgastraum transportiert werden. Das Fahrzeug soll belüftet sein und die Flaschen dürfen sich nicht stark erwärmen.",
+    "tip": "Flaschen dürfen nicht umfallen, und das Ventil muss geschützt sein."
   },
   {
     "id": "s1-50",
@@ -747,6 +796,7 @@
       "Mit einer Ölpumpe",
       "Mit einem Industriestaubsauger"
     ],
-    "explanation": "Die Vakuumpumpe senkt den Druck so weit ab, dass Wasser schon bei niedriger Temperatur verdampft und zusammen mit der Luft abgesaugt wird. Das Absauggerät dagegen dient zum Rückgewinnen von Kältemittel."
+    "explanation": "Die Vakuumpumpe senkt den Druck so weit ab, dass Wasser schon bei niedriger Temperatur verdampft und zusammen mit der Luft abgesaugt wird. Das Absauggerät dagegen dient zum Rückgewinnen von Kältemittel.",
+    "tip": "Das Gerät erzeugt einen Unterdruck."
   }
 ]

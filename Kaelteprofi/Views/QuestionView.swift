@@ -14,7 +14,6 @@ struct QuestionView: View {
                                 question: question,
                                 progress: progress,
                                 info: info,
-                                questionCount: store.stageQuestions.count,
                                 onExit: onExit)
                     .id(presented.questionID + "|" + presented.options.joined(separator: "|"))
                     .transition(.asymmetric(insertion: .move(edge: .trailing).combined(with: .opacity),
@@ -35,12 +34,31 @@ private struct QuestionContent: View {
     let question: Question
     let progress: StageProgress
     let info: StageInfo
-    let questionCount: Int
     var onExit: () -> Void
 
+    @State private var pendingTool: ToolItem?
+
     private var isShame: Bool { progress.phase == .shame }
+    private var isExam: Bool { progress.phase == .exam }
+    /// In Stufe und Schande: Antwort ist ausgewertet. In der Prüfung: eine Antwort ist gewählt.
     private var answered: Bool { presented.selected != nil }
     private var answeredCorrectly: Bool { presented.selected == question.correct }
+    private var showFeedback: Bool { answered && !isExam }
+
+    private var tint: Color {
+        if isExam { return Theme.exam }
+        return isShame ? Theme.shame : Theme.accent
+    }
+
+    private var questionCount: Int {
+        isExam ? store.currentExamSet.count : store.stageQuestions.count
+    }
+
+    private var ownedTools: [ToolItem] {
+        Catalog.tools.filter { store.state.ownedTools.contains($0.id) }
+    }
+
+    private var showToolBar: Bool { !isShame && !ownedTools.isEmpty && (!answered || isExam) }
 
     var body: some View {
         GeometryReader { geo in
@@ -48,10 +66,7 @@ private struct QuestionContent: View {
 
             VStack(spacing: 0) {
                 VStack(spacing: 12) {
-                    TopBar(title: isShame ? "Runde der Schande" : info.title,
-                           trailing: "\(store.state.totalPoints) P",
-                           trailingColor: isShame ? Theme.shame : Theme.accent,
-                           onBack: onExit)
+                    TopBar(title: title, coins: store.state.coins, onBack: onExit)
                     progressHeader
                 }
                 .padding(.horizontal, 20)
@@ -63,7 +78,9 @@ private struct QuestionContent: View {
                         ScrollView {
                             VStack(spacing: 16) {
                                 questionCard
-                                if answered && !answeredCorrectly { explanationCard }
+                                if presented.tipShown { tipCard }
+                                if showToolBar { toolBar }
+                                if showFeedback && !answeredCorrectly { explanationCard }
                             }
                             .padding(.bottom, 20)
                         }
@@ -79,8 +96,10 @@ private struct QuestionContent: View {
                     ScrollView {
                         VStack(spacing: 16) {
                             questionCard
+                            if presented.tipShown { tipCard }
                             answersList
-                            if answered && !answeredCorrectly { explanationCard }
+                            if showToolBar { toolBar }
+                            if showFeedback && !answeredCorrectly { explanationCard }
                         }
                         .padding(.horizontal, 20)
                         .padding(.bottom, 20)
@@ -97,6 +116,29 @@ private struct QuestionContent: View {
             }
         }
         .animation(.easeInOut(duration: 0.25), value: answered)
+        .animation(.easeInOut(duration: 0.25), value: presented)
+        .alert(item: $pendingTool) { tool in
+            Alert(title: Text("\(tool.name) einsetzen?"),
+                  message: Text(confirmText(for: tool)),
+                  primaryButton: .default(Text("Einsetzen")) {
+                      Haptics.tap()
+                      withAnimation { store.useTool(tool) }
+                  },
+                  secondaryButton: .cancel(Text("Abbrechen")))
+        }
+    }
+
+    private var title: String {
+        if isExam { return info.examTitle }
+        return isShame ? "Runde der Schande" : info.title
+    }
+
+    private func confirmText(for tool: ToolItem) -> String {
+        if isExam {
+            let left = GameStore.examMaxJokers - progress.examJokersUsed
+            return "\(tool.effect.title). Das Werkzeug ist danach verbraucht und muss neu gekauft werden. Noch \(left) von \(GameStore.examMaxJokers) Werkzeugen in dieser Prüfung."
+        }
+        return "\(tool.effect.title). Jedes Werkzeug geht einmal pro Stufe. Richtig mit Werkzeug gibt \(GameStore.coinsWithJoker.signedPoints) Coins."
     }
 
     // MARK: Fortschritt
@@ -107,18 +149,21 @@ private struct QuestionContent: View {
                 if isShame {
                     Label("Noch \(progress.shameQueue.count) offen", systemImage: "flame.fill")
                         .foregroundStyle(Theme.shame)
+                } else if isExam {
+                    Text("Prüfungsfrage \(min(progress.examIndex + 1, questionCount)) von \(questionCount)")
+                        .foregroundStyle(Theme.exam)
                 } else {
                     Text("Frage \(min(progress.mainIndex + 1, questionCount)) von \(questionCount)")
                         .foregroundStyle(Theme.textSecondary)
                 }
                 Spacer()
-                Text("Stufe \(info.index + 1) · \(info.difficulty)")
+                Text(isExam ? "Versuch \(progress.examAttempts)" : "Stufe \(info.index + 1) · \(info.difficulty)")
                     .foregroundStyle(Theme.textSecondary)
             }
             .font(.subheadline.weight(.semibold))
 
             ProgressView(value: progressValue)
-                .tint(isShame ? Theme.shame : Theme.accent)
+                .tint(tint)
                 .scaleEffect(x: 1, y: 1.6, anchor: .center)
         }
     }
@@ -131,7 +176,8 @@ private struct QuestionContent: View {
             return min(1, max(0, Double(cleared) / Double(progress.shameTotal)))
         }
         guard questionCount > 0 else { return 0 }
-        let done = progress.mainIndex + (answered ? 1 : 0)
+        let index = isExam ? progress.examIndex : progress.mainIndex
+        let done = index + (answered && !isExam ? 1 : 0)
         return min(1, Double(done) / Double(questionCount))
     }
 
@@ -140,20 +186,10 @@ private struct QuestionContent: View {
     private var questionCard: some View {
         VStack(alignment: .leading, spacing: 12) {
             HStack(spacing: 8) {
-                Text(question.category)
-                    .font(.caption.weight(.semibold))
-                    .foregroundStyle(Theme.accent)
-                    .padding(.horizontal, 10)
-                    .padding(.vertical, 5)
-                    .background(Capsule().fill(Theme.accentSoft))
-                if presented.isRepeat {
-                    Text("Wiederholung")
-                        .font(.caption.weight(.semibold))
-                        .foregroundStyle(Theme.shame)
-                        .padding(.horizontal, 10)
-                        .padding(.vertical, 5)
-                        .background(Capsule().fill(Theme.wrongSoft))
-                }
+                chip(question.category, Theme.accent, Theme.accentSoft)
+                if presented.isRepeat { chip("Wiederholung", Theme.shame, Theme.wrongSoft) }
+                if isExam { chip("Prüfung", Theme.exam, Theme.examSoft) }
+                if presented.shielded { chip("Schutz aktiv", Theme.correct, Theme.correctSoft) }
             }
             Text(question.question)
                 .font(.title3.weight(.semibold))
@@ -165,30 +201,113 @@ private struct QuestionContent: View {
         .card()
     }
 
+    private func chip(_ text: String, _ fg: Color, _ bg: Color) -> some View {
+        Text(text)
+            .font(.caption.weight(.semibold))
+            .foregroundStyle(fg)
+            .padding(.horizontal, 10)
+            .padding(.vertical, 5)
+            .background(Capsule().fill(bg))
+    }
+
+    private var tipCard: some View {
+        Label {
+            Text(question.tip ?? "")
+                .foregroundStyle(Theme.textPrimary)
+                .fixedSize(horizontal: false, vertical: true)
+        } icon: {
+            Image(systemName: "lightbulb.fill").foregroundStyle(Theme.coin)
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .padding(16)
+        .card(Theme.coinSoft)
+        .transition(.opacity)
+    }
+
     private var answersList: some View {
         VStack(spacing: 12) {
             ForEach(Array(presented.options.enumerated()), id: \.offset) { index, option in
+                let hidden = presented.hidden.contains(option)
                 AnswerButton(letter: ["A", "B", "C", "D", "E", "F"][index % 6],
                              text: option,
                              state: state(for: option)) {
                     select(option)
                 }
-                .disabled(answered)
+                .disabled(hidden || showFeedback)
+                .opacity(hidden ? 0.25 : 1)
+                .overlay {
+                    if hidden {
+                        Capsule().fill(Theme.textSecondary).frame(height: 2).padding(.horizontal, 24)
+                    }
+                }
             }
         }
     }
 
     private func state(for option: String) -> AnswerButton.AnswerState {
         guard let selected = presented.selected else { return .idle }
+        if isExam { return option == selected ? .chosen : .idle }
         if option == question.correct { return .correct }
         if option == selected { return .wrong }
         return .dimmed
     }
 
     private func select(_ option: String) {
+        if isExam {
+            Haptics.tap()
+            store.answer(option)
+            return
+        }
         guard !answered else { return }
         if let correct = store.answer(option) {
             Haptics.result(correct: correct)
+        }
+    }
+
+    // MARK: Werkzeuge
+
+    private var toolBar: some View {
+        VStack(alignment: .leading, spacing: 8) {
+            HStack {
+                Label("Werkzeuge", systemImage: "wrench.and.screwdriver.fill")
+                    .font(.subheadline.weight(.semibold))
+                    .foregroundStyle(Theme.textSecondary)
+                Spacer()
+                if isExam {
+                    Text("\(progress.examJokersUsed)/\(GameStore.examMaxJokers) eingesetzt")
+                        .font(.caption.weight(.semibold))
+                        .foregroundStyle(Theme.exam)
+                }
+            }
+            ScrollView(.horizontal, showsIndicators: false) {
+                HStack(spacing: 10) {
+                    ForEach(ownedTools) { tool in
+                        let availability = store.availability(of: tool)
+                        Button {
+                            pendingTool = tool
+                        } label: {
+                            VStack(spacing: 4) {
+                                Image(systemName: tool.symbol)
+                                    .font(.title3)
+                                    .frame(height: 24)
+                                Text(tool.effect.shortTitle)
+                                    .font(.caption2.weight(.semibold))
+                                    .lineLimit(1)
+                            }
+                            .foregroundStyle(availability == .available ? tint : Theme.locked)
+                            .frame(width: 84, height: 60)
+                            .background(RoundedRectangle(cornerRadius: 12, style: .continuous)
+                                .fill(availability == .available ? Theme.card : Theme.cardRaised))
+                            .overlay(RoundedRectangle(cornerRadius: 12, style: .continuous)
+                                .stroke(Theme.border, lineWidth: 1))
+                        }
+                        .buttonStyle(PressableStyle())
+                        .disabled(availability != .available)
+                        .accessibilityLabel("\(tool.name): \(tool.effect.title)")
+                    }
+                }
+                .padding(.vertical, 2)
+            }
         }
     }
 
@@ -218,15 +337,23 @@ private struct QuestionContent: View {
     // MARK: Weiter
 
     private var nextBar: some View {
-        let delta = store.pointsDelta(for: presented, correct: answeredCorrectly)
-        return HStack(spacing: 14) {
+        HStack(spacing: 14) {
             VStack(alignment: .leading, spacing: 2) {
-                Text(answeredCorrectly ? "Richtig!" : "Leider falsch")
-                    .font(.headline)
-                    .foregroundStyle(answeredCorrectly ? Theme.correct : Theme.wrong)
-                Text("\(delta.signedPoints) Punkte")
-                    .font(.subheadline.monospacedDigit())
-                    .foregroundStyle(Theme.textSecondary)
+                if isExam {
+                    Text("Antwort gewählt")
+                        .font(.headline)
+                        .foregroundStyle(Theme.exam)
+                    Text("Auswertung am Ende der Prüfung")
+                        .font(.subheadline)
+                        .foregroundStyle(Theme.textSecondary)
+                } else {
+                    Text(answeredCorrectly ? "Richtig!" : "Leider falsch")
+                        .font(.headline)
+                        .foregroundStyle(answeredCorrectly ? Theme.correct : Theme.wrong)
+                    CoinLabel(amount: store.coinDelta(for: presented, correct: answeredCorrectly),
+                              font: .subheadline, signed: true)
+                        .foregroundStyle(Theme.textSecondary)
+                }
             }
             Spacer(minLength: 8)
             Button {
@@ -238,7 +365,8 @@ private struct QuestionContent: View {
                     Image(systemName: "arrow.right")
                 }
             }
-            .buttonStyle(PrimaryButtonStyle(color: answeredCorrectly ? Theme.correct : Theme.accent))
+            .buttonStyle(PrimaryButtonStyle(color: isExam ? Theme.exam
+                                            : (answeredCorrectly ? Theme.correct : Theme.accent)))
             .frame(maxWidth: 220)
         }
         .padding(.horizontal, 20)
@@ -248,7 +376,7 @@ private struct QuestionContent: View {
 }
 
 struct AnswerButton: View {
-    enum AnswerState { case idle, correct, wrong, dimmed }
+    enum AnswerState { case idle, correct, wrong, dimmed, chosen }
 
     let letter: String
     let text: String
@@ -297,14 +425,18 @@ struct AnswerButton: View {
         switch state {
         case .correct: return "checkmark.circle.fill"
         case .wrong: return "xmark.circle.fill"
+        case .chosen: return "circle.inset.filled"
         default: return nil
         }
     }
+
+    private var highlighted: Bool { state == .correct || state == .wrong || state == .chosen }
 
     private var background: Color {
         switch state {
         case .correct: return Theme.correct
         case .wrong: return Theme.wrong
+        case .chosen: return Theme.exam
         default: return Theme.card
         }
     }
@@ -313,28 +445,12 @@ struct AnswerButton: View {
         switch state {
         case .correct: return Theme.correct
         case .wrong: return Theme.wrong
+        case .chosen: return Theme.exam
         default: return Theme.border
         }
     }
 
-    private var textColor: Color {
-        switch state {
-        case .correct, .wrong: return .white
-        default: return Theme.textPrimary
-        }
-    }
-
-    private var badgeBackground: Color {
-        switch state {
-        case .correct, .wrong: return .white.opacity(0.25)
-        default: return Theme.accentSoft
-        }
-    }
-
-    private var badgeForeground: Color {
-        switch state {
-        case .correct, .wrong: return .white
-        default: return Theme.accent
-        }
-    }
+    private var textColor: Color { highlighted ? .white : Theme.textPrimary }
+    private var badgeBackground: Color { highlighted ? .white.opacity(0.25) : Theme.accentSoft }
+    private var badgeForeground: Color { highlighted ? .white : Theme.accent }
 }

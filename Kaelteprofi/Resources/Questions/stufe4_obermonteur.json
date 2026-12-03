@@ -12,7 +12,8 @@
       "1,4",
       "3,5"
     ],
-    "explanation": "EER = Kälteleistung / elektrische Leistung = 10 kW / 4 kW = 2,5. Der Kehrwert 0,4 wäre falsch herum gerechnet."
+    "explanation": "EER = Kälteleistung / elektrische Leistung = 10 kW / 4 kW = 2,5. Der Kehrwert 0,4 wäre falsch herum gerechnet.",
+    "tip": "Nutzen geteilt durch Aufwand."
   },
   {
     "id": "s4-02",
@@ -27,7 +28,8 @@
       "Die Unterkühlung erfolgt mit Wasser",
       "Es ist ein Absorptionsprozess"
     ],
-    "explanation": "Liegt die Temperatur am Hochdruckwärmeübertrager über ca. 31 °C, kann CO2 nicht mehr verflüssigt werden. Der Wärmeübertrager heißt dann Gaskühler, Druck und Temperatur sind unabhängig voneinander."
+    "explanation": "Liegt die Temperatur am Hochdruckwärmeübertrager über ca. 31 °C, kann CO2 nicht mehr verflüssigt werden. Der Wärmeübertrager heißt dann Gaskühler, Druck und Temperatur sind unabhängig voneinander.",
+    "tip": "Oberhalb des kritischen Punkts gibt es keine Verflüssigung."
   },
   {
     "id": "s4-03",
@@ -42,7 +44,8 @@
       "Es wird eine Steuer auf Strom eingeführt",
       "Die Quoten werden jedes Jahr erhöht"
     ],
-    "explanation": "Hersteller und Importeure bekommen Quoten, die schrittweise sinken. Dadurch werden HFKW mit hohem GWP knapper und teurer, und natürliche Kältemittel und HFO setzen sich durch."
+    "explanation": "Hersteller und Importeure bekommen Quoten, die schrittweise sinken. Dadurch werden HFKW mit hohem GWP knapper und teurer, und natürliche Kältemittel und HFO setzen sich durch.",
+    "tip": "Die Mengen werden Schritt für Schritt reduziert."
   },
   {
     "id": "s4-04",
@@ -57,7 +60,8 @@
       "Durch Veränderung der Ölmenge",
       "Durch Schließen der Druckleitung"
     ],
-    "explanation": "Der Regelschieber verschiebt den Beginn der Verdichtung, ein Teil des Gases strömt zurück zur Saugseite. Effizienter ist meist die Drehzahlregelung mit Frequenzumrichter."
+    "explanation": "Der Regelschieber verschiebt den Beginn der Verdichtung, ein Teil des Gases strömt zurück zur Saugseite. Effizienter ist meist die Drehzahlregelung mit Frequenzumrichter.",
+    "tip": "Ein verschiebbares Bauteil oder die Drehzahl."
   },
   {
     "id": "s4-05",
@@ -72,7 +76,8 @@
       "Weil eine Sole verwendet wird",
       "Wegen der Abtauung"
     ],
-    "explanation": "Bei zeotropen Gemischen steigt die Verdampfungstemperatur vom Eintritt zum Austritt an. Für Auslegung und Vergleich nutzt man daher eine Mitteltemperatur oder den Taupunkt."
+    "explanation": "Bei zeotropen Gemischen steigt die Verdampfungstemperatur vom Eintritt zum Austritt an. Für Auslegung und Vergleich nutzt man daher eine Mitteltemperatur oder den Taupunkt.",
+    "tip": "Die Temperatur ändert sich beim Verdampfen."
   },
   {
     "id": "s4-06",
@@ -87,7 +92,8 @@
       "Eine Einstellung mit dem Kreuzschlüssel",
       "Eine Fühlerfüllung mit Öl"
     ],
-    "explanation": "Mit einer Kreuzfüllung wird die Dampfdruckkurve des Fühlers flacher als die des Kältemittels. So bleibt die Überhitzung über einen großen Temperaturbereich stabiler, z. B. in der Tiefkühlung."
+    "explanation": "Mit einer Kreuzfüllung wird die Dampfdruckkurve des Fühlers flacher als die des Kältemittels. So bleibt die Überhitzung über einen großen Temperaturbereich stabiler, z. B. in der Tiefkühlung.",
+    "tip": "Im Fühler steckt ein anderes Medium."
   },
   {
     "id": "s4-07",
@@ -102,7 +108,8 @@
       "Der Energiebedarf sinkt",
       "Die Unterkühlung steigt"
     ],
-    "explanation": "Der Verdichter muss tiefer saugen als der Verdampfer verdampft. Das Sauggas ist weniger dicht und das Druckverhältnis steigt – die Anlage wird ineffizienter."
+    "explanation": "Der Verdichter muss tiefer saugen als der Verdampfer verdampft. Das Sauggas ist weniger dicht und das Druckverhältnis steigt – die Anlage wird ineffizienter.",
+    "tip": "Der Verdichter sieht einen niedrigeren Saugdruck."
   },
   {
     "id": "s4-08",
@@ -117,7 +124,8 @@
       "Er darf nur einphasig betrieben werden",
       "Auf eine Pump-down-Schaltung bei jeder Drehzahländerung"
     ],
-    "explanation": "Bei sehr niedriger Drehzahl ist die Gasgeschwindigkeit zu klein und das Öl bleibt in den Leitungen. Regler haben dafür eine Mindestdrehzahl und oft eine Ölrückführfunktion."
+    "explanation": "Bei sehr niedriger Drehzahl ist die Gasgeschwindigkeit zu klein und das Öl bleibt in den Leitungen. Regler haben dafür eine Mindestdrehzahl und oft eine Ölrückführfunktion.",
+    "tip": "Bei niedriger Drehzahl strömt das Gas langsam."
   },
   {
     "id": "s4-09",
@@ -132,7 +140,8 @@
       "Die Entsorgung von Abfällen",
       "Die Steuern auf Kältemittel"
     ],
-    "explanation": "Je nach Druck, Volumen und Fluidgruppe werden Bauteile und Anlagen in Kategorien eingeteilt. Daraus ergeben sich Anforderungen an Konstruktion, Prüfung und Konformitätsbewertung."
+    "explanation": "Je nach Druck, Volumen und Fluidgruppe werden Bauteile und Anlagen in Kategorien eingeteilt. Daraus ergeben sich Anforderungen an Konstruktion, Prüfung und Konformitätsbewertung.",
+    "tip": "Es geht um Druckgeräte."
   },
   {
     "id": "s4-10",
@@ -147,7 +156,8 @@
       "90 bar",
       "11 bar"
     ],
-    "explanation": "Absolutdruck = Überdruck + Umgebungsdruck = 9 bar + 1 bar = 10 bar. Für Druckverhältnisse und viele Tabellen braucht man den Absolutdruck."
+    "explanation": "Absolutdruck = Überdruck + Umgebungsdruck = 9 bar + 1 bar = 10 bar. Für Druckverhältnisse und viele Tabellen braucht man den Absolutdruck.",
+    "tip": "Das Manometer zeigt den Druck gegenüber der Umgebung."
   },
   {
     "id": "s4-11",
@@ -162,7 +172,8 @@
       "2,5 kW",
       "24 kW"
     ],
-    "explanation": "Verflüssigerleistung = Kälteleistung + Antriebsleistung = 10 kW + 4 kW = 14 kW. Die gesamte aufgenommene Energie muss im Verflüssiger wieder abgegeben werden."
+    "explanation": "Verflüssigerleistung = Kälteleistung + Antriebsleistung = 10 kW + 4 kW = 14 kW. Die gesamte aufgenommene Energie muss im Verflüssiger wieder abgegeben werden.",
+    "tip": "Alle zugeführte Energie muss wieder abgegeben werden."
   },
   {
     "id": "s4-12",
@@ -177,7 +188,8 @@
       "Es versorgt den Verdampfer direkt",
       "Es entfernt das Flashgas"
     ],
-    "explanation": "Im transkritischen Betrieb gibt es für jede Gaskühler-Austrittstemperatur einen optimalen Hochdruck mit der besten Leistungszahl. Das Hochdruckregelventil stellt diesen Druck ein."
+    "explanation": "Im transkritischen Betrieb gibt es für jede Gaskühler-Austrittstemperatur einen optimalen Hochdruck mit der besten Leistungszahl. Das Hochdruckregelventil stellt diesen Druck ein.",
+    "tip": "Es geht um den Druck im Gaskühler."
   },
   {
     "id": "s4-13",
@@ -192,7 +204,8 @@
       "R1234yf",
       "R410A"
     ],
-    "explanation": "R404A hat ein GWP von fast 4000 und ist deshalb in neuen Anlagen weitgehend verboten. R410A liegt bei rund 2000, R134a bei rund 1400, R32 bei rund 700. R290, R744 und R1234yf liegen im einstelligen Bereich."
+    "explanation": "R404A hat ein GWP von fast 4000 und ist deshalb in neuen Anlagen weitgehend verboten. R410A liegt bei rund 2000, R134a bei rund 1400, R32 bei rund 700. R290, R744 und R1234yf liegen im einstelligen Bereich.",
+    "tip": "Es ist ein klassisches Tiefkühlkältemittel aus der 400er-Reihe."
   },
   {
     "id": "s4-14",
@@ -207,7 +220,8 @@
       "Das Mischungsverhältnis des Kältemittels",
       "Die Motorleistung"
     ],
-    "explanation": "Passt Vi nicht zum Betriebsdruckverhältnis, wird über- oder unterverdichtet. Beides kostet Energie. Manche Schrauben haben deshalb ein verstellbares Vi."
+    "explanation": "Passt Vi nicht zum Betriebsdruckverhältnis, wird über- oder unterverdichtet. Beides kostet Energie. Manche Schrauben haben deshalb ein verstellbares Vi.",
+    "tip": "Es ist durch die Bauform festgelegt."
   },
   {
     "id": "s4-15",
@@ -222,7 +236,8 @@
       "Sammlertemperatur minus Außentemperatur",
       "Druckgastemperatur minus Sauggastemperatur"
     ],
-    "explanation": "Im Gaskühler gibt es keine Verflüssigungstemperatur. Entscheidend ist, wie nah das CO2 an die Lufttemperatur abgekühlt wird – typisch sind wenige Kelvin."
+    "explanation": "Im Gaskühler gibt es keine Verflüssigungstemperatur. Entscheidend ist, wie nah das CO2 an die Lufttemperatur abgekühlt wird – typisch sind wenige Kelvin.",
+    "tip": "Es geht um CO2-Austritt und Lufteintritt."
   },
   {
     "id": "s4-16",
@@ -237,7 +252,8 @@
       "Es benötigt keinen Strom",
       "Es funktioniert immer ohne Regler"
     ],
-    "explanation": "Das elektronische Ventil arbeitet über einen großen Druckdifferenzbereich. Der Hochdruck kann der Außentemperatur folgen, und der Verdampfer wird besser ausgenutzt."
+    "explanation": "Das elektronische Ventil arbeitet über einen großen Druckdifferenzbereich. Der Hochdruck kann der Außentemperatur folgen, und der Verdampfer wird besser ausgenutzt.",
+    "tip": "Es braucht keine so hohe Druckdifferenz."
   },
   {
     "id": "s4-17",
@@ -252,7 +268,8 @@
       "Etwa 100 m/s",
       "Etwa 25 m/s"
     ],
-    "explanation": "Unterhalb dieser Geschwindigkeit wird das Öl in der Steigleitung nicht mehr sicher nach oben transportiert. Zu hohe Geschwindigkeiten verursachen dagegen große Druckverluste und Geräusche."
+    "explanation": "Unterhalb dieser Geschwindigkeit wird das Öl in der Steigleitung nicht mehr sicher nach oben transportiert. Zu hohe Geschwindigkeiten verursachen dagegen große Druckverluste und Geräusche.",
+    "tip": "Es ist eine einstellige Zahl in m/s."
   },
   {
     "id": "s4-18",
@@ -267,7 +284,8 @@
       "Prozess, Istwert, Differenz",
       "Puls, Intensität, Dimmer"
     ],
-    "explanation": "Der P-Anteil reagiert proportional zur Abweichung, der I-Anteil beseitigt bleibende Abweichungen über die Zeit, der D-Anteil reagiert auf schnelle Änderungen."
+    "explanation": "Der P-Anteil reagiert proportional zur Abweichung, der I-Anteil beseitigt bleibende Abweichungen über die Zeit, der D-Anteil reagiert auf schnelle Änderungen.",
+    "tip": "Drei Regelanteile."
   },
   {
     "id": "s4-19",
@@ -282,7 +300,8 @@
       "Für Leckagegefahr",
       "Für lange Lebensdauer"
     ],
-    "explanation": "A2L-Kältemittel wie R32 oder R1234yf sind brennbar, aber schwer entzündlich und brennen nur langsam. Trotzdem gelten Regeln zu Zündquellen, Füllmengen und Lüftung."
+    "explanation": "A2L-Kältemittel wie R32 oder R1234yf sind brennbar, aber schwer entzündlich und brennen nur langsam. Trotzdem gelten Regeln zu Zündquellen, Füllmengen und Lüftung.",
+    "tip": "Es geht um die Brenngeschwindigkeit."
   },
   {
     "id": "s4-20",
@@ -297,7 +316,8 @@
       "Ein zu groß gewählter Verdichter",
       "Ein ausgefallener Verdampferlüfter"
     ],
-    "explanation": "Alle Werte passen zum Kältemittelmangel: Der Verdampfer ist unterversorgt, der Verflüssiger hat wenig Flüssigkeit zum Unterkühlen, und Dampf erscheint im Schauglas."
+    "explanation": "Alle Werte passen zum Kältemittelmangel: Der Verdampfer ist unterversorgt, der Verflüssiger hat wenig Flüssigkeit zum Unterkühlen, und Dampf erscheint im Schauglas.",
+    "tip": "Alle Werte deuten auf zu wenig Füllung."
   },
   {
     "id": "s4-21",
@@ -312,7 +332,8 @@
       "Etwa 4,0",
       "Etwa 26,3"
     ],
-    "explanation": "εc = T0 / (Tc − T0) = 263,15 K / 50 K ≈ 5,3. 6,3 wäre die Carnot-Leistungszahl einer Wärmepumpe (313,15 / 50). Reale Anlagen erreichen deutlich weniger."
+    "explanation": "εc = T0 / (Tc − T0) = 263,15 K / 50 K ≈ 5,3. 6,3 wäre die Carnot-Leistungszahl einer Wärmepumpe (313,15 / 50). Reale Anlagen erreichen deutlich weniger.",
+    "tip": "Rechne in Kelvin: T0 ist etwa 263 K."
   },
   {
     "id": "s4-22",
@@ -327,7 +348,8 @@
       "Es dient als Notablass ins Freie",
       "Es umgeht den Gaskühler"
     ],
-    "explanation": "Nach dem Hochdruckregelventil entsteht im Sammler viel Dampf (Flashgas). Das Bypassventil hält den Sammlerdruck konstant und leitet den Dampf zu den Normalkühlverdichtern."
+    "explanation": "Nach dem Hochdruckregelventil entsteht im Sammler viel Dampf (Flashgas). Das Bypassventil hält den Sammlerdruck konstant und leitet den Dampf zu den Normalkühlverdichtern.",
+    "tip": "Es geht um den Dampf im Mitteldrucksammler."
   },
   {
     "id": "s4-23",
@@ -342,7 +364,8 @@
       "Ein Gemisch mit Ammoniak",
       "Ein spezielles Hochdrucköl"
     ],
-    "explanation": "Durch die Doppelbindung zerfallen HFO in der Atmosphäre schnell. Ihr GWP ist deshalb sehr niedrig. Viele sind allerdings schwer entflammbar (A2L)."
+    "explanation": "Durch die Doppelbindung zerfallen HFO in der Atmosphäre schnell. Ihr GWP ist deshalb sehr niedrig. Viele sind allerdings schwer entflammbar (A2L).",
+    "tip": "Diese Stoffe haben eine Doppelbindung und zerfallen schnell in der Atmosphäre."
   },
   {
     "id": "s4-24",
@@ -357,7 +380,8 @@
       "Das Kältemittel wird flüssig",
       "Er fördert nur noch Öl"
     ],
-    "explanation": "Die Spiralen sind nur für eine Drehrichtung ausgelegt. Rückwärts wird kein Gas verdichtet, Saug- und Hochdruck bleiben fast gleich. Ein Phasenwächter verhindert den falschen Anlauf."
+    "explanation": "Die Spiralen sind nur für eine Drehrichtung ausgelegt. Rückwärts wird kein Gas verdichtet, Saug- und Hochdruck bleiben fast gleich. Ein Phasenwächter verhindert den falschen Anlauf.",
+    "tip": "Die Spiralen fördern nur in eine Richtung."
   },
   {
     "id": "s4-25",
@@ -372,7 +396,8 @@
       "Eine gleichmäßige Kältemittelverteilung",
       "Ein frei laufender Kondensatablauf"
     ],
-    "explanation": "Öl, das nicht zurück zum Verdichter gelangt, legt sich als isolierender Film auf die Rohrinnenwand. Eine gute Ölrückführung ist daher auch für die Leistung wichtig."
+    "explanation": "Öl, das nicht zurück zum Verdichter gelangt, legt sich als isolierender Film auf die Rohrinnenwand. Eine gute Ölrückführung ist daher auch für die Leistung wichtig.",
+    "tip": "Etwas legt sich wie ein Film auf die Innenwand."
   },
   {
     "id": "s4-26",
@@ -387,7 +412,8 @@
       "Die Mindestfüllung des Schauglases",
       "Die maximale Lautstärke"
     ],
-    "explanation": "Unterhalb dieser Überhitzung wird die Regelung instabil und beginnt zu pendeln. Moderne Regler versuchen, möglichst nah an der MSS-Linie zu arbeiten."
+    "explanation": "Unterhalb dieser Überhitzung wird die Regelung instabil und beginnt zu pendeln. Moderne Regler versuchen, möglichst nah an der MSS-Linie zu arbeiten.",
+    "tip": "Es geht um die kleinste stabile Überhitzung."
   },
   {
     "id": "s4-27",
@@ -402,7 +428,8 @@
       "Sie kühlen das Kältemittel",
       "Sie ersetzen Lötstellen"
     ],
-    "explanation": "Dauerhafte Vibrationen führen zu Ermüdungsbrüchen an Rohren und Lötstellen. Schwingungsdämpfer werden möglichst nah am Verdichter eingebaut."
+    "explanation": "Dauerhafte Vibrationen führen zu Ermüdungsbrüchen an Rohren und Lötstellen. Schwingungsdämpfer werden möglichst nah am Verdichter eingebaut.",
+    "tip": "Der Verdichter vibriert."
   },
   {
     "id": "s4-28",
@@ -417,7 +444,8 @@
       "Er legt den Sollwert fest",
       "Er kalibriert den Sensor"
     ],
-    "explanation": "Ein reiner P-Regler hinterlässt immer eine kleine Abweichung. Der I-Anteil summiert die Abweichung über die Zeit und verstellt den Ausgang, bis der Sollwert genau erreicht ist."
+    "explanation": "Ein reiner P-Regler hinterlässt immer eine kleine Abweichung. Der I-Anteil summiert die Abweichung über die Zeit und verstellt den Ausgang, bis der Sollwert genau erreicht ist.",
+    "tip": "Er summiert die Abweichung über die Zeit auf."
   },
   {
     "id": "s4-29",
@@ -432,7 +460,8 @@
       "Ein normaler Staubsauger",
       "Ein Gasbrenner zur Lecksuche"
     ],
-    "explanation": "Absauggeräte, Vakuumpumpen und Lecksucher müssen für brennbare Kältemittel geeignet sein. Sonst können Schaltkontakte oder Motoren das Gas entzünden."
+    "explanation": "Absauggeräte, Vakuumpumpen und Lecksucher müssen für brennbare Kältemittel geeignet sein. Sonst können Schaltkontakte oder Motoren das Gas entzünden.",
+    "tip": "Funken müssen vermieden werden."
   },
   {
     "id": "s4-30",
@@ -447,7 +476,8 @@
       "Luft im System",
       "Ein verschmutzter Verflüssiger"
     ],
-    "explanation": "Ohne ausreichenden Luftstrom bekommt der Verdampfer zu wenig Wärme. Das Kältemittel verdampft nicht vollständig, Saugdruck und Überhitzung fallen. Bei Kältemittelmangel wäre die Überhitzung hoch."
+    "explanation": "Ohne ausreichenden Luftstrom bekommt der Verdampfer zu wenig Wärme. Das Kältemittel verdampft nicht vollständig, Saugdruck und Überhitzung fallen. Bei Kältemittelmangel wäre die Überhitzung hoch.",
+    "tip": "Das Problem liegt auf der Luftseite."
   },
   {
     "id": "s4-31",
@@ -462,7 +492,8 @@
       "Entlang der Sättigungslinie",
       "Entlang der kritischen Isotherme"
     ],
-    "explanation": "Die ideale Verdichtung ist adiabat und reibungsfrei, also isentrop. Die reale Verdichtung braucht wegen Verlusten mehr Enthalpie, der Endpunkt liegt weiter rechts."
+    "explanation": "Die ideale Verdichtung ist adiabat und reibungsfrei, also isentrop. Die reale Verdichtung braucht wegen Verlusten mehr Enthalpie, der Endpunkt liegt weiter rechts.",
+    "tip": "Bei verlustfreier Verdichtung bleibt eine Zustandsgröße gleich."
   },
   {
     "id": "s4-32",
@@ -477,7 +508,8 @@
       "Ein einzelner Kreis mit Booster-Verdichtern",
       "Ein Verflüssiger mit Wasserberieselung"
     ],
-    "explanation": "Kaskaden werden für sehr tiefe Temperaturen oder zur Kombination von Kältemitteln eingesetzt, z. B. CO2 unten und ein anderes Kältemittel oben. Die Kreise sind über den Kaskadenwärmeübertrager verbunden."
+    "explanation": "Kaskaden werden für sehr tiefe Temperaturen oder zur Kombination von Kältemitteln eingesetzt, z. B. CO2 unten und ein anderes Kältemittel oben. Die Kreise sind über den Kaskadenwärmeübertrager verbunden.",
+    "tip": "Zwei Kreise sind über einen Wärmeübertrager gekoppelt."
   },
   {
     "id": "s4-33",
@@ -492,7 +524,8 @@
       "Weil sie das GWP erhöhen",
       "Weil Mineralöl gesetzlich verboten ist"
     ],
-    "explanation": "Mineralöl löst sich in HFKW kaum. Es würde sich im Verdampfer absetzen und nicht zum Verdichter zurückkommen. POE-Öle sind mischbar, nehmen aber stark Feuchtigkeit auf."
+    "explanation": "Mineralöl löst sich in HFKW kaum. Es würde sich im Verdampfer absetzen und nicht zum Verdichter zurückkommen. POE-Öle sind mischbar, nehmen aber stark Feuchtigkeit auf.",
+    "tip": "Öl und Kältemittel müssen sich vertragen."
   },
   {
     "id": "s4-34",
@@ -507,7 +540,8 @@
       "Ein verschmutzter Verflüssiger",
       "Eine Überlastung des Motors"
     ],
-    "explanation": "Saugt der Verdichter feuchten Dampf an, verdampft die Flüssigkeit erst beim Verdichten und kühlt das Druckgas stark ab. Das Öl wird verdünnt, es droht ein Flüssigkeitsschlag."
+    "explanation": "Saugt der Verdichter feuchten Dampf an, verdampft die Flüssigkeit erst beim Verdichten und kühlt das Druckgas stark ab. Das Öl wird verdünnt, es droht ein Flüssigkeitsschlag.",
+    "tip": "Das Sauggas ist nicht trocken."
   },
   {
     "id": "s4-35",
@@ -522,7 +556,8 @@
       "Er speichert Kältemittel",
       "Er dient nur als Messpunkt"
     ],
-    "explanation": "Große Verdampfer haben viele parallele Rohrstränge. Ohne Verteiler würden manche zu viel, andere zu wenig Kältemittel bekommen und der Verdampfer schlecht arbeiten."
+    "explanation": "Große Verdampfer haben viele parallele Rohrstränge. Ohne Verteiler würden manche zu viel, andere zu wenig Kältemittel bekommen und der Verdampfer schlecht arbeiten.",
+    "tip": "Mehrere Einspritzrohre sollen gleich viel bekommen."
   },
   {
     "id": "s4-36",
@@ -537,7 +572,8 @@
       "Es ist ein verstellbares Kapillarrohr",
       "Es ist ein Magnetventil"
     ],
-    "explanation": "Steigt der Flüssigkeitsstand im Schwimmergehäuse, öffnet das Ventil. Diese Systeme haben eine kritische Füllmenge, weil sich das Kältemittel überwiegend auf der Niederdruckseite befindet."
+    "explanation": "Steigt der Flüssigkeitsstand im Schwimmergehäuse, öffnet das Ventil. Diese Systeme haben eine kritische Füllmenge, weil sich das Kältemittel überwiegend auf der Niederdruckseite befindet.",
+    "tip": "Der Verflüssiger bleibt fast leer."
   },
   {
     "id": "s4-37",
@@ -552,7 +588,8 @@
       "Es ist egal, ob das Ventil auf oder zu ist",
       "Das Ventil vorher einfetten"
     ],
-    "explanation": "Die Dichtungen halten die Löttemperatur nicht aus. Das Ventil wird gekühlt, die Flamme vom Ventilkörper weggerichtet und Herstellerangaben (z. B. Ventil öffnen) beachtet."
+    "explanation": "Die Dichtungen halten die Löttemperatur nicht aus. Das Ventil wird gekühlt, die Flamme vom Ventilkörper weggerichtet und Herstellerangaben (z. B. Ventil öffnen) beachtet.",
+    "tip": "Dichtungen vertragen keine hohen Temperaturen."
   },
   {
     "id": "s4-38",
@@ -567,7 +604,8 @@
       "Er schützt vor Blitzeinschlag",
       "Er misst die Luftfeuchte"
     ],
-    "explanation": "Fehlt eine Phase oder ist das Drehfeld falsch, verhindert der Phasenwächter den Start. Das schützt Motor und Verdichter vor Schäden."
+    "explanation": "Fehlt eine Phase oder ist das Drehfeld falsch, verhindert der Phasenwächter den Start. Das schützt Motor und Verdichter vor Schäden.",
+    "tip": "Er überwacht die drei Außenleiter."
   },
   {
     "id": "s4-39",
@@ -582,7 +620,8 @@
       "Ab 100 Tonnen CO2-Äquivalent",
       "Ab 10 Tonnen CO2-Äquivalent"
     ],
-    "explanation": "Ab 500 t CO2-Äquivalent muss ein Leckageerkennungssystem installiert sein. Es muss selbst mindestens alle 12 Monate überprüft werden."
+    "explanation": "Ab 500 t CO2-Äquivalent muss ein Leckageerkennungssystem installiert sein. Es muss selbst mindestens alle 12 Monate überprüft werden.",
+    "tip": "Die Grenze ist eine dreistellige Zahl in Tonnen."
   },
   {
     "id": "s4-40",
@@ -597,7 +636,8 @@
       "Ein vereister Verdampfer",
       "Luft im System"
     ],
-    "explanation": "Undichte Ventile oder verschlissene Spiralen lassen Gas von der Hoch- zur Niederdruckseite zurückströmen. Die Drücke nähern sich an, der Motor arbeitet kaum und die Kälteleistung bricht ein."
+    "explanation": "Undichte Ventile oder verschlissene Spiralen lassen Gas von der Hoch- zur Niederdruckseite zurückströmen. Die Drücke nähern sich an, der Motor arbeitet kaum und die Kälteleistung bricht ein.",
+    "tip": "Hochdruck und Saugdruck nähern sich an."
   },
   {
     "id": "s4-41",
@@ -612,7 +652,8 @@
       "Adiabat mit Abgabe technischer Arbeit",
       "Polytrop mit Wärmeabgabe"
     ],
-    "explanation": "Bei der Drosselung wird weder Arbeit verrichtet noch nennenswert Wärme ausgetauscht. Die Enthalpie bleibt gleich, nur der Druck fällt – im Diagramm eine senkrechte Linie."
+    "explanation": "Bei der Drosselung wird weder Arbeit verrichtet noch nennenswert Wärme ausgetauscht. Die Enthalpie bleibt gleich, nur der Druck fällt – im Diagramm eine senkrechte Linie.",
+    "tip": "Bei der Drosselung bleibt die Enthalpie gleich."
   },
   {
     "id": "s4-42",
@@ -627,7 +668,8 @@
       "Er reduziert die Leistung über den Schieber",
       "Er entlastet den Verdichter beim Anlauf"
     ],
-    "explanation": "Ein Teilstrom wird entspannt und unterkühlt den Hauptstrom. Der entstehende Dampf wird bei Zwischendruck in den Verdichter eingespeist. Die Kälteleistung steigt bei vergleichsweise wenig Mehraufwand."
+    "explanation": "Ein Teilstrom wird entspannt und unterkühlt den Hauptstrom. Der entstehende Dampf wird bei Zwischendruck in den Verdichter eingespeist. Die Kälteleistung steigt bei vergleichsweise wenig Mehraufwand.",
+    "tip": "Ein Teilstrom kühlt die Hauptflüssigkeit."
   },
   {
     "id": "s4-43",
@@ -642,7 +684,8 @@
       "Es ist giftig wie Ammoniak",
       "Es verdampft bei Raumtemperatur"
     ],
-    "explanation": "POE zieht Wasser aus der Luft an. Feuchtes Öl bildet Säuren und schädigt den Verdichter. Deshalb nur aus kleinen, frisch geöffneten Gebinden einfüllen."
+    "explanation": "POE zieht Wasser aus der Luft an. Feuchtes Öl bildet Säuren und schädigt den Verdichter. Deshalb nur aus kleinen, frisch geöffneten Gebinden einfüllen.",
+    "tip": "Dieses Öl zieht Wasser an."
   },
   {
     "id": "s4-44",
@@ -657,7 +700,8 @@
       "Die Ventilplatte ist gebrochen",
       "Die Lager sind verschlissen"
     ],
-    "explanation": "Beim Start fällt der Druck im Kurbelgehäuse. Kältemittel, das sich im Stillstand im Öl gelöst hat, verdampft plötzlich. Das Öl schäumt, wird mitgerissen und die Schmierung leidet."
+    "explanation": "Beim Start fällt der Druck im Kurbelgehäuse. Kältemittel, das sich im Stillstand im Öl gelöst hat, verdampft plötzlich. Das Öl schäumt, wird mitgerissen und die Schmierung leidet.",
+    "tip": "Im Öl hat sich etwas gelöst."
   },
   {
     "id": "s4-45",
@@ -672,7 +716,8 @@
       "Um etwa 0,01 Prozent",
       "Um etwa 10 bis 20 Prozent"
     ],
-    "explanation": "Das ist eine bekannte Faustregel. Saubere Verflüssiger, eine gute Luftführung und eine gleitende Hochdruckregelung sparen deshalb spürbar Energie."
+    "explanation": "Das ist eine bekannte Faustregel. Saubere Verflüssiger, eine gute Luftführung und eine gleitende Hochdruckregelung sparen deshalb spürbar Energie.",
+    "tip": "Es sind nur wenige Prozent."
   },
   {
     "id": "s4-46",
@@ -687,7 +732,8 @@
       "Das Kapillarrohr hat eine MOP-Funktion",
       "Im Stillstand gibt es keinen Druckausgleich"
     ],
-    "explanation": "Das Kapillarrohr regelt nicht. Das System funktioniert nur mit genau der richtigen Kältemittelmenge. Im Stillstand gleichen sich die Drücke aus, das erleichtert den Anlauf."
+    "explanation": "Das Kapillarrohr regelt nicht. Das System funktioniert nur mit genau der richtigen Kältemittelmenge. Im Stillstand gleichen sich die Drücke aus, das erleichtert den Anlauf.",
+    "tip": "Die Füllmenge muss sehr genau stimmen."
   },
   {
     "id": "s4-47",
@@ -702,7 +748,8 @@
       "Die Pferdestärke des Motors",
       "Den Druck bei Stillstand"
     ],
-    "explanation": "PS ist der höchste Druck, für den das Bauteil ausgelegt ist. Danach richten sich u. a. die Einstellung der Sicherheitseinrichtungen und der Prüfdruck bei der Festigkeitsprüfung."
+    "explanation": "PS ist der höchste Druck, für den das Bauteil ausgelegt ist. Danach richten sich u. a. die Einstellung der Sicherheitseinrichtungen und der Prüfdruck bei der Festigkeitsprüfung.",
+    "tip": "Es ist ein Druck."
   },
   {
     "id": "s4-48",
@@ -717,7 +764,8 @@
       "Die Spannung im Betrieb",
       "Die Wicklungstemperatur"
     ],
-    "explanation": "Mit einer erhöhten Prüfspannung wird geprüft, ob die Wicklung gegen Masse gut isoliert ist. Ein niedriger Wert in Megaohm weist auf Feuchtigkeit oder eine beschädigte Isolierung hin."
+    "explanation": "Mit einer erhöhten Prüfspannung wird geprüft, ob die Wicklung gegen Masse gut isoliert ist. Ein niedriger Wert in Megaohm weist auf Feuchtigkeit oder eine beschädigte Isolierung hin.",
+    "tip": "Es misst einen sehr hohen Widerstand."
   },
   {
     "id": "s4-49",
@@ -732,7 +780,8 @@
       "Die Versicherung",
       "Der Vermieter"
     ],
-    "explanation": "Der Betreiber muss die Prüfungen von zertifiziertem Personal durchführen lassen und die Aufzeichnungen führen. Der Fachbetrieb führt sie aus und dokumentiert die Ergebnisse."
+    "explanation": "Der Betreiber muss die Prüfungen von zertifiziertem Personal durchführen lassen und die Aufzeichnungen führen. Der Fachbetrieb führt sie aus und dokumentiert die Ergebnisse.",
+    "tip": "Es ist nicht der Monteur."
   },
   {
     "id": "s4-50",
@@ -747,6 +796,7 @@
       "Das Expansionsventil ist zu groß",
       "Die Überhitzung ist zu hoch eingestellt"
     ],
-    "explanation": "Ein verstopfter Filter wirkt wie eine Drossel: Druck und Temperatur fallen ab, ein Teil des Kältemittels verdampft schon in der Flüssigkeitsleitung. Der Filtertrockner muss getauscht werden."
+    "explanation": "Ein verstopfter Filter wirkt wie eine Drossel: Druck und Temperatur fallen ab, ein Teil des Kältemittels verdampft schon in der Flüssigkeitsleitung. Der Filtertrockner muss getauscht werden.",
+    "tip": "Hinter einer Engstelle sinken Druck und Temperatur."
   }
 ]

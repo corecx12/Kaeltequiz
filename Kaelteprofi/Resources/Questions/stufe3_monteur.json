@@ -12,7 +12,8 @@
       "Hochdruck geteilt durch Niederdruck",
       "Temperaturdifferenz geteilt durch Leistung"
     ],
-    "explanation": "Der EER sagt, wie viel Kälteleistung pro Kilowatt Strom erzeugt wird. Ein EER von 3 bedeutet: 1 kW Strom ergibt 3 kW Kälteleistung."
+    "explanation": "Der EER sagt, wie viel Kälteleistung pro Kilowatt Strom erzeugt wird. Ein EER von 3 bedeutet: 1 kW Strom ergibt 3 kW Kälteleistung.",
+    "tip": "Nutzen geteilt durch Aufwand."
   },
   {
     "id": "s3-02",
@@ -27,7 +28,8 @@
       "Hub geteilt durch Bohrung",
       "Öldruck geteilt durch Saugdruck"
     ],
-    "explanation": "Das Druckverhältnis muss mit Absolutdrücken berechnet werden. Mit Überdrücken ergeben sich falsche, teils viel zu große Werte, besonders bei niedrigem Saugdruck."
+    "explanation": "Das Druckverhältnis muss mit Absolutdrücken berechnet werden. Mit Überdrücken ergeben sich falsche, teils viel zu große Werte, besonders bei niedrigem Saugdruck.",
+    "tip": "Es ist ein Verhältnis zweier Absolutdrücke."
   },
   {
     "id": "s3-03",
@@ -42,7 +44,8 @@
       "B3",
       "A2"
     ],
-    "explanation": "R32 hat eine geringe Giftigkeit (A) und ist schwer entflammbar mit niedriger Brenngeschwindigkeit (2L). Deshalb gelten besondere Regeln für Füllmengen und Aufstellung."
+    "explanation": "R32 hat eine geringe Giftigkeit (A) und ist schwer entflammbar mit niedriger Brenngeschwindigkeit (2L). Deshalb gelten besondere Regeln für Füllmengen und Aufstellung.",
+    "tip": "Es ist schwer entflammbar mit niedriger Brenngeschwindigkeit."
   },
   {
     "id": "s3-04",
@@ -57,7 +60,8 @@
       "Das Verhältnis von Ist- zu Nenndrehzahl",
       "Die Verdichtungsendtemperatur"
     ],
-    "explanation": "Durch Schadraum, Erwärmung, Undichtheiten und Drosselverluste fördert der Verdichter weniger, als sein Hubvolumen theoretisch erlaubt. Der Liefergrad liegt daher immer unter 1."
+    "explanation": "Durch Schadraum, Erwärmung, Undichtheiten und Drosselverluste fördert der Verdichter weniger, als sein Hubvolumen theoretisch erlaubt. Der Liefergrad liegt daher immer unter 1.",
+    "tip": "Es geht um tatsächlich gegenüber theoretisch gefördertem Volumen."
   },
   {
     "id": "s3-05",
@@ -72,7 +76,8 @@
       "Sie spart Kältemittel ein",
       "Sie erhöht direkt den Saugdruck"
     ],
-    "explanation": "Ein TEV braucht eine ausreichende Druckdifferenz. Bei kalter Außenluft würde der Hochdruck zu weit fallen, der Verdampfer wäre unterversorgt. Lüfter werden deshalb gedrosselt oder abgeschaltet."
+    "explanation": "Ein TEV braucht eine ausreichende Druckdifferenz. Bei kalter Außenluft würde der Hochdruck zu weit fallen, der Verdampfer wäre unterversorgt. Lüfter werden deshalb gedrosselt oder abgeschaltet.",
+    "tip": "Das Expansionsventil braucht eine Mindestdruckdifferenz."
   },
   {
     "id": "s3-06",
@@ -87,7 +92,8 @@
       "Die Unterkühlung vor dem Ventil",
       "Die Überhitzung nach dem Verdichter"
     ],
-    "explanation": "Die Federvorspannung bestimmt die statische Überhitzung. Zusätzlich braucht das Ventil die Öffnungsüberhitzung, um weiter zu öffnen. Beides zusammen ergibt die Arbeitsüberhitzung."
+    "explanation": "Die Federvorspannung bestimmt die statische Überhitzung. Zusätzlich braucht das Ventil die Öffnungsüberhitzung, um weiter zu öffnen. Beides zusammen ergibt die Arbeitsüberhitzung.",
+    "tip": "Sie muss überwunden werden, bevor sich das Ventil bewegt."
   },
   {
     "id": "s3-07",
@@ -102,7 +108,8 @@
       "Damit die Isolierung hält",
       "Damit es weniger Lötstellen gibt"
     ],
-    "explanation": "Im Stillstand kann in der Druckleitung Kältemittel kondensieren. Mit Gefälle zum Verflüssiger läuft es nicht in den Verdichterkopf zurück."
+    "explanation": "Im Stillstand kann in der Druckleitung Kältemittel kondensieren. Mit Gefälle zum Verflüssiger läuft es nicht in den Verdichterkopf zurück.",
+    "tip": "Nichts soll zum Verdichter zurücklaufen."
   },
   {
     "id": "s3-08",
@@ -117,7 +124,8 @@
       "Strom-Phasen-Sensor",
       "Sicherheits-Prüf-Schalter"
     ],
-    "explanation": "Eine SPS ist ein programmierbares Steuergerät. Sie liest Eingänge wie Fühler und Schalter ein und steuert Ausgänge wie Schütze und Ventile nach einem Programm."
+    "explanation": "Eine SPS ist ein programmierbares Steuergerät. Sie liest Eingänge wie Fühler und Schalter ein und steuert Ausgänge wie Schütze und Ventile nach einem Programm.",
+    "tip": "Es ist ein programmierbares Steuergerät."
   },
   {
     "id": "s3-09",
@@ -132,7 +140,8 @@
       "Die Mindestfüllmenge einer Anlage",
       "Den Höchstpreis pro Kilogramm"
     ],
-    "explanation": "Der praktische Grenzwert wird in kg/m³ angegeben. Zusammen mit dem Raumvolumen bestimmt er, wie viel Kältemittel eine Anlage in diesem Raum höchstens enthalten darf."
+    "explanation": "Der praktische Grenzwert wird in kg/m³ angegeben. Zusammen mit dem Raumvolumen bestimmt er, wie viel Kältemittel eine Anlage in diesem Raum höchstens enthalten darf.",
+    "tip": "Es geht um eine Konzentration im Raum."
   },
   {
     "id": "s3-10",
@@ -147,7 +156,8 @@
       "Der Verflüssigerlüfter ist defekt",
       "Es ist zu viel Öl im System"
     ],
-    "explanation": "Gelangt zu wenig Kältemittel in den Verdampfer, ist es früh verdampft und überhitzt stark. Ursachen sind Kältemittelmangel, ein verstopfter Filter oder ein zu kleines oder falsch eingestelltes Expansionsventil."
+    "explanation": "Gelangt zu wenig Kältemittel in den Verdampfer, ist es früh verdampft und überhitzt stark. Ursachen sind Kältemittelmangel, ein verstopfter Filter oder ein zu kleines oder falsch eingestelltes Expansionsventil.",
+    "tip": "Der Verdampfer bekommt zu wenig."
   },
   {
     "id": "s3-11",
@@ -162,7 +172,8 @@
       "Kälteleistung minus Lüfterleistung",
       "Genau gleich der Kälteleistung"
     ],
-    "explanation": "Der Verflüssiger muss die im Verdampfer aufgenommene Wärme und die dem Kältemittel beim Verdichten zugeführte Energie abgeben (Energieerhaltung)."
+    "explanation": "Der Verflüssiger muss die im Verdampfer aufgenommene Wärme und die dem Kältemittel beim Verdichten zugeführte Energie abgeben (Energieerhaltung).",
+    "tip": "Die Energie, die hineingeht, muss auch wieder hinaus."
   },
   {
     "id": "s3-12",
@@ -177,7 +188,8 @@
       "Er erhöht den Verdampfungsdruck",
       "Er ersetzt den Verflüssiger"
     ],
-    "explanation": "Die warme Flüssigkeit gibt Wärme an das kalte Sauggas ab. Die zusätzliche Unterkühlung verhindert Dampfblasen am Expansionsventil, die Überhitzung schützt den Verdichter."
+    "explanation": "Die warme Flüssigkeit gibt Wärme an das kalte Sauggas ab. Die zusätzliche Unterkühlung verhindert Dampfblasen am Expansionsventil, die Überhitzung schützt den Verdichter.",
+    "tip": "Warme Flüssigkeit gibt Wärme an kaltes Sauggas ab."
   },
   {
     "id": "s3-13",
@@ -192,7 +204,8 @@
       "Ab 10 kg Kältemittel",
       "Ab 3 Tonnen CO2-Äquivalent"
     ],
-    "explanation": "Die Grenze liegt bei 5 t CO2-Äquivalent, bei hermetisch geschlossenen und gekennzeichneten Systemen bei 10 t. Je größer die Menge, desto häufiger muss geprüft werden."
+    "explanation": "Die Grenze liegt bei 5 t CO2-Äquivalent, bei hermetisch geschlossenen und gekennzeichneten Systemen bei 10 t. Je größer die Menge, desto häufiger muss geprüft werden.",
+    "tip": "Die Grenze ist eine kleine einstellige Zahl in Tonnen."
   },
   {
     "id": "s3-14",
@@ -207,7 +220,8 @@
       "Weil die Lamellen verschmutzen",
       "Weil der Strom sinkt"
     ],
-    "explanation": "Im oberen Totpunkt bleibt etwas verdichtetes Gas im Zylinder. Beim Abwärtshub dehnt es sich erst wieder aus, bevor neues Gas angesaugt wird. Je höher das Druckverhältnis, desto größer der Verlust."
+    "explanation": "Im oberen Totpunkt bleibt etwas verdichtetes Gas im Zylinder. Beim Abwärtshub dehnt es sich erst wieder aus, bevor neues Gas angesaugt wird. Je höher das Druckverhältnis, desto größer der Verlust.",
+    "tip": "Im Zylinder bleibt immer ein Rest Gas zurück."
   },
   {
     "id": "s3-15",
@@ -222,7 +236,8 @@
       "Ein Verdampfer ohne Lüfter",
       "Ein Luftverdampfer mit voller Tropfwanne"
     ],
-    "explanation": "Im überfluteten Verdampfer wird die ganze Fläche mit Flüssigkeit benetzt. Das ergibt einen sehr guten Wärmeübergang. Der Dampf wird im Abscheider getrennt und abgesaugt."
+    "explanation": "Im überfluteten Verdampfer wird die ganze Fläche mit Flüssigkeit benetzt. Das ergibt einen sehr guten Wärmeübergang. Der Dampf wird im Abscheider getrennt und abgesaugt.",
+    "tip": "Er ist fast vollständig mit Flüssigkeit gefüllt."
   },
   {
     "id": "s3-16",
@@ -237,7 +252,8 @@
       "Manual Override",
       "Minimum Operating Pressure"
     ],
-    "explanation": "Ein MOP-Ventil schließt, wenn der Verdampfungsdruck einen Grenzwert übersteigt, z. B. beim Anfahren eines warmen Kühlraums. So wird der Verdichtermotor vor Überlast geschützt."
+    "explanation": "Ein MOP-Ventil schließt, wenn der Verdampfungsdruck einen Grenzwert übersteigt, z. B. beim Anfahren eines warmen Kühlraums. So wird der Verdichtermotor vor Überlast geschützt.",
+    "tip": "Es begrenzt einen Druck auf der Niederdruckseite."
   },
   {
     "id": "s3-17",
@@ -252,7 +268,8 @@
       "Ohne Isolierung",
       "Als flexibler Schlauch"
     ],
-    "explanation": "In Steigleitungen muss das Gas das Öl nach oben mitreißen. Dafür braucht es eine Mindestgeschwindigkeit. Der höhere Druckverlust wird dabei in Kauf genommen."
+    "explanation": "In Steigleitungen muss das Gas das Öl nach oben mitreißen. Dafür braucht es eine Mindestgeschwindigkeit. Der höhere Druckverlust wird dabei in Kauf genommen.",
+    "tip": "Das Gas muss schnell genug strömen, um Öl mitzunehmen."
   },
   {
     "id": "s3-18",
@@ -267,7 +284,8 @@
       "Dehnungsmessstreifen",
       "Mikrofone"
     ],
-    "explanation": "PT1000- und NTC-Fühler ändern ihren elektrischen Widerstand mit der Temperatur. Der Regler wertet den Widerstand aus und berechnet daraus die Temperatur."
+    "explanation": "PT1000- und NTC-Fühler ändern ihren elektrischen Widerstand mit der Temperatur. Der Regler wertet den Widerstand aus und berechnet daraus die Temperatur.",
+    "tip": "Es sind Widerstandsfühler."
   },
   {
     "id": "s3-19",
@@ -282,7 +300,8 @@
       "Es misst den Druck",
       "Es entlüftet regelmäßig die Luft"
     ],
-    "explanation": "Steigt der Druck z. B. bei einem Brand über den zulässigen Wert, öffnet das Sicherheitsventil und verhindert das Bersten des Behälters. Es darf nicht verstellt oder blockiert werden."
+    "explanation": "Steigt der Druck z. B. bei einem Brand über den zulässigen Wert, öffnet das Sicherheitsventil und verhindert das Bersten des Behälters. Es darf nicht verstellt oder blockiert werden.",
+    "tip": "Es schützt vor zu hohem Druck."
   },
   {
     "id": "s3-20",
@@ -297,7 +316,8 @@
       "Ein lose sitzender TEV-Fühler",
       "Ein komplett vereister Verdampfer"
     ],
-    "explanation": "Bei Überfüllung staut sich flüssiges Kältemittel im Verflüssiger. Ein Teil der Fläche dient nur noch zur Unterkühlung, für die Verflüssigung bleibt weniger Fläche, der Druck steigt."
+    "explanation": "Bei Überfüllung staut sich flüssiges Kältemittel im Verflüssiger. Ein Teil der Fläche dient nur noch zur Unterkühlung, für die Verflüssigung bleibt weniger Fläche, der Druck steigt.",
+    "tip": "Im Verflüssiger staut sich Flüssigkeit."
   },
   {
     "id": "s3-21",
@@ -312,7 +332,8 @@
       "Die Enthalpie über der Temperatur",
       "Die Dichte über dem Druck"
     ],
-    "explanation": "Im log p-h-Diagramm lässt sich der Kältekreislauf einfach darstellen. Waagerechte Strecken stehen für Verdampfung und Verflüssigung, Enthalpiedifferenzen lassen sich direkt ablesen."
+    "explanation": "Im log p-h-Diagramm lässt sich der Kältekreislauf einfach darstellen. Waagerechte Strecken stehen für Verdampfung und Verflüssigung, Enthalpiedifferenzen lassen sich direkt ablesen.",
+    "tip": "Das p und das h im Namen verraten es."
   },
   {
     "id": "s3-22",
@@ -327,7 +348,8 @@
       "Er dämpft die Geräusche des Verdichters",
       "Er ersetzt das Expansionsventil"
     ],
-    "explanation": "Der Flüssigkeitsabscheider fängt Flüssigkeit auf, z. B. nach dem Abtauen oder bei Lastwechseln. Über eine kleine Bohrung werden Öl und etwas Kältemittel dosiert zurückgeführt."
+    "explanation": "Der Flüssigkeitsabscheider fängt Flüssigkeit auf, z. B. nach dem Abtauen oder bei Lastwechseln. Über eine kleine Bohrung werden Öl und etwas Kältemittel dosiert zurückgeführt.",
+    "tip": "Er schützt den Verdichter."
   },
   {
     "id": "s3-23",
@@ -342,7 +364,8 @@
       "GWP mal Rohrleitungsvolumen",
       "Füllmenge in kg geteilt durch GWP"
     ],
-    "explanation": "Beispiel: 10 kg R404A mit GWP 3922 ergeben 10 · 3922 / 1000 ≈ 39,2 t CO2-Äquivalent."
+    "explanation": "Beispiel: 10 kg R404A mit GWP 3922 ergeben 10 · 3922 / 1000 ≈ 39,2 t CO2-Äquivalent.",
+    "tip": "Füllmenge und GWP spielen beide eine Rolle."
   },
   {
     "id": "s3-24",
@@ -357,7 +380,8 @@
       "Durch Vertauschen von zwei Phasen",
       "Durch eine dünnere Saugleitung"
     ],
-    "explanation": "Bei der Zylinderabschaltung werden einzelne Zylinderbänke z. B. durch Absperren der Saugseite außer Betrieb gesetzt. Alternativ wird heute oft die Drehzahl geregelt."
+    "explanation": "Bei der Zylinderabschaltung werden einzelne Zylinderbänke z. B. durch Absperren der Saugseite außer Betrieb gesetzt. Alternativ wird heute oft die Drehzahl geregelt.",
+    "tip": "Einzelne Zylinder arbeiten nicht mehr mit."
   },
   {
     "id": "s3-25",
@@ -372,7 +396,8 @@
       "Nur bei einem Stromausfall",
       "Nur nachts"
     ],
-    "explanation": "Die Bedarfsabtauung erkennt den Reif z. B. über steigende Temperaturdifferenz oder den Luftdruckabfall am Verdampfer. So wird nur abgetaut, wenn es nötig ist, das spart Energie."
+    "explanation": "Die Bedarfsabtauung erkennt den Reif z. B. über steigende Temperaturdifferenz oder den Luftdruckabfall am Verdampfer. So wird nur abgetaut, wenn es nötig ist, das spart Energie.",
+    "tip": "Abgetaut wird nur, wenn es nötig ist."
   },
   {
     "id": "s3-26",
@@ -387,7 +412,8 @@
       "Das Ventil arbeitet besonders ruhig",
       "Der Verdampfer wird unterversorgt"
     ],
-    "explanation": "Ein lose sitzender oder unisolierter Fühler nimmt Umgebungswärme an. Das Ventil glaubt an eine hohe Überhitzung und spritzt zu viel ein, es droht Flüssigkeit im Verdichter."
+    "explanation": "Ein lose sitzender oder unisolierter Fühler nimmt Umgebungswärme an. Das Ventil glaubt an eine hohe Überhitzung und spritzt zu viel ein, es droht Flüssigkeit im Verdichter.",
+    "tip": "Der Fühler misst dann eher die Umgebung."
   },
   {
     "id": "s3-27",
@@ -402,7 +428,8 @@
       "Zwei Ölhebebögen direkt hintereinander",
       "Eine Ersatzleitung für Notfälle"
     ],
-    "explanation": "Bei Teillast füllt Öl den Bogen vor der größeren Leitung, das Gas strömt nur durch die kleinere und bleibt schnell genug. Bei Volllast sind beide Leitungen offen."
+    "explanation": "Bei Teillast füllt Öl den Bogen vor der größeren Leitung, das Gas strömt nur durch die kleinere und bleibt schnell genug. Bei Volllast sind beide Leitungen offen.",
+    "tip": "Bei Teillast ist die Gasgeschwindigkeit sonst zu gering."
   },
   {
     "id": "s3-28",
@@ -417,7 +444,8 @@
       "Durch doppelte Netzspannung",
       "Mit einem Polwender"
     ],
-    "explanation": "Im Stern liegt an jeder Wicklung eine kleinere Spannung, der Anlaufstrom sinkt auf etwa ein Drittel. Nach dem Hochlaufen wird auf Dreieck umgeschaltet. Alternativen sind Sanftanlauf oder Teilwicklungsanlauf."
+    "explanation": "Im Stern liegt an jeder Wicklung eine kleinere Spannung, der Anlaufstrom sinkt auf etwa ein Drittel. Nach dem Hochlaufen wird auf Dreieck umgeschaltet. Alternativen sind Sanftanlauf oder Teilwicklungsanlauf.",
+    "tip": "Die Wicklungen werden beim Anlauf zuerst anders verschaltet."
   },
   {
     "id": "s3-29",
@@ -432,7 +460,8 @@
       "Es verträgt sich bestens mit Kupfer",
       "Es gehört zur Sicherheitsgruppe A1"
     ],
-    "explanation": "Ammoniak ist der Gruppe B2L zugeordnet. Es riecht stechend, sodass Lecks schnell auffallen. Wegen der Korrosion werden Stahlrohre statt Kupfer verwendet."
+    "explanation": "Ammoniak ist der Gruppe B2L zugeordnet. Es riecht stechend, sodass Lecks schnell auffallen. Wegen der Korrosion werden Stahlrohre statt Kupfer verwendet.",
+    "tip": "Es gibt gleich mehrere Gefahren und ein Werkstoffproblem."
   },
   {
     "id": "s3-30",
@@ -447,7 +476,8 @@
       "Der Druck ist niedriger als der Sättigungsdruck",
       "Die Unterkühlung ist extrem hoch"
     ],
-    "explanation": "Luft sammelt sich im Verflüssiger und erhöht den Druck zusätzlich zum Dampfdruck des Kältemittels. Nach Temperaturausgleich im Stillstand liegt der gemessene Druck dann über dem Tabellenwert."
+    "explanation": "Luft sammelt sich im Verflüssiger und erhöht den Druck zusätzlich zum Dampfdruck des Kältemittels. Nach Temperaturausgleich im Stillstand liegt der gemessene Druck dann über dem Tabellenwert.",
+    "tip": "Vergleiche den Stillstandsdruck mit der Umgebungstemperatur."
   },
   {
     "id": "s3-31",
@@ -462,7 +492,8 @@
       "Tc − T0 in Kelvin",
       "Tc · T0 in Kelvin"
     ],
-    "explanation": "T0 ist die Verdampfungs-, Tc die Verflüssigungstemperatur in Kelvin. Tc / (Tc − T0) wäre die Leistungszahl einer Wärmepumpe. Je kleiner der Temperaturhub, desto effizienter."
+    "explanation": "T0 ist die Verdampfungs-, Tc die Verflüssigungstemperatur in Kelvin. Tc / (Tc − T0) wäre die Leistungszahl einer Wärmepumpe. Je kleiner der Temperaturhub, desto effizienter.",
+    "tip": "Gerechnet wird mit absoluten Temperaturen."
   },
   {
     "id": "s3-32",
@@ -477,7 +508,8 @@
       "Er filtert Schmutz in der Saugleitung",
       "Er dämpft Geräusche im Verflüssiger"
     ],
-    "explanation": "So gelangt weniger Öl in Verflüssiger und Verdampfer, wo es den Wärmeübergang verschlechtern würde. Besonders wichtig ist das bei Tiefkühlung und langen Rohrleitungen."
+    "explanation": "So gelangt weniger Öl in Verflüssiger und Verdampfer, wo es den Wärmeübergang verschlechtern würde. Besonders wichtig ist das bei Tiefkühlung und langen Rohrleitungen.",
+    "tip": "Er sitzt dort, wo das Öl den Verdichter verlässt."
   },
   {
     "id": "s3-33",
@@ -492,7 +524,8 @@
       "R1234ze",
       "R449A"
     ],
-    "explanation": "CO2 hat einen sehr niedrigen kritischen Punkt (ca. 31 °C). Bei hohen Außentemperaturen arbeitet die Anlage deshalb oberhalb des kritischen Punkts, also transkritisch."
+    "explanation": "CO2 hat einen sehr niedrigen kritischen Punkt (ca. 31 °C). Bei hohen Außentemperaturen arbeitet die Anlage deshalb oberhalb des kritischen Punkts, also transkritisch.",
+    "tip": "Es ist das Bezugsgas für den GWP."
   },
   {
     "id": "s3-34",
@@ -507,7 +540,8 @@
       "Ein zu kalter Kühlraum",
       "Ein volles Schauglas"
     ],
-    "explanation": "Je wärmer das Sauggas und je höher das Druckverhältnis, desto heißer wird das Druckgas. Zu hohe Temperaturen zersetzen das Öl und schädigen Ventile und Motor."
+    "explanation": "Je wärmer das Sauggas und je höher das Druckverhältnis, desto heißer wird das Druckgas. Zu hohe Temperaturen zersetzen das Öl und schädigen Ventile und Motor.",
+    "tip": "Es geht um das Sauggas und das Druckverhältnis."
   },
   {
     "id": "s3-35",
@@ -522,7 +556,8 @@
       "Der Verdichter braucht immer mehr Strom",
       "Die Überhitzung ist immer null"
     ],
-    "explanation": "Eis isoliert und verengt die Luftwege. Der Verdampfer bekommt weniger Wärme, der Saugdruck fällt. Am Ende kühlt die Anlage den Raum kaum noch."
+    "explanation": "Eis isoliert und verengt die Luftwege. Der Verdampfer bekommt weniger Wärme, der Saugdruck fällt. Am Ende kühlt die Anlage den Raum kaum noch.",
+    "tip": "Eis behindert die Luft und die Wärmeübertragung."
   },
   {
     "id": "s3-36",
@@ -537,7 +572,8 @@
       "Der Verdichter steht still",
       "Die Lüfter drehen schneller"
     ],
-    "explanation": "Beim Pendeln öffnet und schließt das Ventil abwechselnd zu stark. Ursachen sind z. B. ein überdimensioniertes Ventil, eine schlechte Fühlerposition oder eine zu kleine eingestellte Überhitzung."
+    "explanation": "Beim Pendeln öffnet und schließt das Ventil abwechselnd zu stark. Ursachen sind z. B. ein überdimensioniertes Ventil, eine schlechte Fühlerposition oder eine zu kleine eingestellte Überhitzung.",
+    "tip": "Werte gehen regelmäßig rauf und runter."
   },
   {
     "id": "s3-37",
@@ -552,7 +588,8 @@
       "Propan",
       "Wasserdampf"
     ],
-    "explanation": "Stickstoff ist trocken, nicht brennbar und reagiert nicht mit Öl. Druckluft enthält Feuchtigkeit und Sauerstoff, Kältemittel darf zum Abdrücken nicht verwendet werden."
+    "explanation": "Stickstoff ist trocken, nicht brennbar und reagiert nicht mit Öl. Druckluft enthält Feuchtigkeit und Sauerstoff, Kältemittel darf zum Abdrücken nicht verwendet werden.",
+    "tip": "Es ist ein trockenes, reaktionsträges Gas."
   },
   {
     "id": "s3-38",
@@ -567,7 +604,8 @@
       "Die Schutzzeit des Verdichters",
       "Die höchste zulässige Temperatur"
     ],
-    "explanation": "Ohne Hysterese würde der Thermostat am Sollwert ständig ein- und ausschalten. Mit z. B. 2 K Schaltdifferenz schaltet er bei 4 °C ein und bei 2 °C wieder aus."
+    "explanation": "Ohne Hysterese würde der Thermostat am Sollwert ständig ein- und ausschalten. Mit z. B. 2 K Schaltdifferenz schaltet er bei 4 °C ein und bei 2 °C wieder aus.",
+    "tip": "Ein- und Ausschaltpunkt liegen nicht auf demselben Wert."
   },
   {
     "id": "s3-39",
@@ -582,7 +620,8 @@
       "Alle 4 Jahre",
       "Gar nicht"
     ],
-    "explanation": "Mit einem Leckageerkennungssystem verlängert sich das Intervall in diesem Bereich auf 24 Monate. Ab 50 t gilt alle 6 Monate (mit System 12 Monate)."
+    "explanation": "Mit einem Leckageerkennungssystem verlängert sich das Intervall in diesem Bereich auf 24 Monate. Ab 50 t gilt alle 6 Monate (mit System 12 Monate).",
+    "tip": "Größere Anlagen werden häufiger geprüft als kleine."
   },
   {
     "id": "s3-40",
@@ -597,7 +636,8 @@
       "Die Lautstärke der Anlage",
       "Die Überhitzung"
     ],
-    "explanation": "Steigt der Druck immer weiter an, deutet das auf ein Leck hin. Steigt er nur bis zu einem bestimmten Wert und bleibt dann stehen, verdampft vermutlich noch Restfeuchte."
+    "explanation": "Steigt der Druck immer weiter an, deutet das auf ein Leck hin. Steigt er nur bis zu einem bestimmten Wert und bleibt dann stehen, verdampft vermutlich noch Restfeuchte.",
+    "tip": "Nach dem Abschalten der Pumpe wird beobachtet."
   },
   {
     "id": "s3-41",
@@ -612,7 +652,8 @@
       "Die Kälteleistung ist davon unabhängig",
       "Nur die Lüfterleistung ändert sich"
     ],
-    "explanation": "Bei tieferer Verdampfung ist das Sauggas weniger dicht. Der Verdichter fördert pro Hub weniger Masse, außerdem steigt das Druckverhältnis. Kälteleistung und Leistungszahl sinken."
+    "explanation": "Bei tieferer Verdampfung ist das Sauggas weniger dicht. Der Verdichter fördert pro Hub weniger Masse, außerdem steigt das Druckverhältnis. Kälteleistung und Leistungszahl sinken.",
+    "tip": "Das Sauggas wird dünner."
   },
   {
     "id": "s3-42",
@@ -627,7 +668,8 @@
       "Es ist eine Not-Aus-Schaltung",
       "Das Öl wird aus dem Verdichter abgepumpt"
     ],
-    "explanation": "Beim Pump-down wird das Kältemittel auf der Hochdruckseite gespeichert. So kann es im Stillstand nicht in den Verdichter wandern und beim Anlauf keinen Flüssigkeitsschlag verursachen."
+    "explanation": "Beim Pump-down wird das Kältemittel auf der Hochdruckseite gespeichert. So kann es im Stillstand nicht in den Verdichter wandern und beim Anlauf keinen Flüssigkeitsschlag verursachen.",
+    "tip": "Vor dem Abschalten wird die Niederdruckseite leergesaugt."
   },
   {
     "id": "s3-43",
@@ -642,7 +684,8 @@
       "Bei etwa −20 °C und 20 bar",
       "Bei etwa 60 °C und 50 bar"
     ],
-    "explanation": "Oberhalb des kritischen Punkts gibt es keine Verflüssigung mehr. −56,6 °C / 5,2 bar ist der Tripelpunkt von CO2. 96,7 °C gilt für Propan, 132 °C für Ammoniak."
+    "explanation": "Oberhalb des kritischen Punkts gibt es keine Verflüssigung mehr. −56,6 °C / 5,2 bar ist der Tripelpunkt von CO2. 96,7 °C gilt für Propan, 132 °C für Ammoniak.",
+    "tip": "Die Temperatur liegt knapp über einer warmen Sommertemperatur."
   },
   {
     "id": "s3-44",
@@ -657,7 +700,8 @@
       "Er misst die Öltemperatur",
       "Er meldet das Ölwechsel-Intervall"
     ],
-    "explanation": "Verdichter mit Ölpumpe brauchen einen Mindest-Öldruck über dem Kurbelgehäusedruck. Baut er sich nach einer Verzögerungszeit nicht auf, schaltet der Schalter zum Schutz der Lager ab."
+    "explanation": "Verdichter mit Ölpumpe brauchen einen Mindest-Öldruck über dem Kurbelgehäusedruck. Baut er sich nach einer Verzögerungszeit nicht auf, schaltet der Schalter zum Schutz der Lager ab.",
+    "tip": "Er überwacht die Schmierung."
   },
   {
     "id": "s3-45",
@@ -672,7 +716,8 @@
       "Außentemperatur minus Innentemperatur",
       "Flüssigkeitstemperatur minus Umgebungstemperatur"
     ],
-    "explanation": "Bei luftgekühlten Verflüssigern liegt dieser Wert typischerweise bei etwa 10 bis 15 K. Ein deutlich höherer Wert weist auf Verschmutzung, Luftmangel oder Überfüllung hin."
+    "explanation": "Bei luftgekühlten Verflüssigern liegt dieser Wert typischerweise bei etwa 10 bis 15 K. Ein deutlich höherer Wert weist auf Verschmutzung, Luftmangel oder Überfüllung hin.",
+    "tip": "Es ist eine Temperaturdifferenz zwischen Kältemittel und Luft."
   },
   {
     "id": "s3-46",
@@ -687,7 +732,8 @@
       "Der Verdichter läuft nicht an",
       "Es hat keine Folgen"
     ],
-    "explanation": "Ein zu großes Ventil reagiert schon bei kleinen Hubänderungen mit großen Mengenänderungen. Es überschwingt und regelt unruhig, besonders im Teillastbetrieb."
+    "explanation": "Ein zu großes Ventil reagiert schon bei kleinen Hubänderungen mit großen Mengenänderungen. Es überschwingt und regelt unruhig, besonders im Teillastbetrieb.",
+    "tip": "Ein großes Ventil reagiert zu stark auf kleine Änderungen."
   },
   {
     "id": "s3-47",
@@ -702,7 +748,8 @@
       "Weil die Manometer falsch anzeigen",
       "Weil Sauerstoff zu feucht ist"
     ],
-    "explanation": "Unter Druck reagiert reiner Sauerstoff heftig mit Öl und Fett. Es kann zur Selbstentzündung und Explosion kommen. Deshalb nur trockenen Stickstoff verwenden."
+    "explanation": "Unter Druck reagiert reiner Sauerstoff heftig mit Öl und Fett. Es kann zur Selbstentzündung und Explosion kommen. Deshalb nur trockenen Stickstoff verwenden.",
+    "tip": "Öl und reiner Sauerstoff sind eine gefährliche Kombination."
   },
   {
     "id": "s3-48",
@@ -717,7 +764,8 @@
       "Sie lösen einen Alarm aus",
       "Sie schalten die Beleuchtung"
     ],
-    "explanation": "Eine Mindestlaufzeit sorgt dafür, dass das Öl zurückkommt. Eine Stillstandszeit lässt Drücke ausgleichen und den Motor abkühlen. Beides verlängert die Lebensdauer des Verdichters."
+    "explanation": "Eine Mindestlaufzeit sorgt dafür, dass das Öl zurückkommt. Eine Stillstandszeit lässt Drücke ausgleichen und den Motor abkühlen. Beides verlängert die Lebensdauer des Verdichters.",
+    "tip": "Sie verhindern zu häufiges Ein- und Ausschalten."
   },
   {
     "id": "s3-49",
@@ -732,7 +780,8 @@
       "6 Monate",
       "Gar nicht"
     ],
-    "explanation": "Betreiber müssen u. a. Kältemittelart, Füllmenge, nachgefüllte und zurückgewonnene Mengen sowie Ergebnisse der Dichtheitsprüfungen dokumentieren und mindestens 5 Jahre aufbewahren."
+    "explanation": "Betreiber müssen u. a. Kältemittelart, Füllmenge, nachgefüllte und zurückgewonnene Mengen sowie Ergebnisse der Dichtheitsprüfungen dokumentieren und mindestens 5 Jahre aufbewahren.",
+    "tip": "Es sind mehrere Jahre."
   },
   {
     "id": "s3-50",
@@ -747,6 +796,7 @@
       "Weil es die Druckprüfung ersetzt",
       "Weil es die Überhitzung misst"
     ],
-    "explanation": "Normale Manometer zeigen im Vakuumbereich nur grob an. Ob wirklich unter 1 mbar erreicht ist, lässt sich nur mit einem Vakuummeter zuverlässig feststellen."
+    "explanation": "Normale Manometer zeigen im Vakuumbereich nur grob an. Ob wirklich unter 1 mbar erreicht ist, lässt sich nur mit einem Vakuummeter zuverlässig feststellen.",
+    "tip": "Die Monteurhilfe ist für diesen Bereich zu ungenau."
   }
 ]
