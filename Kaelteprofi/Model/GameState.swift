@@ -107,13 +107,16 @@ struct StageProgress: Codable, Equatable {
     var examIndex = 0
     var examRecords: [ExamRecord] = []
     var examJokersUsed = 0
+    /// Alle Fragen des laufenden Versuchs mit gemischten Antworten und Auswahl,
+    /// damit man zwischen den Fragen hin- und herspringen kann.
+    var examPresented: [PresentedQuestion] = []
 
     init() {}
 
     enum CodingKeys: String, CodingKey {
         case phase, mainIndex, shameQueue, shameTotal, points, firstTryCorrect, mistakes, current,
              lastWrong, usedWrong, toolsUsed, examPassed, examAttempts, examSet, examIndex,
-             examRecords, examJokersUsed
+             examRecords, examJokersUsed, examPresented
     }
 
     init(from decoder: Decoder) throws {
@@ -135,7 +138,10 @@ struct StageProgress: Codable, Equatable {
         examIndex = c.value(.examIndex, 0)
         examRecords = c.value(.examRecords, [])
         examJokersUsed = c.value(.examJokersUsed, 0)
+        examPresented = c.value(.examPresented, [])
     }
+
+    var examAnsweredCount: Int { examPresented.filter { $0.selected != nil }.count }
 
     var examCorrectCount: Int {
         examRecords.filter { QuestionBank.shared.question($0.questionID)?.correct == $0.selected }.count
@@ -143,7 +149,7 @@ struct StageProgress: Codable, Equatable {
 }
 
 struct GameState: Codable, Equatable {
-    static let currentFormat = 2
+    static let currentFormat = 3
 
     var formatVersion = GameState.currentFormat
     var currentStage = 0
@@ -153,11 +159,12 @@ struct GameState: Codable, Equatable {
     var ownedTools: [String] = []
     var ownedClothes: [String] = []
     var wornClothes: [String] = []
+    var ownedCertificates: [String] = []
 
     init() {}
 
     enum CodingKeys: String, CodingKey {
-        case formatVersion, currentStage, stages, coins, ownedTools, ownedClothes, wornClothes
+        case formatVersion, currentStage, stages, coins, ownedTools, ownedClothes, wornClothes, ownedCertificates
     }
 
     init(from decoder: Decoder) throws {
@@ -169,6 +176,7 @@ struct GameState: Codable, Equatable {
         ownedTools = c.value(.ownedTools, [])
         ownedClothes = c.value(.ownedClothes, [])
         wornClothes = c.value(.wornClothes, [])
+        ownedCertificates = c.value(.ownedCertificates, [])
     }
 
     /// Summe der in allen Stufen verdienten Coins.
@@ -181,22 +189,37 @@ struct GameState: Codable, Equatable {
 
     var isFresh: Bool { self == GameState() }
 
-    /// Bringt Spielstände älterer App-Versionen auf den aktuellen Stand:
-    /// Punkte werden 1:1 zu Coins, abgeschlossene Stufen ohne Prüfung
-    /// müssen die Abschlussprüfung nachholen.
+    /// Bringt Spielstände älterer App-Versionen auf den aktuellen Stand.
     mutating func migrate() {
         guard formatVersion < GameState.currentFormat else { return }
-        coins = max(0, totalEarned)
-        var firstPending: Int?
-        for i in stages.indices where !stages[i].examPassed {
-            if stages[i].phase == .completed || stages[i].phase == .result {
-                stages[i].phase = .examIntro
-                stages[i].current = nil
-                if firstPending == nil { firstPending = i }
+        if formatVersion < 2 {
+            // Punkte werden 1:1 zu Coins, abgeschlossene Stufen ohne Prüfung
+            // müssen die Abschlussprüfung nachholen.
+            coins = max(0, totalEarned)
+            var firstPending: Int?
+            for i in stages.indices where !stages[i].examPassed {
+                if stages[i].phase == .completed || stages[i].phase == .result {
+                    stages[i].phase = .examIntro
+                    stages[i].current = nil
+                    if firstPending == nil { firstPending = i }
+                }
+            }
+            if let first = firstPending {
+                currentStage = min(currentStage, first)
             }
         }
-        if let first = firstPending {
-            currentStage = min(currentStage, first)
+        if formatVersion < 3 {
+            // Kleidung gibt es jetzt je Stufe; bisherige Teile werden zur Azubi-Ausführung.
+            func upgrade(_ ids: [String]) -> [String] {
+                var result: [String] = []
+                for id in ids {
+                    let new = Catalog.clothing(id) != nil ? id : "\(id)-1"
+                    if !result.contains(new) { result.append(new) }
+                }
+                return result
+            }
+            ownedClothes = upgrade(ownedClothes)
+            wornClothes = upgrade(wornClothes)
         }
         formatVersion = GameState.currentFormat
     }

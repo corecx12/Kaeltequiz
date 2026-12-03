@@ -104,7 +104,7 @@ struct HomeView: View {
                     Text("Würth")
                         .font(.headline)
                         .foregroundStyle(Theme.textPrimary)
-                    Text("Werkzeugeimer \(store.state.ownedTools.count)/\(Catalog.tools.count) · Kleiderschrank \(store.state.ownedClothes.count)/\(Catalog.clothes.count)")
+                    Text("Werkzeuge \(Set(store.state.ownedTools).count)/\(Catalog.tools.count) · Kleidung \(store.state.ownedClothes.count)/\(Catalog.clothes.count) · Urkunden \(store.state.ownedCertificates.count)/\(Catalog.certificates.count)")
                         .font(.subheadline)
                         .foregroundStyle(Theme.textSecondary)
                 }
@@ -238,7 +238,7 @@ struct StageRow: View {
             case .examIntro:
                 return progress.examAttempts == 0 ? "Abschlussprüfung bereit" : "Prüfung wiederholen · \(progress.examAttempts) Versuch(e)"
             case .exam:
-                return "Abschlussprüfung · Frage \(progress.examIndex + 1) von \(QuestionBank.examSetSize)"
+                return "Abschlussprüfung · \(progress.examAnsweredCount) von \(QuestionBank.examSetSize) beantwortet"
             case .examReview:
                 return "Prüfungsauswertung"
             case .result, .completed:

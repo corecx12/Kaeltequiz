@@ -37,6 +37,7 @@ private struct QuestionContent: View {
     var onExit: () -> Void
 
     @State private var pendingTool: ToolItem?
+    @State private var confirmSubmit = false
 
     private var isShame: Bool { progress.phase == .shame }
     private var isExam: Bool { progress.phase == .exam }
@@ -113,7 +114,10 @@ private struct QuestionContent: View {
                 }
             }
             .safeAreaInset(edge: .bottom) {
-                if answered {
+                if isExam {
+                    examBar
+                        .transition(.move(edge: .bottom).combined(with: .opacity))
+                } else if answered {
                     nextBar
                         .transition(.move(edge: .bottom).combined(with: .opacity))
                 }
@@ -130,6 +134,15 @@ private struct QuestionContent: View {
                   },
                   secondaryButton: .cancel(Text("Abbrechen")))
         }
+        .confirmationDialog("Prüfung abgeben?", isPresented: $confirmSubmit, titleVisibility: .visible) {
+            Button("Abgeben") {
+                Haptics.tap()
+                withAnimation(.easeInOut(duration: 0.25)) { store.submitExam() }
+            }
+            Button("Weiter prüfen", role: .cancel) { }
+        } message: {
+            Text("Danach kannst du keine Antwort mehr ändern.")
+        }
     }
 
     private var title: String {
@@ -143,7 +156,7 @@ private struct QuestionContent: View {
             let only = tool.effect.eliminate == 1 ? "Streicht 1 falsche Antwort" : "Streicht \(tool.effect.eliminate) falsche Antworten"
             return "\(only) (in der Prüfung wirkt nur das Streichen). Das Werkzeug ist danach verbraucht und muss neu gekauft werden. Noch \(left) von \(GameStore.examMaxJokers) Werkzeugen in dieser Prüfung, höchstens 1 pro Frage."
         }
-        let coins = tool.effect.reveal ? "Diese Frage bringt dann 0 Coins." : "Richtig mit Werkzeug gibt \(GameStore.coinsWithJoker.signedPoints) Coins."
+        let coins = tool.effect.reveal ? "Diese Frage bringt dann 0 Coins." : "Richtig mit Werkzeug gibt \(store.coinsWithJoker.signedPoints) Coins."
         return "\(tool.effect.title). Jedes Werkzeug geht einmal pro Stufe, höchstens 1 Werkzeug pro Frage. \(coins)"
     }
 
@@ -156,7 +169,7 @@ private struct QuestionContent: View {
                     Label("Noch \(progress.shameQueue.count) offen", systemImage: "flame.fill")
                         .foregroundStyle(Theme.shame)
                 } else if isExam {
-                    Text("Prüfungsfrage \(min(progress.examIndex + 1, questionCount)) von \(questionCount)")
+                    Text("Frage \(min(progress.examIndex + 1, questionCount)) von \(questionCount) · \(progress.examAnsweredCount) beantwortet")
                         .foregroundStyle(Theme.exam)
                 } else {
                     Text("Frage \(min(progress.mainIndex + 1, questionCount)) von \(questionCount)")
@@ -168,9 +181,46 @@ private struct QuestionContent: View {
             }
             .font(.subheadline.weight(.semibold))
 
-            ProgressView(value: progressValue)
-                .tint(tint)
-                .scaleEffect(x: 1, y: 1.6, anchor: .center)
+            if isExam {
+                examNumberStrip
+            } else {
+                ProgressView(value: progressValue)
+                    .tint(tint)
+                    .scaleEffect(x: 1, y: 1.6, anchor: .center)
+            }
+        }
+    }
+
+    /// Nummernleiste 1–20: beantwortete Fragen markiert, antippen springt hin.
+    private var examNumberStrip: some View {
+        ScrollViewReader { proxy in
+            ScrollView(.horizontal, showsIndicators: false) {
+                HStack(spacing: 6) {
+                    ForEach(Array(progress.examPresented.enumerated()), id: \.offset) { index, item in
+                        let current = index == progress.examIndex
+                        let done = item.selected != nil
+                        Button {
+                            Haptics.tap()
+                            withAnimation(.easeInOut(duration: 0.2)) { store.goToExamQuestion(index) }
+                        } label: {
+                            Text("\(index + 1)")
+                                .font(.subheadline.weight(.bold).monospacedDigit())
+                                .foregroundStyle(current ? .white : (done ? Theme.exam : Theme.textSecondary))
+                                .frame(width: 34, height: 34)
+                                .background(Circle().fill(current ? Theme.exam : (done ? Theme.examSoft : Theme.card)))
+                                .overlay(Circle().stroke(done || current ? Theme.exam : Theme.border, lineWidth: 1.5))
+                        }
+                        .buttonStyle(PressableStyle())
+                        .id(index)
+                        .accessibilityLabel("Frage \(index + 1)\(done ? ", beantwortet" : ", offen")")
+                    }
+                }
+                .padding(.vertical, 2)
+            }
+            .onAppear { proxy.scrollTo(progress.examIndex, anchor: .center) }
+            .onChange(of: progress.examIndex) { _, newValue in
+                withAnimation { proxy.scrollTo(newValue, anchor: .center) }
+            }
         }
     }
 
@@ -314,7 +364,7 @@ private struct QuestionContent: View {
                                 Image(systemName: tool.symbol)
                                     .font(.title3)
                                     .frame(height: 24)
-                                Text(tool.effect.shortTitle)
+                                Text(isExam ? "\(tool.effect.shortTitle) ×\(store.toolCount(tool))" : tool.effect.shortTitle)
                                     .font(.caption2.weight(.semibold))
                                     .lineLimit(1)
                                     .minimumScaleFactor(0.7)
@@ -358,6 +408,67 @@ private struct QuestionContent: View {
         .padding(18)
         .card(Theme.correctSoft.opacity(0.6))
         .transition(.opacity.combined(with: .move(edge: .bottom)))
+    }
+
+    // MARK: Prüfung: Zurück / Weiter / Abgeben
+
+    private var examBar: some View {
+        let isFirst = progress.examIndex == 0
+        let isLast = progress.examIndex >= questionCount - 1
+        let open = questionCount - progress.examAnsweredCount
+        return VStack(spacing: 8) {
+            if isLast && open > 0 {
+                Text(open == 1 ? "Noch 1 Frage offen – abgeben geht erst, wenn alle beantwortet sind."
+                     : "Noch \(open) Fragen offen – abgeben geht erst, wenn alle beantwortet sind.")
+                    .font(.footnote)
+                    .foregroundStyle(Theme.textSecondary)
+                    .multilineTextAlignment(.center)
+            }
+            HStack(spacing: 12) {
+                Button {
+                    Haptics.tap()
+                    withAnimation(.easeInOut(duration: 0.25)) { store.previousExamQuestion() }
+                } label: {
+                    HStack(spacing: 6) {
+                        Image(systemName: "arrow.left")
+                        Text("Zurück")
+                    }
+                }
+                .buttonStyle(PrimaryButtonStyle(color: Theme.locked))
+                .disabled(isFirst)
+                .opacity(isFirst ? 0.4 : 1)
+
+                if isLast || store.examAllAnswered {
+                    Button {
+                        confirmSubmit = true
+                    } label: {
+                        HStack(spacing: 6) {
+                            Image(systemName: "checkmark.seal.fill")
+                            Text("Abgeben")
+                        }
+                    }
+                    .buttonStyle(PrimaryButtonStyle(color: Theme.correct))
+                    .disabled(!store.examAllAnswered)
+                    .opacity(store.examAllAnswered ? 1 : 0.4)
+                }
+
+                if !isLast {
+                    Button {
+                        Haptics.tap()
+                        withAnimation(.easeInOut(duration: 0.25)) { store.next() }
+                    } label: {
+                        HStack(spacing: 6) {
+                            Text("Weiter")
+                            Image(systemName: "arrow.right")
+                        }
+                    }
+                    .buttonStyle(PrimaryButtonStyle(color: Theme.exam))
+                }
+            }
+        }
+        .padding(.horizontal, 20)
+        .padding(.vertical, 12)
+        .background(.bar)
     }
 
     // MARK: Weiter

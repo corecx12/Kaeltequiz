@@ -5,11 +5,12 @@ import SwiftUI
 /// sofort auf das Gerät geschrieben.
 @MainActor
 final class GameStore: ObservableObject {
-    static let coinsFirstTry = 10
-    static let coinsWithJoker = 5
-    static let coinsRepeat = 5
-    static let coinsWrong = -5
-    static let examBonus = 150
+    // Grundwerte für Azubi; in höheren Stufen mit ×1,5 / ×2 / ×2,5 multipliziert.
+    static let baseFirstTry = 10
+    static let baseWithJoker = 5
+    static let baseRepeat = 5
+    static let baseWrong = -5
+    static let baseExamBonus = 150
     static let examMaxJokers = 2
     static let optionsWrongCount = 3
 
@@ -74,12 +75,26 @@ final class GameStore: ObservableObject {
 
     var isExam: Bool { currentProgress?.phase == .exam }
 
+    // MARK: - Coins je Stufe
+
+    static func scaled(_ base: Int, stage: Int) -> Int {
+        let factors = Catalog.stageFactors
+        let f = factors[min(max(stage, 0), factors.count - 1)]
+        return Int((Double(base) * f).rounded(.toNearestOrAwayFromZero))
+    }
+
+    var coinsFirstTry: Int { Self.scaled(Self.baseFirstTry, stage: stageIndex) }
+    var coinsWithJoker: Int { Self.scaled(Self.baseWithJoker, stage: stageIndex) }
+    var coinsRepeat: Int { Self.scaled(Self.baseRepeat, stage: stageIndex) }
+    var coinsWrong: Int { Self.scaled(Self.baseWrong, stage: stageIndex) }
+    var examBonus: Int { Self.scaled(Self.baseExamBonus, stage: stageIndex) }
+
     /// Coins für eine beantwortete Frage (Stufe bzw. Runde der Schande).
     func coinDelta(for presented: PresentedQuestion, correct: Bool) -> Int {
-        if !correct { return presented.shielded ? 0 : Self.coinsWrong }
+        if !correct { return presented.shielded ? 0 : coinsWrong }
         if presented.revealed { return 0 }
-        if presented.isRepeat { return Self.coinsRepeat }
-        return presented.jokerUsed ? Self.coinsWithJoker : Self.coinsFirstTry
+        if presented.isRepeat { return coinsRepeat }
+        return presented.jokerUsed ? coinsWithJoker : coinsFirstTry
     }
 
     private func addCoins(_ delta: Int, to p: inout StageProgress) {
@@ -93,6 +108,12 @@ final class GameStore: ObservableObject {
     func ensureCurrentQuestion() {
         guard !state.allCompleted else { return }
         var p = state.stages[stageIndex]
+        if p.phase == .exam {
+            prepareExam(&p)
+            state.stages[stageIndex] = p
+            save()
+            return
+        }
         guard p.current == nil else { return }
 
         switch p.phase {
@@ -110,17 +131,7 @@ final class GameStore: ObservableObject {
             } else {
                 p.phase = .examIntro
             }
-        case .exam:
-            let set = bank.examSet(stage: stageIndex, set: p.examSet)
-            if p.examIndex < set.count {
-                let q = set[p.examIndex]
-                let wrong = Array(q.wrong.shuffled().prefix(Self.optionsWrongCount))
-                p.current = PresentedQuestion(questionID: q.id, options: (wrong + [q.correct]).shuffled(),
-                                              isRepeat: false)
-            } else {
-                finishExam(&p)
-            }
-        case .shameIntro, .examIntro, .examReview, .result, .completed:
+        case .shameIntro, .exam, .examIntro, .examReview, .result, .completed:
             break
         }
 
@@ -140,6 +151,7 @@ final class GameStore: ObservableObject {
         if p.phase == .exam {
             cur.selected = option
             p.current = cur
+            syncExam(&p)
             state.stages[stageIndex] = p
             save()
             return nil
@@ -179,6 +191,10 @@ final class GameStore: ObservableObject {
     /// „Weiter“ nach einer beantworteten Frage.
     func next() {
         guard !state.allCompleted else { return }
+        if isExam {
+            goToExamQuestion((currentProgress?.examIndex ?? 0) + 1)
+            return
+        }
         var p = state.stages[stageIndex]
         guard let cur = p.current, let selected = cur.selected,
               let q = bank.question(cur.questionID) else { return }
@@ -198,18 +214,12 @@ final class GameStore: ObservableObject {
                 if !correct { p.shameQueue.append(id) }
             }
             if p.shameQueue.isEmpty { p.phase = .examIntro }
-        case .exam:
-            p.examRecords.append(ExamRecord(questionID: q.id, options: cur.options, selected: selected))
-            p.examIndex += 1
-            if p.examIndex >= bank.examSet(stage: stageIndex, set: p.examSet).count {
-                finishExam(&p)
-            }
-        case .shameIntro, .examIntro, .examReview, .result, .completed:
+        case .shameIntro, .exam, .examIntro, .examReview, .result, .completed:
             break
         }
 
         state.stages[stageIndex] = p
-        if p.phase == .main || p.phase == .shame || p.phase == .exam {
+        if p.phase == .main || p.phase == .shame {
             ensureCurrentQuestion()
         } else {
             save()
@@ -234,6 +244,7 @@ final class GameStore: ObservableObject {
         p.examIndex = 0
         p.examRecords = []
         p.examJokersUsed = 0
+        p.examPresented = []
         p.current = nil
         p.phase = .exam
         state.stages[stageIndex] = p
@@ -269,10 +280,81 @@ final class GameStore: ObservableObject {
         let passed = total > 0 && p.examRecords.count == total && p.examCorrectCount == total
         if passed && !p.examPassed {
             p.examPassed = true
-            addCoins(Self.examBonus, to: &p)
+            addCoins(examBonus, to: &p)
         }
         p.current = nil
+        p.examPresented = []
         p.phase = .examReview
+    }
+
+    // MARK: - Prüfung: Fragen vor- und zurückspringen
+
+    /// Stellt alle Fragen des Versuchs bereit (auch für Spielstände, die mitten
+    /// in einer Prüfung der Vorversion gespeichert wurden).
+    private func prepareExam(_ p: inout StageProgress) {
+        let set = bank.examSet(stage: stageIndex, set: p.examSet)
+        guard !set.isEmpty else {
+            finishExam(&p)
+            return
+        }
+        if p.examPresented.map(\.questionID) != set.map(\.id) {
+            p.examPresented = set.enumerated().map { index, q in
+                if index < p.examRecords.count, p.examRecords[index].questionID == q.id {
+                    let record = p.examRecords[index]
+                    return PresentedQuestion(questionID: q.id, options: record.options,
+                                             selected: record.selected, isRepeat: false)
+                }
+                if let cur = p.current, cur.questionID == q.id { return cur }
+                let wrong = Array(q.wrong.shuffled().prefix(Self.optionsWrongCount))
+                return PresentedQuestion(questionID: q.id, options: (wrong + [q.correct]).shuffled(),
+                                         isRepeat: false)
+            }
+            p.examRecords = []
+        }
+        p.examIndex = min(max(0, p.examIndex), set.count - 1)
+        syncExam(&p)
+        p.current = p.examPresented[p.examIndex]
+    }
+
+    /// Überträgt die angezeigte Frage zurück in die Liste der Prüfungsfragen.
+    private func syncExam(_ p: inout StageProgress) {
+        guard p.phase == .exam, p.examPresented.indices.contains(p.examIndex),
+              let cur = p.current, cur.questionID == p.examPresented[p.examIndex].questionID else { return }
+        p.examPresented[p.examIndex] = cur
+    }
+
+    func goToExamQuestion(_ index: Int) {
+        guard isExam else { return }
+        var p = state.stages[stageIndex]
+        syncExam(&p)
+        guard p.examPresented.indices.contains(index) else { return }
+        p.examIndex = index
+        p.current = p.examPresented[index]
+        state.stages[stageIndex] = p
+        save()
+    }
+
+    func previousExamQuestion() {
+        goToExamQuestion((currentProgress?.examIndex ?? 0) - 1)
+    }
+
+    var examAllAnswered: Bool {
+        guard let p = currentProgress, p.phase == .exam, !p.examPresented.isEmpty else { return false }
+        return p.examPresented.allSatisfy { $0.selected != nil }
+    }
+
+    /// Gibt die Prüfung ab – nur möglich, wenn alle Fragen beantwortet sind.
+    func submitExam() {
+        guard isExam else { return }
+        var p = state.stages[stageIndex]
+        syncExam(&p)
+        guard !p.examPresented.isEmpty, p.examPresented.allSatisfy({ $0.selected != nil }) else { return }
+        p.examRecords = p.examPresented.map {
+            ExamRecord(questionID: $0.questionID, options: $0.options, selected: $0.selected ?? "")
+        }
+        finishExam(&p)
+        state.stages[stageIndex] = p
+        save()
     }
 
     // MARK: - Werkzeuge als Joker
@@ -330,11 +412,12 @@ final class GameStore: ObservableObject {
 
         if p.phase == .exam {
             p.examJokersUsed += 1
-            state.ownedTools.removeAll { $0 == tool.id }
+            if let i = state.ownedTools.firstIndex(of: tool.id) { state.ownedTools.remove(at: i) }
         } else {
             p.toolsUsed.append(tool.id)
         }
         p.current = cur
+        syncExam(&p)
         state.stages[stageIndex] = p
         save()
     }
@@ -343,9 +426,13 @@ final class GameStore: ObservableObject {
 
     func canAfford(_ price: Int) -> Bool { state.coins >= price }
 
+    /// Anzahl gekaufter bzw. geschenkter Exemplare eines Werkzeugs.
+    func toolCount(_ tool: ToolItem) -> Int { state.ownedTools.filter { $0 == tool.id }.count }
+
+    /// Werkzeuge kann man mehrfach besitzen; in der Prüfung wird je Einsatz eins verbraucht.
     @discardableResult
     func buyTool(_ tool: ToolItem) -> Bool {
-        guard !state.ownedTools.contains(tool.id), state.coins >= tool.price else { return false }
+        guard state.coins >= tool.price else { return false }
         state.coins -= tool.price
         state.ownedTools.append(tool.id)
         save()
@@ -354,7 +441,7 @@ final class GameStore: ObservableObject {
 
     @discardableResult
     func buyClothing(_ item: ClothingItem) -> Bool {
-        guard !state.ownedClothes.contains(item.id), state.coins >= item.price else { return false }
+        guard !state.ownedClothes.contains(item.id), isUnlocked(item), state.coins >= item.price else { return false }
         state.coins -= item.price
         state.ownedClothes.append(item.id)
         wear(item)
@@ -362,6 +449,32 @@ final class GameStore: ObservableObject {
     }
 
     func isWorn(_ item: ClothingItem) -> Bool { state.wornClothes.contains(item.id) }
+
+    /// Kleidung einer Stufe ist ab Erreichen dieser Stufe kaufbar.
+    func isUnlocked(_ item: ClothingItem) -> Bool {
+        state.allCompleted || item.stage <= state.currentStage
+    }
+
+    // MARK: - Urkunden
+
+    func isUnlocked(_ certificate: CertificateItem) -> Bool {
+        state.stages.indices.contains(certificate.stage) && state.stages[certificate.stage].examPassed
+    }
+
+    func owns(_ certificate: CertificateItem) -> Bool { state.ownedCertificates.contains(certificate.id) }
+
+    /// Kauft eine Urkunde und schenkt 3 zufällige Werkzeuge (ohne Lecksucher).
+    /// Gibt die geschenkten Werkzeuge zurück oder nil, wenn der Kauf nicht möglich war.
+    func buyCertificate(_ certificate: CertificateItem) -> [ToolItem]? {
+        guard isUnlocked(certificate), !owns(certificate), state.coins >= certificate.price else { return nil }
+        state.coins -= certificate.price
+        state.ownedCertificates.append(certificate.id)
+        let pool = Catalog.giftableTools
+        let gifts = (0..<Catalog.certificateGiftCount).compactMap { _ in pool.randomElement() }
+        state.ownedTools.append(contentsOf: gifts.map(\.id))
+        save()
+        return gifts
+    }
 
     func toggleWear(_ item: ClothingItem) {
         guard state.ownedClothes.contains(item.id) else { return }
@@ -474,6 +587,7 @@ final class GameStore: ObservableObject {
         imported.ownedTools.removeAll { Catalog.tool($0) == nil }
         imported.ownedClothes.removeAll { Catalog.clothing($0) == nil }
         imported.wornClothes.removeAll { !imported.ownedClothes.contains($0) }
+        imported.ownedCertificates.removeAll { Catalog.certificate($0) == nil }
         state = imported
         save()
     }

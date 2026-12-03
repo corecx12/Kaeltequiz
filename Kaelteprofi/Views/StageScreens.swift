@@ -93,7 +93,7 @@ struct ShameIntroView: View {
                 ruleRow("arrow.triangle.2.circlepath", "Die richtige Antwort bleibt gleich, die falschen Antworten werden ausgetauscht.", Theme.shame)
                 ruleRow("checkmark.seal.fill", "Erst wenn alle Fragen sitzen, geht es zur Abschlussprüfung.", Theme.shame)
                 ruleRow("wrench.and.screwdriver", "In der Runde der Schande gibt es keine Werkzeuge.", Theme.shame)
-                ruleRow("c.circle.fill", "Richtig: \(GameStore.coinsRepeat.signedPoints) Coins · Falsch: \(GameStore.coinsWrong.signedPoints) Coins", Theme.shame)
+                ruleRow("c.circle.fill", "Richtig: \(store.coinsRepeat.signedPoints) Coins · Falsch: \(store.coinsWrong.signedPoints) Coins", Theme.shame)
             }
             .padding(18)
             .card()
@@ -136,10 +136,11 @@ struct ExamIntroView: View {
             VStack(alignment: .leading, spacing: 14) {
                 ruleRow("list.number", "\(QuestionBank.examSetSize) Fragen aus dieser Stufe, etwas schwerer als bisher.", Theme.exam)
                 ruleRow("checkmark.seal.fill", "Bestanden ist die Prüfung nur, wenn alle \(QuestionBank.examSetSize) Antworten richtig sind.", Theme.exam)
+                ruleRow("arrow.left.arrow.right", "Du kannst zwischen den Fragen vor- und zurückspringen und Antworten ändern. Abgeben geht, wenn alle beantwortet sind.", Theme.exam)
                 ruleRow("eye.slash", "Ob du richtig liegst, siehst du erst in der Auswertung am Ende – mit Erklärungen.", Theme.exam)
                 ruleRow("arrow.triangle.2.circlepath", "Nicht bestanden? Jeder neue Versuch bringt komplett andere Fragen.", Theme.exam)
                 ruleRow("wrench.and.screwdriver", "Höchstens \(GameStore.examMaxJokers) Werkzeuge (nur Streich-Werkzeuge). Eingesetzte Werkzeuge sind danach verbraucht.", Theme.exam)
-                ruleRow("c.circle.fill", "Bestanden: \(GameStore.examBonus.signedPoints) Coins Bonus. Für einzelne Fragen gibt es keine Coins.", Theme.exam)
+                ruleRow("c.circle.fill", "Bestanden: \(store.examBonus.signedPoints) Coins Bonus. Für einzelne Fragen gibt es keine Coins.", Theme.exam)
             }
             .padding(18)
             .card()
@@ -152,7 +153,10 @@ struct ExamIntroView: View {
 
             Text(usableTools.isEmpty
                  ? "Du hast keine Streich-Werkzeuge dabei. Bei Würth kannst du welche kaufen."
-                 : "Dabei: " + usableTools.map(\.name).joined(separator: ", "))
+                 : "Dabei: " + usableTools.map { tool in
+                     let count = store.toolCount(tool)
+                     return count > 1 ? "\(tool.name) ×\(count)" : tool.name
+                 }.joined(separator: ", "))
                 .font(.subheadline)
                 .foregroundStyle(Theme.textSecondary)
                 .multilineTextAlignment(.center)
@@ -191,7 +195,7 @@ struct ExamReviewView: View {
                     .font(.title3.weight(.semibold))
                     .foregroundStyle(Theme.textPrimary)
                 if passed {
-                    CoinLabel(amount: GameStore.examBonus, font: .headline, signed: true)
+                    CoinLabel(amount: store.examBonus, font: .headline, signed: true)
                         .foregroundStyle(Theme.textPrimary)
                 } else {
                     Text("Alle Antworten müssen stimmen. Schau dir die Erklärungen an – der nächste Versuch bringt neue Fragen.")

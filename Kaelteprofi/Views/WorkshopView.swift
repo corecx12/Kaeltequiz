@@ -8,7 +8,7 @@ struct WorkshopView: View {
     @State private var sheet: Sheet?
 
     enum Sheet: String, Identifiable {
-        case clothes, tools
+        case clothes, tools, certificates
         var id: String { rawValue }
     }
 
@@ -23,6 +23,7 @@ struct WorkshopView: View {
                 let wide = geo.size.width > geo.size.height
                 VStack(spacing: 16) {
                     header
+                    certificateWall
                     Spacer(minLength: 0)
                     HStack(alignment: .bottom, spacing: wide ? 40 : 14) {
                         Button { sheet = .clothes } label: {
@@ -45,7 +46,7 @@ struct WorkshopView: View {
 
                         Button { sheet = .tools } label: {
                             VStack(spacing: 8) {
-                                BucketView(tools: ownedTools)
+                                BucketView(tools: ownedTools, total: store.state.ownedTools.count)
                                     .frame(width: wide ? 120 : 92, height: wide ? 150 : 120)
                                 Text("Werkzeugeimer")
                                     .font(.subheadline.weight(.semibold))
@@ -69,6 +70,7 @@ struct WorkshopView: View {
             switch which {
             case .clothes: ClothingShopView().environmentObject(store)
             case .tools: ToolShopView().environmentObject(store)
+            case .certificates: CertificateShopView().environmentObject(store)
             }
         }
     }
@@ -104,6 +106,28 @@ struct WorkshopView: View {
         }
     }
 
+    /// Urkunden hängen eingerahmt an der Wand; Tippen öffnet die Urkunden.
+    private var certificateWall: some View {
+        Button { sheet = .certificates } label: {
+            VStack(spacing: 6) {
+                HStack(spacing: 10) {
+                    ForEach(Catalog.certificates) { certificate in
+                        CertificateFrame(certificate: certificate, owned: store.owns(certificate))
+                            .frame(width: 58, height: 46)
+                    }
+                }
+                Text("Urkunden")
+                    .font(.caption.weight(.semibold))
+                    .foregroundStyle(Theme.textSecondary)
+            }
+            .padding(.vertical, 10)
+            .padding(.horizontal, 14)
+            .background(RoundedRectangle(cornerRadius: 14, style: .continuous).fill(Theme.cardRaised))
+        }
+        .buttonStyle(PressableStyle())
+        .accessibilityLabel("Urkunden: \(store.state.ownedCertificates.count) von \(Catalog.certificates.count)")
+    }
+
     /// Gekaufte Werkzeuge stehen neben dem Männchen.
     private var toolsAtFeet: some View {
         let columns = [GridItem(.adaptive(minimum: 26), spacing: 4)]
@@ -118,6 +142,43 @@ struct WorkshopView: View {
         }
         .frame(width: 140)
         .frame(minHeight: 26)
+    }
+}
+
+/// Eingerahmte Urkunde an der Wand (leer, solange nicht gekauft).
+struct CertificateFrame: View {
+    var certificate: CertificateItem
+    var owned: Bool
+
+    private static let gold = Color(red: 0.80, green: 0.62, blue: 0.24)
+
+    var body: some View {
+        ZStack {
+            RoundedRectangle(cornerRadius: 4, style: .continuous)
+                .fill(owned ? Self.gold : Color.clear)
+            RoundedRectangle(cornerRadius: 2, style: .continuous)
+                .fill(owned ? Color(red: 0.99, green: 0.97, blue: 0.90) : Color.clear)
+                .padding(4)
+            if owned {
+                VStack(spacing: 2) {
+                    Image(systemName: "rosette")
+                        .font(.system(size: 12, weight: .bold))
+                        .foregroundStyle(Self.gold)
+                    Text(certificate.name)
+                        .font(.system(size: 6, weight: .bold))
+                        .foregroundStyle(Color(red: 0.25, green: 0.2, blue: 0.1))
+                        .lineLimit(1)
+                        .minimumScaleFactor(0.5)
+                        .padding(.horizontal, 5)
+                }
+            } else {
+                RoundedRectangle(cornerRadius: 4, style: .continuous)
+                    .stroke(Theme.locked, style: StrokeStyle(lineWidth: 1.5, dash: [4, 3]))
+                Image(systemName: "plus")
+                    .font(.caption.weight(.bold))
+                    .foregroundStyle(Theme.locked)
+            }
+        }
     }
 }
 
@@ -152,6 +213,7 @@ private struct WardrobeShape: View {
 /// Werkzeugeimer, aus dem die gekauften Werkzeuge herausschauen.
 private struct BucketView: View {
     var tools: [ToolItem]
+    var total: Int
 
     var body: some View {
         GeometryReader { geo in
@@ -180,7 +242,7 @@ private struct BucketView: View {
                 }
                 .stroke(Color(white: 0.35), lineWidth: 3)
 
-                Text("\(tools.count)")
+                Text("\(total)")
                     .font(.headline.monospacedDigit())
                     .foregroundStyle(.white)
                     .offset(y: h * 0.6)
@@ -207,13 +269,14 @@ private struct ShopRow<Trailing: View>: View {
     var symbol: String
     var title: String
     var subtitle: String
+    var tint: Color = Theme.accent
     @ViewBuilder var trailing: Trailing
 
     var body: some View {
         HStack(spacing: 14) {
             Image(systemName: symbol)
                 .font(.title3)
-                .foregroundStyle(Theme.accent)
+                .foregroundStyle(tint)
                 .frame(width: 44, height: 44)
                 .background(RoundedRectangle(cornerRadius: 12, style: .continuous).fill(Theme.accentSoft))
             VStack(alignment: .leading, spacing: 3) {
@@ -250,10 +313,38 @@ private struct BuyButton: View {
     }
 }
 
+private struct LockedBadge: View {
+    var text: String
+
+    var body: some View {
+        Label(text, systemImage: "lock.fill")
+            .font(.caption.weight(.semibold))
+            .foregroundStyle(Theme.locked)
+            .lineLimit(1)
+            .fixedSize()
+    }
+}
+
+/// Farbmuster der Ausführung einer Stufe für die Kategorie-Überschrift.
+private struct StyleSwatch: View {
+    var stage: Int
+
+    var body: some View {
+        let style = OutfitStyle.forStage(stage)
+        HStack(spacing: 3) {
+            Circle().fill(style.main).frame(width: 10, height: 10)
+            Circle().fill(style.accent).frame(width: 10, height: 10)
+        }
+        .overlay(Capsule().stroke(Theme.border, lineWidth: 0.5).padding(-2))
+    }
+}
+
 struct ClothingShopView: View {
     @EnvironmentObject private var store: GameStore
     @Environment(\.dismiss) private var dismiss
     @State private var pending: ClothingItem?
+
+    private static let styleNames = ["grün mit Streifen", "grau und hellblau", "dunkelblau mit Reflektoren", "schwarz und gold"]
 
     var body: some View {
         NavigationStack {
@@ -266,28 +357,27 @@ struct ClothingShopView: View {
                         Spacer()
                     }
                     .listRowBackground(Color.clear)
-                }
-                Section {
-                    ForEach(Catalog.clothes) { item in
-                        let owned = store.state.ownedClothes.contains(item.id)
-                        ShopRow(symbol: item.symbol, title: item.name,
-                                subtitle: owned ? (store.isWorn(item) ? "Angezogen" : "Im Schrank") : "Arbeitskleidung") {
-                            if owned {
-                                Button(store.isWorn(item) ? "Ausziehen" : "Anziehen") {
-                                    Haptics.tap()
-                                    withAnimation { store.toggleWear(item) }
-                                }
-                                .buttonStyle(.borderless)
-                                .font(.subheadline.weight(.semibold))
-                            } else {
-                                BuyButton(price: item.price, affordable: store.canAfford(item.price)) {
-                                    pending = item
-                                }
-                            }
-                        }
-                    }
                 } footer: {
-                    Text("Gekaufte Kleidung kannst du jederzeit an- und ausziehen. Pro Körperstelle passt ein Teil, z. B. Helm oder Cap.")
+                    Text("Teile aller Stufen lassen sich frei kombinieren. Pro Körperstelle passt ein Teil, z. B. Helm oder Cap, T-Shirt oder Polo, eine Jacke. Warnweste und Stirnlampe kommen dazu.")
+                }
+
+                ForEach(0..<Stages.count, id: \.self) { stage in
+                    let title = Stages.all[stage].title
+                    let unlocked = store.state.allCompleted || stage <= store.state.currentStage
+                    Section {
+                        ForEach(Catalog.clothes.filter { $0.stage == stage }) { item in
+                            row(item, unlocked: unlocked, stageTitle: title)
+                        }
+                    } header: {
+                        HStack(spacing: 8) {
+                            StyleSwatch(stage: stage)
+                            Text(title)
+                            Spacer()
+                            if !unlocked { LockedBadge(text: "ab \(title)") }
+                        }
+                    } footer: {
+                        Text("Ausführung: \(Self.styleNames[min(stage, Self.styleNames.count - 1)])")
+                    }
                 }
             }
             .navigationTitle("Kleiderschrank")
@@ -301,7 +391,7 @@ struct ClothingShopView: View {
                 }
             }
             .alert(item: $pending) { item in
-                Alert(title: Text("\(item.name) kaufen?"),
+                Alert(title: Text("\(item.name) (\(Stages.all[item.stage].title)) kaufen?"),
                       message: Text("Für \(item.price) Coins. Zurückgeben ist nicht möglich."),
                       primaryButton: .default(Text("Kaufen")) {
                           if store.buyClothing(item) { Haptics.result(correct: true) }
@@ -309,6 +399,37 @@ struct ClothingShopView: View {
                       secondaryButton: .cancel(Text("Abbrechen")))
             }
         }
+    }
+
+    @ViewBuilder
+    private func row(_ item: ClothingItem, unlocked: Bool, stageTitle: String) -> some View {
+        let owned = store.state.ownedClothes.contains(item.id)
+        let style = OutfitStyle.forStage(item.stage)
+        ShopRow(symbol: item.symbol, title: item.name,
+                subtitle: owned ? (store.isWorn(item) ? "Angezogen" : "Im Schrank") : "Arbeitskleidung \(stageTitle)",
+                tint: item.slot == .vest ? style.vest : (item.slot == .head && item.kind == "helm" ? style.helmet : style.main)) {
+            if owned {
+                Button(store.isWorn(item) ? "Ausziehen" : "Anziehen") {
+                    Haptics.tap()
+                    withAnimation { store.toggleWear(item) }
+                }
+                .buttonStyle(.borderless)
+                .font(.subheadline.weight(.semibold))
+                .lineLimit(1)
+                .fixedSize()
+            } else if unlocked {
+                BuyButton(price: item.price, affordable: store.canAfford(item.price)) {
+                    pending = item
+                }
+            } else {
+                HStack(spacing: 6) {
+                    Image(systemName: "lock.fill")
+                    CoinLabel(amount: item.price, font: .subheadline.weight(.semibold))
+                }
+                .foregroundStyle(Theme.locked)
+            }
+        }
+        .opacity(unlocked || owned ? 1 : 0.6)
     }
 }
 
@@ -322,24 +443,25 @@ struct ToolShopView: View {
             List {
                 Section {
                     ForEach(Catalog.tools) { tool in
-                        let owned = store.state.ownedTools.contains(tool.id)
+                        let count = store.toolCount(tool)
                         ShopRow(symbol: tool.symbol, title: tool.name,
                                 subtitle: tool.effect.title + (tool.effect.usableInExam ? " · in der Prüfung: nur Streichen" : "")) {
-                            if owned {
-                                Label("Im Eimer", systemImage: "checkmark.circle.fill")
-                                    .labelStyle(.iconOnly)
-                                    .font(.title3)
-                                    .foregroundStyle(Theme.correct)
-                                    .accessibilityLabel("Im Werkzeugeimer")
-                            } else {
+                            VStack(alignment: .trailing, spacing: 4) {
                                 BuyButton(price: tool.price, affordable: store.canAfford(tool.price)) {
                                     pending = tool
+                                }
+                                if count > 0 {
+                                    Text("Im Eimer: ×\(count)")
+                                        .font(.caption.weight(.semibold))
+                                        .foregroundStyle(Theme.correct)
+                                        .lineLimit(1)
+                                        .fixedSize()
                                 }
                             }
                         }
                     }
                 } footer: {
-                    Text("Je teurer, desto stärker. In den Stufen kannst du jedes Werkzeug einmal pro Stufe einsetzen, höchstens 1 Werkzeug pro Frage. Richtig mit Werkzeug gibt \(GameStore.coinsWithJoker.signedPoints) Coins, mit gezeigter Lösung 0 Coins. In der Runde der Schande gibt es keine Werkzeuge. In der Abschlussprüfung darfst du höchstens \(GameStore.examMaxJokers) Streich-Werkzeuge einsetzen (nicht den Lecksucher) – dort wirkt nur das Streichen, danach sind sie verbraucht und müssen neu gekauft werden.")
+                    Text("Je teurer, desto stärker. Werkzeuge kannst du mehrfach kaufen. In den Stufen geht jede Werkzeugsorte einmal pro Stufe (ohne Verbrauch), höchstens 1 Werkzeug pro Frage. Richtig mit Werkzeug gibt \(store.coinsWithJoker.signedPoints) Coins, mit gezeigter Lösung 0 Coins. In der Runde der Schande gibt es keine Werkzeuge. In der Abschlussprüfung darfst du höchstens \(GameStore.examMaxJokers) Streich-Werkzeuge einsetzen (nicht den Lecksucher) – dort wirkt nur das Streichen, und je Einsatz wird ein Stück verbraucht.")
                 }
             }
             .navigationTitle("Werkzeugeimer")
@@ -360,6 +482,96 @@ struct ToolShopView: View {
                       },
                       secondaryButton: .cancel(Text("Abbrechen")))
             }
+        }
+    }
+}
+
+/// Ergebnis eines Urkundenkaufs: die geschenkten Werkzeuge.
+private struct GiftResult: Identifiable {
+    let id = UUID()
+    let certificate: CertificateItem
+    let tools: [ToolItem]
+}
+
+struct CertificateShopView: View {
+    @EnvironmentObject private var store: GameStore
+    @Environment(\.dismiss) private var dismiss
+    @State private var pending: CertificateItem?
+    @State private var gift: GiftResult?
+
+    var body: some View {
+        NavigationStack {
+            List {
+                Section {
+                    HStack(spacing: 10) {
+                        Spacer()
+                        ForEach(Catalog.certificates) { certificate in
+                            CertificateFrame(certificate: certificate, owned: store.owns(certificate))
+                                .frame(width: 64, height: 50)
+                        }
+                        Spacer()
+                    }
+                    .padding(.vertical, 8)
+                    .listRowBackground(Color.clear)
+                }
+                Section {
+                    ForEach(Catalog.certificates) { certificate in
+                        let examTitle = Stages.all[certificate.stage].examTitle
+                        ShopRow(symbol: "rosette", title: certificate.name,
+                                subtitle: store.owns(certificate)
+                                    ? "Hängt bei Würth an der Wand"
+                                    : "Nach bestandener \(examTitle) · schenkt \(Catalog.certificateGiftCount) zufällige Werkzeuge",
+                                tint: Color(red: 0.80, green: 0.62, blue: 0.24)) {
+                            if store.owns(certificate) {
+                                Image(systemName: "checkmark.circle.fill")
+                                    .font(.title3)
+                                    .foregroundStyle(Theme.correct)
+                                    .accessibilityLabel("Gekauft")
+                            } else if store.isUnlocked(certificate) {
+                                BuyButton(price: certificate.price, affordable: store.canAfford(certificate.price)) {
+                                    pending = certificate
+                                }
+                            } else {
+                                HStack(spacing: 6) {
+                                    Image(systemName: "lock.fill")
+                                    CoinLabel(amount: certificate.price, font: .subheadline.weight(.semibold))
+                                }
+                                .foregroundStyle(Theme.locked)
+                            }
+                        }
+                    }
+                } footer: {
+                    Text("Jede Urkunde gibt es einmal. Sie wird eingerahmt bei Würth aufgehängt und schenkt dir \(Catalog.certificateGiftCount) zufällige Werkzeuge (nicht den elektronischen Lecksucher), auch solche, die du schon hast.")
+                }
+            }
+            .navigationTitle("Urkunden")
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar {
+                ToolbarItem(placement: .topBarLeading) {
+                    CoinLabel(amount: store.state.coins, font: .subheadline.weight(.semibold))
+                }
+                ToolbarItem(placement: .topBarTrailing) {
+                    Button("Fertig") { dismiss() }
+                }
+            }
+            .alert(item: $pending) { certificate in
+                Alert(title: Text("\(certificate.name) kaufen?"),
+                      message: Text("Für \(certificate.price) Coins. Du bekommst \(Catalog.certificateGiftCount) zufällige Werkzeuge geschenkt. Zurückgeben ist nicht möglich."),
+                      primaryButton: .default(Text("Kaufen")) {
+                          if let tools = store.buyCertificate(certificate) {
+                              Haptics.result(correct: true)
+                              DispatchQueue.main.asyncAfter(deadline: .now() + 0.4) {
+                                  gift = GiftResult(certificate: certificate, tools: tools)
+                              }
+                          }
+                      },
+                      secondaryButton: .cancel(Text("Abbrechen")))
+            }
+        }
+        .alert(item: $gift) { result in
+            Alert(title: Text("\(result.certificate.name) erhalten!"),
+                  message: Text("Geschenkt: " + result.tools.map(\.name).joined(separator: ", ")),
+                  dismissButton: .default(Text("Super")))
         }
     }
 }
