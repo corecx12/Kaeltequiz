@@ -98,7 +98,8 @@ struct HomeView: View {
             showWorkshop = true
         } label: {
             HStack(spacing: 14) {
-                FigureView(worn: store.state.wornClothes)
+                FigureView(worn: store.state.wornClothes,
+                           heldTool: Catalog.tools.last { store.state.ownedTools.contains($0.id) }?.symbol)
                     .frame(width: 46, height: 78)
                 VStack(alignment: .leading, spacing: 3) {
                     Text("Würth")

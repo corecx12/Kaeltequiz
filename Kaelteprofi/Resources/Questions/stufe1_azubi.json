@@ -514,18 +514,18 @@
   {
     "id": "s1-33",
     "category": "Kältemittel & Umwelt",
-    "question": "Welcher Stoff verbirgt sich hinter dem Kältemittel R717?",
-    "correct": "Ammoniak (NH3)",
+    "question": "Warum stellt man eine Kältemittelflasche ohne Steigrohr auf den Kopf, wenn flüssig gefüllt werden soll?",
+    "correct": "Weil die Flüssigkeit unten ist und so am Ventil ansteht",
     "wrong": [
-      "Kohlendioxid (CO2)",
-      "Propan (C3H8)",
-      "Wasser (H2O)",
-      "Isobutan (C4H10)",
-      "Stickstoff (N2)",
-      "Methan (CH4)"
+      "Damit der Druck in der Flasche steigt",
+      "Damit das Öl in der Flasche bleibt",
+      "Weil das Ventil sonst nicht öffnet",
+      "Damit die Flasche schneller abkühlt",
+      "Weil die Waage sonst falsch anzeigt",
+      "Damit kein Stickstoff mit eingefüllt wird"
     ],
-    "explanation": "R717 ist Ammoniak. Die 7 am Anfang steht für anorganische Kältemittel, die 17 für die Molmasse (ca. 17 g/mol). Wasser wäre R718, CO2 ist R744.",
-    "tip": "Es riecht stechend und wird seit über 100 Jahren als Kältemittel genutzt."
+    "explanation": "In der Flasche liegt die Flüssigkeit unten, darüber der Dampf. Steht die Flasche aufrecht und hat kein Steigrohr, kommt am Ventil nur Dampf heraus. Auf dem Kopf steht die Flüssigkeit am Ventil an. Flaschen mit Steigrohr bleiben dagegen aufrecht stehen.",
+    "tip": "Denk daran, wo in der Flasche Flüssigkeit und wo Dampf ist."
   },
   {
     "id": "s1-34",

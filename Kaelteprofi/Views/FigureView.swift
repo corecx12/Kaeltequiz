@@ -53,21 +53,43 @@ struct OutfitStyle {
 
 /// Das Männchen bei Würth. Startet in Unterhose, gekaufte Kleidung wird
 /// in der Ausführung ihrer Stufe darübergezeichnet. Raster 200 × 380.
+/// Beim Tanzen schwingen Arme und Beine; die Zeichenfläche reicht dafür
+/// über den Rahmen hinaus, damit erhobene Arme nicht abgeschnitten werden.
 struct FigureView: View {
     var worn: [String]
+    /// SF-Symbol des Werkzeugs in der rechten Hand.
+    var heldTool: String? = nil
+    /// Sekunden seit Tanzbeginn, nil = steht still.
+    var danceTime: Double? = nil
+    /// Stärke der Tanzbewegung (0–1), für sanftes Ein- und Ausblenden.
+    var danceAmount: Double = 1
+
+    static let dancePeriod = 0.8
 
     private static let skin = Color(red: 0.96, green: 0.80, blue: 0.67)
     private static let skinShade = Color(red: 0.89, green: 0.70, blue: 0.57)
     private static let hair = Color(red: 0.92, green: 0.77, blue: 0.38)
     private static let ink = Color(red: 0.15, green: 0.17, blue: 0.21)
+    private static let toolColor = Color(red: 0.85, green: 0.12, blue: 0.12)
+
+    /// Zusätzlicher Zeichenrand im Raster (links/rechts bzw. oben/unten).
+    private static let marginX: CGFloat = 110
+    private static let marginY: CGFloat = 40
 
     var body: some View {
-        Canvas { ctx, size in
-            let scale = min(size.width / 200, size.height / 380)
-            ctx.translateBy(x: (size.width - 200 * scale) / 2, y: (size.height - 380 * scale) / 2)
-            ctx.scaleBy(x: scale, y: scale)
-            draw(&ctx)
+        GeometryReader { geo in
+            let scale = min(geo.size.width / 200, geo.size.height / 380)
+            Canvas { ctx, size in
+                ctx.translateBy(x: size.width / 2 - 100 * scale, y: size.height / 2 - 190 * scale)
+                ctx.scaleBy(x: scale, y: scale)
+                draw(&ctx)
+            }
+            .frame(width: geo.size.width + 2 * Self.marginX * scale,
+                   height: geo.size.height + 2 * Self.marginY * scale)
+            .position(x: geo.size.width / 2, y: geo.size.height / 2)
+            .allowsHitTesting(false)
         }
+        .accessibilityElement()
         .accessibilityLabel(accessibilityText)
     }
 
@@ -106,7 +128,80 @@ struct FigureView: View {
         return p
     }
 
+    // MARK: Tanzen
+
+    private struct Pose {
+        var leftArm = 0.0, rightArm = 0.0, leftLeg = 0.0, rightLeg = 0.0
+        var bounce = 0.0, tilt = 0.0
+    }
+
+    private var pose: Pose {
+        guard let t = danceTime else { return Pose() }
+        let a = max(0, min(1, danceAmount))
+        let phi = 2 * Double.pi * t / Self.dancePeriod
+        let s = sin(phi)
+        return Pose(leftArm: a * (1.2 + 1.0 * s),
+                    rightArm: -a * (1.2 - 1.0 * s),
+                    leftLeg: a * 0.22 * max(0, s),
+                    rightLeg: -a * 0.22 * max(0, -s),
+                    bounce: -a * 7 * abs(s),
+                    tilt: a * 0.06 * s)
+    }
+
+    /// Dreht den Kontext um einen Punkt.
+    private func rotated(_ ctx: GraphicsContext, around p: CGPoint, by angle: Double) -> GraphicsContext {
+        var c = ctx
+        c.translateBy(x: p.x, y: p.y)
+        c.rotate(by: .radians(angle))
+        c.translateBy(x: -p.x, y: -p.y)
+        return c
+    }
+
+    /// Zeichnet das Männchen in Teilen: Beine, Rumpf mit Kopf und Arme
+    /// werden jeweils ausgeschnitten und um Hüfte bzw. Schulter gedreht.
     private func draw(_ ctx: inout GraphicsContext) {
+        let p = pose
+        var base = ctx
+        base.translateBy(x: 0, y: p.bounce)
+        base = rotated(base, around: CGPoint(x: 100, y: 366), by: p.tilt)
+
+        // Beine zuerst, der Rumpf überdeckt die Hüfte.
+        for (clip, pivot, angle) in [
+            (CGRect(x: -100, y: 226, width: 200, height: 260), CGPoint(x: 80, y: 234), p.leftLeg),
+            (CGRect(x: 100, y: 226, width: 200, height: 260), CGPoint(x: 120, y: 234), p.rightLeg)
+        ] {
+            var c = rotated(base, around: pivot, by: angle)
+            c.clip(to: Path(clip))
+            drawAll(&c)
+        }
+
+        var torso = Path(CGRect(x: 61, y: 96, width: 78, height: 144))
+        torso.addRect(CGRect(x: -100, y: -100, width: 400, height: 196))
+        var t = base
+        t.clip(to: torso)
+        drawAll(&t)
+
+        // Linker Arm
+        var left = rotated(base, around: CGPoint(x: 49, y: 112), by: p.leftArm)
+        left.clip(to: Path(CGRect(x: -100, y: 96, width: 161, height: 144)))
+        drawAll(&left)
+
+        // Rechter Arm mit Werkzeug; die Hand liegt über dem Griff.
+        var right = rotated(base, around: CGPoint(x: 151, y: 112), by: p.rightArm)
+        if let symbol = heldTool {
+            var image = right.resolve(Image(systemName: symbol))
+            image.shading = .color(Self.toolColor)
+            let box = CGRect(x: 135, y: 208, width: 34, height: 34)
+            let fit = image.size.width > 0 && image.size.height > 0
+                ? min(box.width / image.size.width, box.height / image.size.height) : 1
+            let w = image.size.width * fit, h = image.size.height * fit
+            right.draw(image, in: CGRect(x: box.midX - w / 2, y: box.midY - h / 2, width: w, height: h))
+        }
+        right.clip(to: Path(CGRect(x: 139, y: 96, width: 161, height: 144)))
+        drawAll(&right)
+    }
+
+    private func drawAll(_ ctx: inout GraphicsContext) {
         drawBody(&ctx)
         drawShirt(&ctx)
         drawPants(&ctx)
@@ -313,14 +408,16 @@ struct FigureView: View {
     private func drawBelt(_ ctx: inout GraphicsContext) {
         guard let s = style("werkzeugguertel") else { return }
         let buckle = s.trim == .gold ? s.accent : Color(white: 0.75)
-        ctx.fill(rr(58, 190, 84, 10, 3), with: .color(s.leather))
+        // Gürtel und Taschen bleiben am Rumpf (x 61–139), damit sie beim
+        // Tanzen nicht mit den Armen mitschwingen.
+        ctx.fill(rr(61, 190, 78, 10, 3), with: .color(s.leather))
         ctx.fill(rr(94, 188, 12, 14, 2), with: .color(buckle))
-        ctx.fill(rr(124, 196, 24, 30, 5), with: .color(s.leather))
-        ctx.fill(rr(54, 196, 20, 24, 5), with: .color(s.leather))
-        ctx.fill(rr(130, 184, 4, 14, 1), with: .color(Color(red: 0.86, green: 0.15, blue: 0.15)))
-        ctx.fill(rr(138, 186, 4, 12, 1), with: .color(Color(white: 0.6)))
+        ctx.fill(rr(116, 196, 23, 30, 5), with: .color(s.leather))
+        ctx.fill(rr(61, 196, 20, 24, 5), with: .color(s.leather))
+        ctx.fill(rr(122, 184, 4, 14, 1), with: .color(Color(red: 0.86, green: 0.15, blue: 0.15)))
+        ctx.fill(rr(130, 186, 4, 12, 1), with: .color(Color(white: 0.6)))
         if s.trim == .stripes || s.trim == .reflectors {
-            ctx.fill(rr(124, 206, 24, 3), with: .color(s.accent))
+            ctx.fill(rr(116, 206, 23, 3), with: .color(s.accent))
         }
     }
 
@@ -412,5 +509,82 @@ struct FigureView: View {
                 ctx.fill(rr(129, 56, 16, 3), with: .color(s.accent))
             }
         }
+    }
+}
+
+/// Männchen mit Tanz: Antippen lässt es ein paar Sekunden tanzen, der
+/// Schalter „Tanzen“ (gespeichert in `figureDancing`) lässt es dauerhaft tanzen.
+/// In der rechten Hand hält es das wertvollste Werkzeug aus dem Eimer.
+struct DancingFigure: View {
+    @EnvironmentObject private var store: GameStore
+    @AppStorage("figureDancing") private var alwaysDance = false
+    @State private var start: Date?
+    @State private var end: Date?
+
+    static let tapDuration: TimeInterval = 3
+    static let fade: TimeInterval = 0.25
+
+    private var heldTool: String? {
+        Catalog.tools.last { store.state.ownedTools.contains($0.id) }?.symbol
+    }
+
+    var body: some View {
+        TimelineView(.animation(paused: start == nil)) { timeline in
+            let now = timeline.date
+            let elapsed = start.map { now.timeIntervalSince($0) }
+            let amount: Double = {
+                guard let elapsed else { return 0 }
+                var value = elapsed / Self.fade
+                if let end { value = min(value, end.timeIntervalSince(now) / Self.fade) }
+                return max(0, min(1, value))
+            }()
+            FigureView(worn: store.state.wornClothes, heldTool: heldTool,
+                       danceTime: elapsed, danceAmount: amount)
+        }
+        .contentShape(Rectangle())
+        .onTapGesture { tap() }
+        .accessibilityAddTraits(.isButton)
+        .accessibilityHint("Tippen lässt das Männchen tanzen")
+        .onAppear { if alwaysDance && start == nil { start = Date() } }
+        .onChange(of: alwaysDance) { _, on in
+            if on {
+                if start == nil { start = Date() }
+                end = nil
+            } else if start != nil {
+                end = Date().addingTimeInterval(Self.fade)
+            }
+        }
+        .task(id: end) {
+            guard let stop = end else { return }
+            let wait = stop.timeIntervalSinceNow
+            if wait > 0 { try? await Task.sleep(nanoseconds: UInt64(wait * 1_000_000_000)) }
+            guard !Task.isCancelled, end == stop, !alwaysDance else { return }
+            start = nil
+            end = nil
+        }
+    }
+
+    private func tap() {
+        Haptics.tap()
+        guard !alwaysDance else { return }
+        let now = Date()
+        if start == nil || (end.map { $0 <= now } ?? false) { start = now }
+        end = max(end ?? now, now.addingTimeInterval(Self.tapDuration))
+    }
+}
+
+/// Schalter, mit dem das Männchen dauerhaft tanzt.
+struct DanceToggle: View {
+    @AppStorage("figureDancing") private var alwaysDance = false
+
+    var body: some View {
+        Toggle(isOn: $alwaysDance) {
+            Label("Tanzen", systemImage: "music.note")
+                .font(.subheadline.weight(.semibold))
+                .foregroundStyle(Theme.textPrimary)
+        }
+        .toggleStyle(.switch)
+        .tint(Theme.accent)
+        .fixedSize()
     }
 }

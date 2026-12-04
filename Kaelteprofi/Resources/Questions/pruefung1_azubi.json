@@ -74,14 +74,14 @@
   {
     "id": "p1-1-07",
     "category": "Rohrleitungen & Löten",
-    "question": "Welchen Außendurchmesser hat ein 1/2-Zoll-Kältekupferrohr?",
-    "correct": "12,7 mm",
+    "question": "Was bedeutet die Angabe „12 × 1“ bei einem Kältekupferrohr?",
+    "correct": "12 mm Außendurchmesser und 1 mm Wandstärke",
     "wrong": [
-      "12 mm",
-      "15 mm",
-      "10 mm"
+      "12 mm Innendurchmesser und 1 m Länge",
+      "12 m Länge und 1 mm Wandstärke",
+      "12 bar Prüfdruck und 1 mm Wandstärke"
     ],
-    "explanation": "1 Zoll sind 25,4 mm, ein halber Zoll also 12,7 mm."
+    "explanation": "Kupferrohre werden mit Außendurchmesser × Wandstärke in Millimetern angegeben. Der Innendurchmesser eines Rohrs 12 × 1 beträgt also 10 mm."
   },
   {
     "id": "p1-1-08",
@@ -1106,14 +1106,14 @@
   {
     "id": "p1-5-13",
     "category": "Kältemittel & Umwelt",
-    "question": "Welche Kältemittelbezeichnung steht für Wasser?",
-    "correct": "R718",
+    "question": "Wovon hängt der Druck in einer Kältemittelflasche ab, solange noch Flüssigkeit darin ist?",
+    "correct": "Nur von der Temperatur",
     "wrong": [
-      "R717",
-      "R744",
-      "R290"
+      "Nur von der Füllmenge",
+      "Von der Größe der Flasche",
+      "Vom Luftdruck in der Umgebung"
     ],
-    "explanation": "R718 ist Wasser, R717 Ammoniak und R744 Kohlendioxid."
+    "explanation": "Flüssigkeit und Dampf stehen in der Flasche im Gleichgewicht, es herrscht Sättigungsdruck. Eine halbvolle und eine fast volle Flasche haben bei gleicher Temperatur denselben Druck. Die Füllmenge bestimmt man deshalb nur mit der Waage."
   },
   {
     "id": "p1-5-14",

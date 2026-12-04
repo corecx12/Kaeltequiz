@@ -42,10 +42,11 @@ struct WorkshopView: View {
                         .buttonStyle(PressableStyle())
 
                         VStack(spacing: 6) {
-                            FigureView(worn: store.state.wornClothes)
+                            DancingFigure()
                                 .frame(width: wide ? 200 : 170,
-                                       height: min(geo.size.height * 0.62, wide ? 380 : 340))
+                                       height: min(geo.size.height * 0.56, wide ? 380 : 340))
                             NameButton { draft = store.state.playerName; renaming = true }
+                            DanceToggle()
                             toolsAtFeet
                         }
 
@@ -64,7 +65,7 @@ struct WorkshopView: View {
                     }
                     .frame(maxWidth: .infinity)
                     Spacer(minLength: 0)
-                    Text("Tippe auf den Kleiderschrank oder den Werkzeugeimer, um einzukaufen.")
+                    Text("Tippe auf dein Männchen, damit es tanzt, oder auf Kleiderschrank und Werkzeugeimer, um einzukaufen.")
                         .font(.footnote)
                         .foregroundStyle(Theme.textSecondary)
                         .multilineTextAlignment(.center)
@@ -369,10 +370,11 @@ struct PlayerShowcase: View {
                 Ellipse()
                     .fill(Theme.border.opacity(0.6))
                     .frame(width: height * 0.42, height: height * 0.06)
-                FigureView(worn: store.state.wornClothes)
+                DancingFigure()
                     .frame(width: height * 0.55, height: height)
             }
             NameButton { draft = store.state.playerName; renaming = true }
+            DanceToggle()
             if showTools {
                 let owned = Catalog.tools.filter { store.toolCount($0) > 0 }
                 if owned.isEmpty {

@@ -146,14 +146,14 @@
   {
     "id": "p3-1-13",
     "category": "Kältemittel & Umwelt",
-    "question": "Was ist R32 chemisch?",
-    "correct": "Difluormethan",
+    "question": "Warum müssen zeotrope Gemische wie R407C flüssig aus der Flasche entnommen werden?",
+    "correct": "Die Bestandteile verdampfen unterschiedlich schnell, gasförmig entnommen würde sich die Zusammensetzung verschieben",
     "wrong": [
-      "Propan",
-      "Tetrafluorethan",
-      "Kohlendioxid"
+      "Weil sie gasförmig brennbar sind",
+      "Weil die Flasche sonst einfriert",
+      "Weil gasförmiges Kältemittel das Öl zersetzt"
     ],
-    "explanation": "R32 ist ein Einstoff-HFKW und Bestandteil von R410A."
+    "explanation": "Beim Verdampfen gehen die leichter siedenden Bestandteile zuerst in den Dampf. Würde man Dampf entnehmen, käme in die Anlage ein anderes Gemisch als in der Flasche bleibt. Flüssig entnommen wird es dosiert, z. B. über ein Füllventil auf der Saugseite, damit keine Flüssigkeit in den Verdichter gelangt."
   },
   {
     "id": "p3-1-14",
